@@ -34,7 +34,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body className="font-sans antialiased">
         <CSPostHogProvider>{children}</CSPostHogProvider>
-        <Script defer src="https://cloud.umami.is/script.js" data-website-id={process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID} />
+        {/* exclude-hash: the page rewrites #zone as you scroll, and Umami would count each one as a pageview */}
+        <Script defer src="https://cloud.umami.is/script.js" data-website-id={process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID} data-exclude-hash="true" />
       </body>
     </html>
   )
