@@ -1,7 +1,8 @@
 # Deploying the redesign
 
-Nothing here has been pushed. This is the state of the deployment path as of 2026-09-11, what was
-verified, and what is still in the way.
+The site has been published twice: on 2026-09-11 (`redesign-3d` merged into `main` as #1) and on
+2026-12-01 (merged again, with the 21 projects, the baked building and the new assistant). What
+follows is the deployment path as it was checked on 2026-09-11, with later sections dated.
 
 ## How this site deploys
 
