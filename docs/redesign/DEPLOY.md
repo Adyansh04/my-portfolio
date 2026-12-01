@@ -103,6 +103,22 @@ little anyone would notice:
    2560-tall source is already displayed at about 585 px, a quarter of its height.
 3. **Raise the CRF to 24 to 26.** The first visible option, and the one to reach for last.
 
+## Media, 2026-12-01
+
+The galleries grew from 70 entries to 127 while `public/projects` went from 540 MB to 418 MB.
+
+- Existing files were renamed for their captions and are byte-identical, except AgroBot's three
+  4K phone clips, which Adyansh asked to have shrunk: 1280 px on the long side, still 60 fps,
+  x264 CRF 23, **163 MB to 42 MB**, frame counts and durations unchanged (SSIM 0.96 against the
+  source scaled to the same size). At 30 fps as well they would be 18 MB; he was not asked that.
+- Ten README videos are not in the repo at all: they stream from GitHub through `.github` link
+  files (`content/README.md` has the format, `HANDOFF.md` session 4 has why it works the way it
+  does).
+- New files: the repos' diagrams as SVG, screenshots as they were, three AgroBot photos as WebP
+  at their own size, and two eYRC screen recordings re-encoded at the same size and frame rate
+  (43 MB to 4 MB).
+- The largest file is still the Tello clip at 71 MB; the two 4K Tello clips are 112 MB together.
+
 ## Still in the way
 
 1. **The published site is 474 MB against GitHub Pages' 1 GB limit**, down from 782 MB. The

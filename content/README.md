@@ -42,12 +42,45 @@ corridor needs a second row or more length, not tighter spacing.
 2. Give it the next free `id`. `award` is required: a string like `"1st Place"`, or `null`.
    `group` is one of `stacks`, `perception`, `mobile`, `tooling` (the four families on the GitHub
    profile; their names are in `site.ts`).
-3. `details.mediaFolder` is the project's key. Make a folder with that name in
-   `public/projects/` and put its images and videos there. Files are sorted by name, so prefix them
-   `00-`, `01-`, ...; the prefix is dropped and the rest becomes the title
-   (`01-frontier-exploration.mp4` becomes "Frontier Exploration"). The list of files is rebuilt on
-   `npm run build`. In development, run `node scripts/generate-media-manifest.mjs` to see new
-   media. No folder at all is fine: the sheet simply has no gallery.
+3. Write it twice, once to scan and once to read. The card and the top of the sheet show the
+   short fields; the long ones stay on the sheet for whoever wants the detail. Each short field
+   is a handle for the long one next to it, in the same order:
+
+   | short (scanned) | long (read) | where it shows |
+   | --- | --- | --- |
+   | `gist` | `description`, `details.fullDescription` | one line under the title; the full write-up closes the sheet |
+   | `details.spine` | | the chips with arrows on the card: the pipeline in four to seven words |
+   | `pointLeads[i]` | `points[i]` | the bold lead before each claim |
+   | `details.steps[i]` | `details.approach[i]` | the title of each "How it works" tile |
+   | `challenges[i].fix` | `challenges[i].solution` | the title of the fix, beside the problem |
+   | `metrics` | | figures: `"88%"` or `"8 of 9"` draws a ring, `"180% → 15%"` a before and after, a number a numeral |
+
+4. `details.mediaFolder` is the project's key. Make a folder with that name in
+   `public/projects/` and put its images, diagrams and videos there. Files are sorted by name, so
+   prefix them `00-`, `01-`, ...; the prefix is dropped and the rest is the caption
+   (`02-moveit-from-chat.mp4` becomes "MoveIt from chat"; names like MoveIt, Nav2 and G1 get their
+   capitals from the `CASED` list in `scripts/generate-media-manifest.mjs`). The list of files is
+   rebuilt on `npm run build`. In development, run `node scripts/generate-media-manifest.mjs` to
+   see new media. No folder at all is fine: the sheet simply has no gallery.
+
+   **A video that is already in a GitHub README** does not need to be copied here. Add a text
+   file named like the others but ending in `.github`, e.g. `00-live-on-the-real-g1.github`, with
+   two lines: the repo, and the video's link exactly as the README's source has it.
+
+   ```
+   https://github.com/Adyansh04/grove-g1
+   https://github.com/user-attachments/assets/ebe96eb2-2a23-461e-9b45-3257a3db3dda
+   ```
+
+   The gallery then streams it from GitHub. GitHub only gives out links to these videos that last
+   five minutes, so the gallery asks for a fresh one each time a sheet opens. If GitHub does not
+   answer (it allows a visitor's network 60 such requests an hour) or the video has left the
+   README, that entry is skipped and the rest of the gallery shows as usual, so keep at least one
+   file of the project's own in the folder. The repo must be public.
+
+   Files you do add: videos as H.264 `.mp4` with the index at the front (`-movflags +faststart`),
+   diagrams as `.svg`, photos as they are. The gallery strip loads every image of a project when
+   its sheet opens, so a photo of several megabytes is worth saving as `.webp` at the same size.
 
 That is enough for the project to appear everywhere. Its panel in the hall and its sheet show a
 flowchart made from its tech stack, and its pedestal carries a generic orbiting-data stage. Two
@@ -83,8 +116,8 @@ their places, and the bake makes one per hackathon.
   this repo. Tell it about new roles and projects there.
 - **Static-mode posters** (`public/posters/zone-*.jpg`) are snapshots of the 3D world, used as the
   background on phones and for reduced-motion visitors. They show the placards and pedestals as
-  they were when taken, blurred on phones. Re-take them with `npm run posters:shots` if the layout
-  changes a lot.
+  they were when taken, blurred on phones. Re-take them with `npm run posters:bake` (while
+  `npm run dev` is running; it needs Chrome) if the world changes a lot.
 - **Credentials** still have a fixed number of places in the 3D world (three archive rows).
 - **The building itself** is modelled and lit in Blender, not in the browser. Adding roles and
   projects never needs a re-bake: pedestals and screens are placed by the site. Changing the
