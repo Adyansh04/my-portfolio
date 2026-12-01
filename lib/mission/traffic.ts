@@ -3,7 +3,7 @@
  * Pure data + pure sampling functions — the components only read from here, so routes can be
  * checked (and tweaked) without touching three.js. Units: metres, seconds. Same frame as facility.ts.
  */
-import type { XZ } from './facility'
+import { HALL, type XZ } from './facility'
 
 /* ------------------------------------------------------------------ AMRs */
 
@@ -134,6 +134,9 @@ export function samplePose(tl: Timeline, s: number): AmrPose {
  * racks and podiums, and to stay off the hero robot's route — where they do cross it (the hall
  * aisle, the experience corridor) the unit yields, which is the point.
  */
+/** the hall lap's east leg: clear of the last pedestals and of the end wall */
+const HALL_E = HALL.x1 - 2.2
+
 export const AMR_ROUTES: RouteDef[] = [
   {
     // hall: two units on one clockwise perimeter lap, half a lap apart, so the west and east halves
@@ -143,14 +146,16 @@ export const AMR_ROUTES: RouteDef[] = [
     phase: 0,
     units: 2,
     stops: [
-      { p: [31.8, 31.6] },
-      { p: [28.5, 31.6], dwell: 2.6, action: 'drop' },
-      { p: [14.5, 31.6], dwell: 2.4, action: 'pick' },
+      { p: [HALL_E, 31.6] },
+      { p: [12.0, 31.6], dwell: 2.6, action: 'drop' },
+      { p: [6.4, 31.6], dwell: 2.4, action: 'pick' },
       { p: [1.5, 31.6] },
       { p: [1.5, 43.6] },
       { p: [7.5, 43.6], dwell: 2.4, action: 'drop' },
       { p: [20.5, 43.6], dwell: 2.4, action: 'pick' },
-      { p: [31.8, 43.6] },
+      { p: [33.5, 43.6], dwell: 2.4, action: 'drop' },
+      { p: [41.0, 43.6], dwell: 2.4, action: 'pick' },
+      { p: [HALL_E, 43.6] },
     ],
   },
   {
@@ -218,10 +223,14 @@ export function fleet(): FleetUnit[] {
 
 /** Crate stacks the fleet picks from and drops onto — one per action stop, set back off the lane. */
 export const STATIONS: { p: XZ; kind: 'in' | 'out' }[] = [
-  { p: [28.5, 33.2], kind: 'out' },
-  { p: [14.5, 33.2], kind: 'in' },
+  // hall, north-west: the logistics corner, west of the door, where no pedestal stands
+  { p: [12.0, 33.2], kind: 'out' },
+  { p: [6.4, 33.2], kind: 'in' },
+  // hall, south strip: behind the south row
   { p: [7.5, 44.6], kind: 'out' },
   { p: [20.5, 44.6], kind: 'in' },
+  { p: [33.5, 44.6], kind: 'out' },
+  { p: [41.0, 44.6], kind: 'in' },
   { p: [10.6, 7.35], kind: 'in' },
   { p: [16.4, 7.35], kind: 'out' },
   { p: [-6.6, 2.9], kind: 'out' },
@@ -232,14 +241,24 @@ export const STATIONS: { p: XZ; kind: 'in' | 'out' }[] = [
 export const RACK_BAY = { w: 2.4, d: 0.55, h: 2.15 }
 export const HALL_RACKS: { x: number; z: number; yaw: number }[] = (() => {
   const out: { x: number; z: number; yaw: number }[] = []
-  for (let x = 2.4; x <= 32.2; x += 2.5) {
-    if (Math.abs(x - 18) < 2.4) continue // corridor door
-    out.push({ x, z: 30.55, yaw: 0 })
-    out.push({ x, z: 45.45, yaw: Math.PI })
+  // the first bay starts clear of the charge docks in the north-west corner; the east wall carries
+  // the loading doors instead, so the camera can back right up to it at the end of the tour
+  for (let x = 4.9; x <= HALL.x1 - 1.8; x += 2.5) {
+    if (Math.abs(x - HALL.doorX) < 2.4) continue // corridor door
+    out.push({ x, z: HALL.z0 + 0.55, yaw: 0 })
+    out.push({ x, z: HALL.z1 - 0.55, yaw: Math.PI })
   }
-  for (let z = 32.4; z <= 44.4; z += 2.5) out.push({ x: 33.45, z, yaw: -Math.PI / 2 })
   return out
 })()
+
+/** Roof trusses across the hall, and the high-bay rows slung between them. */
+export const TRUSS_X: number[] = Array.from({ length: Math.floor((HALL.x1 - 8) / 8) + 1 }, (_, i) => 4 + i * 8)
+/** Drone landing pads: where the patrol units came from. Both in the logistics corner. */
+export const PADS: XZ[] = [
+  [3.6, 34.2],
+  [15.0, 34.4],
+]
+export const PAD_RADIUS = 0.78
 
 /* ---------------------------------------------------------------- drones */
 
@@ -258,14 +277,16 @@ export const DRONE_PATHS: DronePath[] = [
     // hall perimeter sweep, under the wall line so it reads as an indoor inspection drone
     id: 'UAV-01',
     pts: [
-      [30.5, 2.2, 32.4],
-      [20, 2.35, 31.4],
+      [HALL.x1 - 3.5, 2.2, 32.4],
+      [32, 2.35, 31.4],
+      [20, 2.3, 31.6],
       [8, 2.2, 32.6],
       [2.6, 2.45, 37],
       [7, 2.2, 44.2],
       [19, 2.4, 45],
-      [30.5, 2.25, 43.4],
-      [32.4, 2.4, 38],
+      [32, 2.3, 44.6],
+      [HALL.x1 - 3.5, 2.25, 43.4],
+      [HALL.x1 - 1.6, 2.4, 38],
     ],
     speed: 2.6,
     scan: true,
@@ -275,11 +296,12 @@ export const DRONE_PATHS: DronePath[] = [
     id: 'UAV-02',
     pts: [
       [4, 3.78, 38],
-      [12, 3.9, 38.35],
-      [20, 3.78, 37.7],
-      [30, 3.9, 38.2],
-      [32.6, 3.8, 38],
-      [20, 3.95, 38.3],
+      [14, 3.9, 38.35],
+      [26, 3.78, 37.7],
+      [38, 3.9, 38.2],
+      [HALL.x1 - 1.4, 3.8, 38],
+      [34, 3.95, 38.3],
+      [22, 3.82, 37.75],
       [10, 3.8, 37.8],
     ],
     speed: 2.1,
@@ -295,8 +317,10 @@ export const DRONE_PATHS: DronePath[] = [
       [-5, 5.6, 36],
       [4, 5.4, 44],
       [26, 5.7, 44],
-      [32, 5.4, 24],
-      [30, 5.6, 10],
+      [HALL.x1 - 3, 5.5, 41],
+      [HALL.x1 - 5, 5.4, 33],
+      [30, 5.6, 22],
+      [28, 5.6, 9],
     ],
     speed: 3.4,
     scan: false,

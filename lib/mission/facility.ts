@@ -20,9 +20,13 @@ export const WALL_HEIGHT = 2.6
 export const WALL_THICKNESS = 0.25
 export const DOOR_WIDTH = 1.8
 export const CELL = 0.5
+/** The project hall. Long enough for 24 pedestals on the tour below; everything in it is placed from these. */
+export const HALL = { x0: 0, x1: 48, z0: 30, z1: 46, doorX: 18, aisleZ: 38, height: 4.75 }
+/** ceiling height of every room but the hall */
+export const ROOM_HEIGHT = 3.2
 /** world bounds of the floor grid */
-export const BOUNDS = { minX: -8, maxX: 34, minZ: 0, maxZ: 46 }
-export const GRID_COLS = Math.round((BOUNDS.maxX - BOUNDS.minX) / CELL) // 84
+export const BOUNDS = { minX: -8, maxX: HALL.x1, minZ: 0, maxZ: 46 }
+export const GRID_COLS = Math.round((BOUNDS.maxX - BOUNDS.minX) / CELL) // 112
 export const GRID_ROWS = Math.round((BOUNDS.maxZ - BOUNDS.minZ) / CELL) // 92
 
 export interface ZoneRect {
@@ -39,7 +43,7 @@ export const ROOMS: ZoneRect[] = [
   { zone: 0, id: 'hero', label: 'zone_0 SPAWN', x0: 0, x1: 8, z0: 0, z1: 8 },
   { zone: 1, id: 'profile', label: 'zone_1 PROFILE', x0: 8, x1: 20, z0: 0, z1: 8 },
   { zone: 2, id: 'experience', label: 'zone_2 EXPERIENCE', x0: 16, x1: 20, z0: 8, z1: 30 },
-  { zone: 3, id: 'projects', label: 'zone_3 PROJECTS', x0: 0, x1: 34, z0: 30, z1: 46 },
+  { zone: 3, id: 'projects', label: 'zone_3 PROJECTS', x0: HALL.x0, x1: HALL.x1, z0: HALL.z0, z1: HALL.z1 },
   { zone: 4, id: 'hackathons', label: 'zone_4 HACKATHONS', x0: -8, x1: 0, z0: 34, z1: 42 },
   { zone: 5, id: 'credentials', label: 'zone_5 CREDENTIALS', x0: -8, x1: -2, z0: 8, z1: 34 },
   { zone: 6, id: 'contact', label: 'zone_6 DOCK', x0: -8, x1: 0, z0: 0, z1: 8 },
@@ -57,9 +61,9 @@ export const WALLS: WallSegment[] = [
   { a: [16, 8], b: [16, 30] },
   { a: [20, 8], b: [20, 30] },
   // projects hall
-  { a: [0, 30], b: [34, 30], doors: [18] }, // north (corridor entry)
-  { a: [34, 30], b: [34, 46] },
-  { a: [0, 46], b: [34, 46] },
+  { a: [0, 30], b: [HALL.x1, 30], doors: [HALL.doorX] }, // north (corridor entry)
+  { a: [HALL.x1, 30], b: [HALL.x1, 46] },
+  { a: [0, 46], b: [HALL.x1, 46] },
   { a: [0, 30], b: [0, 46], doors: [38] }, // west → alcove
   // hackathons alcove
   { a: [-8, 34], b: [0, 34], doors: [-5] }, // north → archive corridor
@@ -103,14 +107,32 @@ export function wallPieces(): WallPiece[] {
 /** evenly from a to b in n steps; one item sits at a */
 const spread = (a: number, b: number, n: number, i: number) => a + ((b - a) * i) / Math.max(1, n - 1)
 
-/** One pedestal per project, zig-zag along the aisle (z = 38) over the same 27m whatever the count,
- *  so adding a project needs no layout work. Index = project order. The hall holds 15 before they
- *  crowd each other (check:traffic fails past that). */
-export const PEDESTALS: { x: number; z: number; side: -1 | 1 }[] = projects.map((_, i) => ({
-  x: spread(30, 3, projects.length, i),
-  z: i % 2 === 0 ? 34.5 : 41.5,
-  side: i % 2 === 0 ? -1 : 1, // -1 = north side of the aisle
-}))
+/**
+ * One pedestal per project, in content order, along the tour of the hall: in at the north door,
+ * east along the north row, round the far end, then west along the south row and out to the alcove.
+ * The robot never walks a stretch twice, and the camera stays on one side of the aisle for a whole
+ * row. Pedestals are spaced evenly along that rail whatever the count, so adding a project needs no
+ * layout work. The hall holds 24 before the platforms crowd each other (check:traffic fails past that).
+ */
+export const HALL_ROWS = { north: 34.5, south: 41.5, firstX: 21.6, eastX: 43, westX: 3 }
+const RAIL_NORTH = HALL_ROWS.eastX - HALL_ROWS.firstX
+const RAIL_SOUTH = HALL_ROWS.eastX - HALL_ROWS.westX
+export interface Pedestal {
+  x: number
+  z: number
+  /** -1 = north of the aisle */
+  side: -1 | 1
+  /** the way the robot is walking when it gets here: 1 = east */
+  dir: -1 | 1
+}
+export const PEDESTALS: Pedestal[] = projects.map((_, i) => {
+  const s = spread(0, RAIL_NORTH + RAIL_SOUTH, projects.length, i)
+  return s <= RAIL_NORTH
+    ? { x: HALL_ROWS.firstX + s, z: HALL_ROWS.north, side: -1, dir: 1 }
+    : { x: HALL_ROWS.eastX - (s - RAIL_NORTH), z: HALL_ROWS.south, side: 1, dir: -1 }
+})
+/** metres of rail between neighbouring pedestals */
+export const PEDESTAL_SPACING = (RAIL_NORTH + RAIL_SOUTH) / Math.max(1, projects.length - 1)
 /** One placard per role, alternating east / west walls over the same stretch of corridor whatever
  *  the count. Index = experience order. The corridor holds 11 (check:traffic fails past that). */
 export const PLACARDS: { x: number; z: number; side: -1 | 1 }[] = experiences.map((_, i) => ({

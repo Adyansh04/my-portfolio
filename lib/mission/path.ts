@@ -4,7 +4,7 @@
  * so every beat has a still moment where the DOM content lands.
  */
 import { ZONES } from './zones'
-import { PEDESTALS, PLACARDS, type XZ } from './facility'
+import { HALL, PEDESTALS, PLACARDS, type XZ } from './facility'
 
 export const MOVE = 0.55
 
@@ -23,10 +23,11 @@ export const ROUTE: Leg[][] = [
   [{ to: [11, 4.2], via: [[8, 4]] }, { to: [14, 3.2] }, { to: [17.6, 6.6] }],
   // 2 experience corridor: one placard per beat, nudged toward the placard's wall
   PLACARDS.map((p, i) => ({ to: [i === 0 ? 17.9 : p.side === 1 ? 18.8 : 17.2, p.z] as XZ, via: i === 0 ? ([[18, 8.6]] as XZ[]) : undefined })),
-  // 3 projects hall: enter, then the zig-zag aisle (robot nudges toward each pedestal's side)
+  // 3 projects hall: in through the north door, east along the north row, back west along the south
+  // row (the robot keeps to the lane on the active pedestal's side of the aisle)
   PEDESTALS.map((p, i) => ({
-    to: [p.x, p.side === -1 ? 36.8 : 39.2] as XZ,
-    via: i === 0 ? ([[18, 29.2], [18.5, 31.6], [24, 35.5]] as XZ[]) : undefined,
+    to: [p.x, HALL.aisleZ + p.side * 1.2] as XZ,
+    via: i === 0 ? ([[HALL.doorX, 29.2], [HALL.doorX + 0.1, 32.4], [HALL.doorX + 1.4, 35.6]] as XZ[]) : undefined,
   })),
   // 4 hackathons alcove
   [{ to: [-1.6, 39.7], via: [[1.2, 38], [-0.6, 38.6]] }, { to: [-4, 39.9] }, { to: [-6.3, 39.6] }],

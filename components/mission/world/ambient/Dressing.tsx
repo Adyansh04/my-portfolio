@@ -4,7 +4,7 @@ import { useMemo } from 'react'
 import * as THREE from 'three'
 import { surface, worldUV } from '../materials'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import { AMR_ROUTES, HALL_RACKS, RACK_BAY, STATIONS, buildTimeline } from '@/lib/mission/traffic'
+import { AMR_ROUTES, HALL_RACKS, PADS, RACK_BAY, STATIONS, TRUSS_X, buildTimeline } from '@/lib/mission/traffic'
 import { makeLabelTexture } from '../labels'
 import { shadowTexture } from '../ContactShadow'
 
@@ -184,10 +184,6 @@ function HallRacking() {
 }
 
 /** Drone landing pads — where the patrol units came from. */
-const PADS: [number, number][] = [
-  [3.6, 34.0],
-  [24.5, 33.0],
-]
 function DronePads() {
   const ring = useMemo(() => new THREE.MeshBasicMaterial({ color: CYAN, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false }), [])
   return (
@@ -220,7 +216,7 @@ function Truss() {
       g.translate(x, y, z)
       geos.push(g)
     }
-    for (const x of [5, 13, 21, 29]) {
+    for (const x of TRUSS_X) {
       push(0.09, 0.09, 15.4, x, 4.18, 38)
       push(0.09, 0.09, 15.4, x, 4.52, 38)
       for (let z = 30.6; z < 45.6; z += 1.5) {
@@ -237,7 +233,7 @@ function Truss() {
   const trussMat = useMemo(() => surface('steel', { scale: 0.45, tint: '#8d97ab', roughness: 0.95, metalness: 1, normalScale: 0.7 }), [])
   const lamps = useMemo(() => {
     const geos: THREE.BufferGeometry[] = []
-    for (const x of [5, 13, 21, 29])
+    for (const x of TRUSS_X)
       for (let z = 32; z < 45; z += 3.2) {
         const g = new THREE.PlaneGeometry(0.36, 1.9)
         g.rotateX(Math.PI / 2)
@@ -250,7 +246,7 @@ function Truss() {
   }, [])
   const pools = useMemo(() => {
     const geos: THREE.BufferGeometry[] = []
-    for (const x of [5, 13, 21, 29])
+    for (const x of TRUSS_X)
       for (let z = 32; z < 45; z += 3.2) {
         const g = new THREE.PlaneGeometry(4.4, 5.6)
         g.rotateX(-Math.PI / 2)
