@@ -4,16 +4,19 @@ import assert from 'node:assert/strict'
 import worker from './src/index.js'
 
 const SITE = 'https://adyansh04.github.io'
-const env = { GEMINI_MODEL: 'test-model', GEMINI_API_KEY: 'test-key', ALLOWED_ORIGINS: SITE, KNOWLEDGE_URL: 'https://site.test/assistant.txt' }
+const env = { MODELS: 'test-model', GEMINI_API_KEY: 'test-key', ALLOWED_ORIGINS: SITE, KNOWLEDGE_URL: 'https://site.test/assistant.txt' }
 const turn = (role, text) => ({ role, parts: [{ text }] })
 const ask = (contents, origin = SITE, extra = {}) =>
   worker.fetch(new Request('https://worker.test/', { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json' }, body: JSON.stringify({ contents }) }), { ...env, ...extra })
 
 let sent = []
 let siteCopy = null // what the published site serves as assistant.txt; null = not there
+let down = [] // Gemini models that are failing: { model: status }
 globalThis.fetch = async (url, init) => {
   if (String(url).includes('assistant.txt')) return siteCopy ? new Response(siteCopy) : new Response('not found', { status: 404 })
   sent.push({ url: String(url), headers: init.headers, body: JSON.parse(init.body) })
+  const model = /models\/(.+):generateContent/.exec(url)[1]
+  if (model in down) return down[model] ? new Response('{"error":{"message":"overloaded"}}', { status: down[model] }) : new Response(JSON.stringify({ candidates: [] }))
   return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: 'an answer' }] } }] }))
 }
 
@@ -29,6 +32,7 @@ assert.equal(r.status, 200)
 assert.equal(r.headers.get('Access-Control-Allow-Origin'), SITE)
 assert.equal((await r.json()).candidates[0].content.parts[0].text, 'an answer')
 assert.match(sent[0].url, /models\/test-model:generateContent$/)
+assert.equal(sent[0].body.contents.length, 1)
 assert.equal(sent[0].headers['x-goog-api-key'], 'test-key')
 // the greeting is dropped, the question is kept
 assert.deepEqual(sent[0].body.contents, [turn('user', 'What is Grove-G1?')])
@@ -77,6 +81,29 @@ const complain = console.error
 console.error = () => {}
 assert.equal(await text(await from('9.9.9.9', { LIMITS: { get: async () => { throw new Error('KV is down') } } })), 'an answer')
 console.error = complain
+
+// the chain: a model that fails, or answers nothing, hands over to the next; Workers AI models included
+const asked = []
+const AI = { run: async (model, input) => (asked.push({ model, input }), model.includes('broken') ? Promise.reject(new Error('5028: deprecated')) : model.includes('oss') ? { choices: [{ message: { content: 'from an open model' } }] } : { response: 'from another open model' }) }
+const chain = (MODELS) => ask([turn('model', 'Hi!'), turn('user', 'What is canopy?')], SITE, { MODELS, AI })
+down = { 'gemini-a': 503, 'gemini-b': 0 } // one overloaded, one answering with nothing
+sent = []
+r = await chain('gemini-a, gemini-b, gemini-c, @cf/x/oss')
+assert.equal(await text(r), 'an answer')
+assert.equal((await chain('gemini-a,gemini-c').then((x) => x.json())).modelVersion, 'gemini-c')
+assert.deepEqual(sent.slice(0, 3).map((s) => /models\/(.+):/.exec(s.url)[1]), ['gemini-a', 'gemini-b', 'gemini-c'])
+r = await chain('gemini-a,@cf/x/broken,@cf/x/oss')
+assert.equal(await text(r), 'from an open model')
+assert.deepEqual(asked.at(-1).input.messages.map((m) => m.role), ['system', 'user'])
+assert.match(asked.at(-1).input.messages[0].content, /Grove-G1/)
+assert.equal(await text(await chain('gemini-a,@cf/x/mistral')), 'from another open model')
+// and when none answers, an error the site retries on, saying what was tried
+console.error = () => {}
+r = await chain('gemini-a,@cf/x/broken')
+console.error = complain
+assert.equal(r.status, 503)
+assert.deepEqual((await r.json()).tried.map((line) => line.split(':')[0]), ['gemini-a', '@cf/x/broken'])
+down = {}
 
 // preflight
 r = await worker.fetch(new Request('https://worker.test/', { method: 'OPTIONS', headers: { Origin: SITE } }), env)
