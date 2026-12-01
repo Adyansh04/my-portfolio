@@ -5,7 +5,7 @@
     "media": [
       {
         "type": "video",
-        "src": "/my-portfolio/projects/abu-robocon/00-r2-grain-picking-and-storing.mp4",
+        "src": "/projects/abu-robocon/00-r2-grain-picking-and-storing.mp4",
         "alt": "R2 grain picking and storing",
         "title": "R2 grain picking and storing",
         "filename": "00-r2-grain-picking-and-storing.mp4",
@@ -13,7 +13,7 @@
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/abu-robocon/01-ball-and-silo-detection-with-yolo.mp4",
+        "src": "/projects/abu-robocon/01-ball-and-silo-detection-with-yolo.mp4",
         "alt": "Ball and silo detection with YOLO",
         "title": "Ball and silo detection with YOLO",
         "filename": "01-ball-and-silo-detection-with-yolo.mp4",
@@ -21,7 +21,7 @@
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/abu-robocon/02-r1-seedling-picking-and-placing.mp4",
+        "src": "/projects/abu-robocon/02-r1-seedling-picking-and-placing.mp4",
         "alt": "R1 seedling picking and placing",
         "title": "R1 seedling picking and placing",
         "filename": "02-r1-seedling-picking-and-placing.mp4",
@@ -35,7 +35,7 @@
     "media": [
       {
         "type": "video",
-        "src": "/my-portfolio/projects/agrobot/00-claw-at-the-cotton-plant.mp4",
+        "src": "/projects/agrobot/00-claw-at-the-cotton-plant.mp4",
         "alt": "Claw at the cotton plant",
         "title": "Claw at the cotton plant",
         "filename": "00-claw-at-the-cotton-plant.mp4",
@@ -43,7 +43,7 @@
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/agrobot/01-at-the-collection-box.mp4",
+        "src": "/projects/agrobot/01-at-the-collection-box.mp4",
         "alt": "At the collection box",
         "title": "At the collection box",
         "filename": "01-at-the-collection-box.mp4",
@@ -51,7 +51,7 @@
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/agrobot/02-arm-working-on-the-plant.mp4",
+        "src": "/projects/agrobot/02-arm-working-on-the-plant.mp4",
         "alt": "Arm working on the plant",
         "title": "Arm working on the plant",
         "filename": "02-arm-working-on-the-plant.mp4",
@@ -59,7 +59,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/agrobot/03-robot-at-a-cotton-plant.webp",
+        "src": "/projects/agrobot/03-robot-at-a-cotton-plant.webp",
         "alt": "Robot at a cotton plant",
         "title": "Robot at a cotton plant",
         "filename": "03-robot-at-a-cotton-plant.webp",
@@ -67,7 +67,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/agrobot/04-cad-front.png",
+        "src": "/projects/agrobot/04-cad-front.png",
         "alt": "CAD front",
         "title": "CAD front",
         "filename": "04-cad-front.png",
@@ -75,7 +75,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/agrobot/05-cad-back.png",
+        "src": "/projects/agrobot/05-cad-back.png",
         "alt": "CAD back",
         "title": "CAD back",
         "filename": "05-cad-back.png",
@@ -83,7 +83,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/agrobot/06-electrical-connections.png",
+        "src": "/projects/agrobot/06-electrical-connections.png",
         "alt": "Electrical connections",
         "title": "Electrical connections",
         "filename": "06-electrical-connections.png",
@@ -91,7 +91,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/agrobot/07-perf-boards-front.webp",
+        "src": "/projects/agrobot/07-perf-boards-front.webp",
         "alt": "Perf boards front",
         "title": "Perf boards front",
         "filename": "07-perf-boards-front.webp",
@@ -99,7 +99,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/agrobot/08-perf-boards-back.webp",
+        "src": "/projects/agrobot/08-perf-boards-back.webp",
         "alt": "Perf boards back",
         "title": "Perf boards back",
         "filename": "08-perf-boards-back.webp",
@@ -113,7 +113,7 @@
     "media": [
       {
         "type": "image",
-        "src": "/my-portfolio/projects/ai-robotics/01-robot-task.jpg",
+        "src": "/projects/ai-robotics/01-robot-task.jpg",
         "alt": "Robot task",
         "title": "Robot task",
         "filename": "01-robot-task.jpg",
@@ -121,7 +121,7 @@
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/ai-robotics/02-robot-setup.mp4",
+        "src": "/projects/ai-robotics/02-robot-setup.mp4",
         "alt": "Robot setup",
         "title": "Robot setup",
         "filename": "02-robot-setup.mp4",
@@ -129,7 +129,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/ai-robotics/03-lab-workspace.jpg",
+        "src": "/projects/ai-robotics/03-lab-workspace.jpg",
         "alt": "Lab workspace",
         "title": "Lab workspace",
         "filename": "03-lab-workspace.jpg",
@@ -137,7 +137,7 @@
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/ai-robotics/04-obstacle-avoidance.mp4",
+        "src": "/projects/ai-robotics/04-obstacle-avoidance.mp4",
         "alt": "Obstacle avoidance",
         "title": "Obstacle avoidance",
         "filename": "04-obstacle-avoidance.mp4",
@@ -145,7 +145,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/ai-robotics/05-3d-visualization.png",
+        "src": "/projects/ai-robotics/05-3d-visualization.png",
         "alt": "3D visualization",
         "title": "3D visualization",
         "filename": "05-3d-visualization.png",
@@ -153,7 +153,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/ai-robotics/06-isaac-sim.png",
+        "src": "/projects/ai-robotics/06-isaac-sim.png",
         "alt": "Isaac Sim",
         "title": "Isaac Sim",
         "filename": "06-isaac-sim.png",
@@ -179,7 +179,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/canopy/01-semantic-map-of-the-flat.png",
+        "src": "/projects/canopy/01-semantic-map-of-the-flat.png",
         "alt": "Semantic map of the flat",
         "title": "Semantic map of the flat",
         "filename": "01-semantic-map-of-the-flat.png",
@@ -187,7 +187,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/canopy/02-the-simulated-flat.jpg",
+        "src": "/projects/canopy/02-the-simulated-flat.jpg",
         "alt": "The simulated flat",
         "title": "The simulated flat",
         "filename": "02-the-simulated-flat.jpg",
@@ -195,7 +195,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/canopy/03-frontier-pass.png",
+        "src": "/projects/canopy/03-frontier-pass.png",
         "alt": "Frontier pass",
         "title": "Frontier pass",
         "filename": "03-frontier-pass.png",
@@ -203,7 +203,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/canopy/04-camera-pass.png",
+        "src": "/projects/canopy/04-camera-pass.png",
         "alt": "Camera pass",
         "title": "Camera pass",
         "filename": "04-camera-pass.png",
@@ -211,7 +211,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/canopy/05-exploration-finished.png",
+        "src": "/projects/canopy/05-exploration-finished.png",
         "alt": "Exploration finished",
         "title": "Exploration finished",
         "filename": "05-exploration-finished.png",
@@ -219,7 +219,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/canopy/06-approach-pose-for-each-object.png",
+        "src": "/projects/canopy/06-approach-pose-for-each-object.png",
         "alt": "Approach pose for each object",
         "title": "Approach pose for each object",
         "filename": "06-approach-pose-for-each-object.png",
@@ -227,7 +227,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/canopy/07-ground-truth-of-the-flat.png",
+        "src": "/projects/canopy/07-ground-truth-of-the-flat.png",
         "alt": "Ground truth of the flat",
         "title": "Ground truth of the flat",
         "filename": "07-ground-truth-of-the-flat.png",
@@ -235,7 +235,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/canopy/08-path-walked-through-the-flat.png",
+        "src": "/projects/canopy/08-path-walked-through-the-flat.png",
         "alt": "Path walked through the flat",
         "title": "Path walked through the flat",
         "filename": "08-path-walked-through-the-flat.png",
@@ -243,7 +243,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/canopy/09-end-of-the-frontier-pass.png",
+        "src": "/projects/canopy/09-end-of-the-frontier-pass.png",
         "alt": "End of the frontier pass",
         "title": "End of the frontier pass",
         "filename": "09-end-of-the-frontier-pass.png",
@@ -251,7 +251,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/canopy/10-map-editor-overview.png",
+        "src": "/projects/canopy/10-map-editor-overview.png",
         "alt": "Map editor overview",
         "title": "Map editor overview",
         "filename": "10-map-editor-overview.png",
@@ -259,7 +259,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/canopy/11-map-editor-a-room.png",
+        "src": "/projects/canopy/11-map-editor-a-room.png",
         "alt": "Map editor a room",
         "title": "Map editor a room",
         "filename": "11-map-editor-a-room.png",
@@ -267,7 +267,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/canopy/12-map-editor-review-list.png",
+        "src": "/projects/canopy/12-map-editor-review-list.png",
         "alt": "Map editor review list",
         "title": "Map editor review list",
         "filename": "12-map-editor-review-list.png",
@@ -275,7 +275,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/canopy/13-map-editor-an-object.png",
+        "src": "/projects/canopy/13-map-editor-an-object.png",
         "alt": "Map editor an object",
         "title": "Map editor an object",
         "filename": "13-map-editor-an-object.png",
@@ -283,7 +283,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/canopy/14-map-editor-adding-an-object.png",
+        "src": "/projects/canopy/14-map-editor-adding-an-object.png",
         "alt": "Map editor adding an object",
         "title": "Map editor adding an object",
         "filename": "14-map-editor-adding-an-object.png",
@@ -291,7 +291,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/canopy/15-map-editor-merging-objects.png",
+        "src": "/projects/canopy/15-map-editor-merging-objects.png",
         "alt": "Map editor merging objects",
         "title": "Map editor merging objects",
         "filename": "15-map-editor-merging-objects.png",
@@ -299,7 +299,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/canopy/16-map-editor-splitting-an-object.png",
+        "src": "/projects/canopy/16-map-editor-splitting-an-object.png",
         "alt": "Map editor splitting an object",
         "title": "Map editor splitting an object",
         "filename": "16-map-editor-splitting-an-object.png",
@@ -307,7 +307,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/canopy/17-map-editor-relabelling.png",
+        "src": "/projects/canopy/17-map-editor-relabelling.png",
         "alt": "Map editor relabelling",
         "title": "Map editor relabelling",
         "filename": "17-map-editor-relabelling.png",
@@ -315,7 +315,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/canopy/18-map-editor-removing-an-object.png",
+        "src": "/projects/canopy/18-map-editor-removing-an-object.png",
         "alt": "Map editor removing an object",
         "title": "Map editor removing an object",
         "filename": "18-map-editor-removing-an-object.png",
@@ -329,7 +329,7 @@
     "media": [
       {
         "type": "video",
-        "src": "/my-portfolio/projects/drone-systems/00-tello-following-aruco-markers.mp4",
+        "src": "/projects/drone-systems/00-tello-following-aruco-markers.mp4",
         "alt": "Tello following ArUco markers",
         "title": "Tello following ArUco markers",
         "filename": "00-tello-following-aruco-markers.mp4",
@@ -337,7 +337,7 @@
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/drone-systems/01-tello-object-detection-and-flip.mp4",
+        "src": "/projects/drone-systems/01-tello-object-detection-and-flip.mp4",
         "alt": "Tello object detection and flip",
         "title": "Tello object detection and flip",
         "filename": "01-tello-object-detection-and-flip.mp4",
@@ -345,7 +345,7 @@
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/drone-systems/02-tello-swarm.mp4",
+        "src": "/projects/drone-systems/02-tello-swarm.mp4",
         "alt": "Tello swarm",
         "title": "Tello swarm",
         "filename": "02-tello-swarm.mp4",
@@ -353,7 +353,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/drone-systems/03-tello-node-graph.svg",
+        "src": "/projects/drone-systems/03-tello-node-graph.svg",
         "alt": "Tello node graph",
         "title": "Tello node graph",
         "filename": "03-tello-node-graph.svg",
@@ -361,7 +361,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/drone-systems/04-drone-on-the-bench.png",
+        "src": "/projects/drone-systems/04-drone-on-the-bench.png",
         "alt": "Drone on the bench",
         "title": "Drone on the bench",
         "filename": "04-drone-on-the-bench.png",
@@ -375,7 +375,7 @@
     "media": [
       {
         "type": "video",
-        "src": "/my-portfolio/projects/go2-inspection/00-full-go2-demo.mp4",
+        "src": "/projects/go2-inspection/00-full-go2-demo.mp4",
         "alt": "Full Go2 demo",
         "title": "Full Go2 demo",
         "filename": "00-full-go2-demo.mp4",
@@ -383,7 +383,7 @@
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/go2-inspection/01-frontier-exploration.mp4",
+        "src": "/projects/go2-inspection/01-frontier-exploration.mp4",
         "alt": "Frontier exploration",
         "title": "Frontier exploration",
         "filename": "01-frontier-exploration.mp4",
@@ -391,7 +391,7 @@
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/go2-inspection/02-zone-segmentation.mp4",
+        "src": "/projects/go2-inspection/02-zone-segmentation.mp4",
         "alt": "Zone segmentation",
         "title": "Zone segmentation",
         "filename": "02-zone-segmentation.mp4",
@@ -399,7 +399,7 @@
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/go2-inspection/03-zone-inspection.mp4",
+        "src": "/projects/go2-inspection/03-zone-inspection.mp4",
         "alt": "Zone inspection",
         "title": "Zone inspection",
         "filename": "03-zone-inspection.mp4",
@@ -407,7 +407,7 @@
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/go2-inspection/04-zone-report.mp4",
+        "src": "/projects/go2-inspection/04-zone-report.mp4",
         "alt": "Zone report",
         "title": "Zone report",
         "filename": "04-zone-report.mp4",
@@ -415,7 +415,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/go2-inspection/05-facility-floor-plan.png",
+        "src": "/projects/go2-inspection/05-facility-floor-plan.png",
         "alt": "Facility floor plan",
         "title": "Facility floor plan",
         "filename": "05-facility-floor-plan.png",
@@ -423,7 +423,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/go2-inspection/06-zones-on-the-floor-plan.png",
+        "src": "/projects/go2-inspection/06-zones-on-the-floor-plan.png",
         "alt": "Zones on the floor plan",
         "title": "Zones on the floor plan",
         "filename": "06-zones-on-the-floor-plan.png",
@@ -431,7 +431,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/go2-inspection/07-zones-and-gauges-on-the-mapped-facility.png",
+        "src": "/projects/go2-inspection/07-zones-and-gauges-on-the-mapped-facility.png",
         "alt": "Zones and gauges on the mapped facility",
         "title": "Zones and gauges on the mapped facility",
         "filename": "07-zones-and-gauges-on-the-mapped-facility.png",
@@ -457,7 +457,7 @@
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/grove-g1/01-pick-and-place-mission.mp4",
+        "src": "/projects/grove-g1/01-pick-and-place-mission.mp4",
         "alt": "Pick and place mission",
         "title": "Pick and place mission",
         "filename": "01-pick-and-place-mission.mp4",
@@ -465,7 +465,7 @@
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/grove-g1/02-nav2-navigation.mp4",
+        "src": "/projects/grove-g1/02-nav2-navigation.mp4",
         "alt": "Nav2 navigation",
         "title": "Nav2 navigation",
         "filename": "02-nav2-navigation.mp4",
@@ -473,7 +473,7 @@
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/grove-g1/03-moveit-dual-arm-planning.mp4",
+        "src": "/projects/grove-g1/03-moveit-dual-arm-planning.mp4",
         "alt": "MoveIt dual arm planning",
         "title": "MoveIt dual arm planning",
         "filename": "03-moveit-dual-arm-planning.mp4",
@@ -517,7 +517,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/grove-g1/07-architecture.svg",
+        "src": "/projects/grove-g1/07-architecture.svg",
         "alt": "Architecture",
         "title": "Architecture",
         "filename": "07-architecture.svg",
@@ -531,7 +531,7 @@
     "media": [
       {
         "type": "video",
-        "src": "/my-portfolio/projects/hex-game/00-winning-the-hackathon-final.mp4",
+        "src": "/projects/hex-game/00-winning-the-hackathon-final.mp4",
         "alt": "Winning the hackathon final",
         "title": "Winning the hackathon final",
         "filename": "00-winning-the-hackathon-final.mp4",
@@ -545,7 +545,7 @@
     "media": [
       {
         "type": "video",
-        "src": "/my-portfolio/projects/kiwi-drive/00-three-wheel-omni-drive-test.mp4",
+        "src": "/projects/kiwi-drive/00-three-wheel-omni-drive-test.mp4",
         "alt": "Three wheel omni drive test",
         "title": "Three wheel omni drive test",
         "filename": "00-three-wheel-omni-drive-test.mp4",
@@ -559,7 +559,7 @@
     "media": [
       {
         "type": "video",
-        "src": "/my-portfolio/projects/nervros/00-fetching-a-mug-on-request.mp4",
+        "src": "/projects/nervros/00-fetching-a-mug-on-request.mp4",
         "alt": "Fetching a mug on request",
         "title": "Fetching a mug on request",
         "filename": "00-fetching-a-mug-on-request.mp4",
@@ -567,7 +567,7 @@
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/nervros/01-nav2-slow-zone-and-collision-monitor.mp4",
+        "src": "/projects/nervros/01-nav2-slow-zone-and-collision-monitor.mp4",
         "alt": "Nav2 slow zone and collision monitor",
         "title": "Nav2 slow zone and collision monitor",
         "filename": "01-nav2-slow-zone-and-collision-monitor.mp4",
@@ -587,7 +587,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/nervros/03-how-a-mission-runs.svg",
+        "src": "/projects/nervros/03-how-a-mission-runs.svg",
         "alt": "How a mission runs",
         "title": "How a mission runs",
         "filename": "03-how-a-mission-runs.svg",
@@ -595,7 +595,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/nervros/04-plan-waiting-for-approval.png",
+        "src": "/projects/nervros/04-plan-waiting-for-approval.png",
         "alt": "Plan waiting for approval",
         "title": "Plan waiting for approval",
         "filename": "04-plan-waiting-for-approval.png",
@@ -603,7 +603,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/nervros/05-the-operator-window.png",
+        "src": "/projects/nervros/05-the-operator-window.png",
         "alt": "The operator window",
         "title": "The operator window",
         "filename": "05-the-operator-window.png",
@@ -611,7 +611,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/nervros/06-agent-tab-and-its-models.png",
+        "src": "/projects/nervros/06-agent-tab-and-its-models.png",
         "alt": "Agent tab and its models",
         "title": "Agent tab and its models",
         "filename": "06-agent-tab-and-its-models.png",
@@ -619,7 +619,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/nervros/07-a-plan-with-nav2-and-moveit-steps.png",
+        "src": "/projects/nervros/07-a-plan-with-nav2-and-moveit-steps.png",
         "alt": "A plan with Nav2 and MoveIt steps",
         "title": "A plan with Nav2 and MoveIt steps",
         "filename": "07-a-plan-with-nav2-and-moveit-steps.png",
@@ -627,7 +627,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/nervros/08-a-failed-mission-reported-in-chat.png",
+        "src": "/projects/nervros/08-a-failed-mission-reported-in-chat.png",
         "alt": "A failed mission reported in chat",
         "title": "A failed mission reported in chat",
         "filename": "08-a-failed-mission-reported-in-chat.png",
@@ -635,7 +635,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/nervros/09-camera-check-with-numbered-marks.jpg",
+        "src": "/projects/nervros/09-camera-check-with-numbered-marks.jpg",
         "alt": "Camera check with numbered marks",
         "title": "Camera check with numbered marks",
         "filename": "09-camera-check-with-numbered-marks.jpg",
@@ -643,7 +643,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/nervros/10-robot-panel-and-driving-by-hand.png",
+        "src": "/projects/nervros/10-robot-panel-and-driving-by-hand.png",
         "alt": "Robot panel and driving by hand",
         "title": "Robot panel and driving by hand",
         "filename": "10-robot-panel-and-driving-by-hand.png",
@@ -651,7 +651,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/nervros/11-world-panel-rooms-zones-and-places.png",
+        "src": "/projects/nervros/11-world-panel-rooms-zones-and-places.png",
         "alt": "World panel rooms zones and places",
         "title": "World panel rooms zones and places",
         "filename": "11-world-panel-rooms-zones-and-places.png",
@@ -659,7 +659,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/nervros/12-mapping-a-new-building.png",
+        "src": "/projects/nervros/12-mapping-a-new-building.png",
         "alt": "Mapping a new building",
         "title": "Mapping a new building",
         "filename": "12-mapping-a-new-building.png",
@@ -667,7 +667,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/nervros/13-world-editor.png",
+        "src": "/projects/nervros/13-world-editor.png",
         "alt": "World editor",
         "title": "World editor",
         "filename": "13-world-editor.png",
@@ -681,7 +681,7 @@
     "media": [
       {
         "type": "video",
-        "src": "/my-portfolio/projects/olive/00-maze-loop-demo.mp4",
+        "src": "/projects/olive/00-maze-loop-demo.mp4",
         "alt": "Maze loop demo",
         "title": "Maze loop demo",
         "filename": "00-maze-loop-demo.mp4",
@@ -689,7 +689,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/olive/01-trajectory-vs-ground-truth.png",
+        "src": "/projects/olive/01-trajectory-vs-ground-truth.png",
         "alt": "Trajectory vs ground truth",
         "title": "Trajectory vs ground truth",
         "filename": "01-trajectory-vs-ground-truth.png",
@@ -697,7 +697,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/olive/02-local-vs-wheel-odometry.png",
+        "src": "/projects/olive/02-local-vs-wheel-odometry.png",
         "alt": "Local vs wheel odometry",
         "title": "Local vs wheel odometry",
         "filename": "02-local-vs-wheel-odometry.png",
@@ -705,7 +705,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/olive/03-accuracy-over-time.png",
+        "src": "/projects/olive/03-accuracy-over-time.png",
         "alt": "Accuracy over time",
         "title": "Accuracy over time",
         "filename": "03-accuracy-over-time.png",
@@ -713,7 +713,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/olive/04-odometry-continuity.png",
+        "src": "/projects/olive/04-odometry-continuity.png",
         "alt": "Odometry continuity",
         "title": "Odometry continuity",
         "filename": "04-odometry-continuity.png",
@@ -721,7 +721,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/olive/05-bias-estimation.png",
+        "src": "/projects/olive/05-bias-estimation.png",
         "alt": "Bias estimation",
         "title": "Bias estimation",
         "filename": "05-bias-estimation.png",
@@ -729,7 +729,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/olive/06-visual-odometry-features.png",
+        "src": "/projects/olive/06-visual-odometry-features.png",
         "alt": "Visual odometry features",
         "title": "Visual odometry features",
         "filename": "06-visual-odometry-features.png",
@@ -737,7 +737,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/olive/07-visual-odometry-trajectory.png",
+        "src": "/projects/olive/07-visual-odometry-trajectory.png",
         "alt": "Visual odometry trajectory",
         "title": "Visual odometry trajectory",
         "filename": "07-visual-odometry-trajectory.png",
@@ -751,7 +751,7 @@
     "media": [
       {
         "type": "video",
-        "src": "/my-portfolio/projects/sepsis-atlas/00-uc1-counterfactual-mortality-estimation.mp4",
+        "src": "/projects/sepsis-atlas/00-uc1-counterfactual-mortality-estimation.mp4",
         "alt": "UC1 counterfactual mortality estimation",
         "title": "UC1 counterfactual mortality estimation",
         "filename": "00-uc1-counterfactual-mortality-estimation.mp4",
@@ -759,7 +759,7 @@
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/sepsis-atlas/01-uc2-sepsis-phenotype-extraction.mp4",
+        "src": "/projects/sepsis-atlas/01-uc2-sepsis-phenotype-extraction.mp4",
         "alt": "UC2 sepsis phenotype extraction",
         "title": "UC2 sepsis phenotype extraction",
         "filename": "01-uc2-sepsis-phenotype-extraction.mp4",
@@ -767,7 +767,7 @@
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/sepsis-atlas/02-uc3-biomarker-selection.mp4",
+        "src": "/projects/sepsis-atlas/02-uc3-biomarker-selection.mp4",
         "alt": "UC3 biomarker selection",
         "title": "UC3 biomarker selection",
         "filename": "02-uc3-biomarker-selection.mp4",
@@ -775,7 +775,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/sepsis-atlas/03-ingestion-sequence.png",
+        "src": "/projects/sepsis-atlas/03-ingestion-sequence.png",
         "alt": "Ingestion sequence",
         "title": "Ingestion sequence",
         "filename": "03-ingestion-sequence.png",
@@ -783,7 +783,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/sepsis-atlas/04-query-sequence.png",
+        "src": "/projects/sepsis-atlas/04-query-sequence.png",
         "alt": "Query sequence",
         "title": "Query sequence",
         "filename": "04-query-sequence.png",
@@ -809,7 +809,7 @@
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/sighthound/01-inspecting-a-ladder-in-simulation.mp4",
+        "src": "/projects/sighthound/01-inspecting-a-ladder-in-simulation.mp4",
         "alt": "Inspecting a ladder in simulation",
         "title": "Inspecting a ladder in simulation",
         "filename": "01-inspecting-a-ladder-in-simulation.mp4",
@@ -841,7 +841,7 @@
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/sighthound/04-real-b2-mapping-the-venue.mp4",
+        "src": "/projects/sighthound/04-real-b2-mapping-the-venue.mp4",
         "alt": "Real B2 mapping the venue",
         "title": "Real B2 mapping the venue",
         "filename": "04-real-b2-mapping-the-venue.mp4",
@@ -849,7 +849,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/sighthound/05-architecture.svg",
+        "src": "/projects/sighthound/05-architecture.svg",
         "alt": "Architecture",
         "title": "Architecture",
         "filename": "05-architecture.svg",
@@ -857,7 +857,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/sighthound/06-how-a-patrol-runs.svg",
+        "src": "/projects/sighthound/06-how-a-patrol-runs.svg",
         "alt": "How a patrol runs",
         "title": "How a patrol runs",
         "filename": "06-how-a-patrol-runs.svg",
@@ -865,7 +865,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/sighthound/07-inspecting-a-ladder.svg",
+        "src": "/projects/sighthound/07-inspecting-a-ladder.svg",
         "alt": "Inspecting a ladder",
         "title": "Inspecting a ladder",
         "filename": "07-inspecting-a-ladder.svg",
@@ -873,7 +873,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/sighthound/08-how-one-ladder-is-reviewed.svg",
+        "src": "/projects/sighthound/08-how-one-ladder-is-reviewed.svg",
         "alt": "How one ladder is reviewed",
         "title": "How one ladder is reviewed",
         "filename": "08-how-one-ladder-is-reviewed.svg",
@@ -881,7 +881,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/sighthound/09-how-the-verdict-is-decided.svg",
+        "src": "/projects/sighthound/09-how-the-verdict-is-decided.svg",
         "alt": "How the verdict is decided",
         "title": "How the verdict is decided",
         "filename": "09-how-the-verdict-is-decided.svg",
@@ -889,7 +889,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/sighthound/10-localization.svg",
+        "src": "/projects/sighthound/10-localization.svg",
         "alt": "Localization",
         "title": "Localization",
         "filename": "10-localization.svg",
@@ -897,7 +897,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/sighthound/11-robot-and-operator-laptop.svg",
+        "src": "/projects/sighthound/11-robot-and-operator-laptop.svg",
         "alt": "Robot and operator laptop",
         "title": "Robot and operator laptop",
         "filename": "11-robot-and-operator-laptop.svg",
@@ -905,7 +905,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/sighthound/12-entrance-world-in-the-operator-app.jpg",
+        "src": "/projects/sighthound/12-entrance-world-in-the-operator-app.jpg",
         "alt": "Entrance world in the operator app",
         "title": "Entrance world in the operator app",
         "filename": "12-entrance-world-in-the-operator-app.jpg",
@@ -913,7 +913,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/sighthound/13-semantic-map-of-the-entrance.png",
+        "src": "/projects/sighthound/13-semantic-map-of-the-entrance.png",
         "alt": "Semantic map of the entrance",
         "title": "Semantic map of the entrance",
         "filename": "13-semantic-map-of-the-entrance.png",
@@ -921,7 +921,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/sighthound/14-semantic-map-of-the-site.png",
+        "src": "/projects/sighthound/14-semantic-map-of-the-site.png",
         "alt": "Semantic map of the site",
         "title": "Semantic map of the site",
         "filename": "14-semantic-map-of-the-site.png",
@@ -935,7 +935,7 @@
     "media": [
       {
         "type": "video",
-        "src": "/my-portfolio/projects/vanguard/00-arena-run-tracked-live-in-qgis.mp4",
+        "src": "/projects/vanguard/00-arena-run-tracked-live-in-qgis.mp4",
         "alt": "Arena run tracked live in QGIS",
         "title": "Arena run tracked live in QGIS",
         "filename": "00-arena-run-tracked-live-in-qgis.mp4",
@@ -943,7 +943,7 @@
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/vanguard/01-task-2d-path-traced-in-qgis.mp4",
+        "src": "/projects/vanguard/01-task-2d-path-traced-in-qgis.mp4",
         "alt": "Task 2D path traced in QGIS",
         "title": "Task 2D path traced in QGIS",
         "filename": "01-task-2d-path-traced-in-qgis.mp4",
@@ -951,7 +951,7 @@
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/vanguard/02-task-4a-classifying-the-events.mp4",
+        "src": "/projects/vanguard/02-task-4a-classifying-the-events.mp4",
         "alt": "Task 4A classifying the events",
         "title": "Task 4A classifying the events",
         "filename": "02-task-4a-classifying-the-events.mp4",
@@ -959,7 +959,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/vanguard/03-the-arena.jpg",
+        "src": "/projects/vanguard/03-the-arena.jpg",
         "alt": "The arena",
         "title": "The arena",
         "filename": "03-the-arena.jpg",
@@ -967,7 +967,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/vanguard/04-arena-with-event-images.png",
+        "src": "/projects/vanguard/04-arena-with-event-images.png",
         "alt": "Arena with event images",
         "title": "Arena with event images",
         "filename": "04-arena-with-event-images.png",
@@ -975,7 +975,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/vanguard/05-task-2d-test-output.png",
+        "src": "/projects/vanguard/05-task-2d-test-output.png",
         "alt": "Task 2D test output",
         "title": "Task 2D test output",
         "filename": "05-task-2d-test-output.png",
@@ -1001,7 +1001,7 @@
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/whycode/01-two-markers-tracked.mp4",
+        "src": "/projects/whycode/01-two-markers-tracked.mp4",
         "alt": "Two markers tracked",
         "title": "Two markers tracked",
         "filename": "01-two-markers-tracked.mp4",
@@ -1009,7 +1009,7 @@
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/whycode/02-four-markers-tracked.mp4",
+        "src": "/projects/whycode/02-four-markers-tracked.mp4",
         "alt": "Four markers tracked",
         "title": "Four markers tracked",
         "filename": "02-four-markers-tracked.mp4",
@@ -1017,7 +1017,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/whycode/03-one-frame-through-the-detector.svg",
+        "src": "/projects/whycode/03-one-frame-through-the-detector.svg",
         "alt": "One frame through the detector",
         "title": "One frame through the detector",
         "filename": "03-one-frame-through-the-detector.svg",
@@ -1025,7 +1025,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/whycode/04-whycode-against-apriltag.svg",
+        "src": "/projects/whycode/04-whycode-against-apriltag.svg",
         "alt": "WhyCode against AprilTag",
         "title": "WhyCode against AprilTag",
         "filename": "04-whycode-against-apriltag.svg",
@@ -1033,7 +1033,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/whycode/05-how-the-benchmark-measures.svg",
+        "src": "/projects/whycode/05-how-the-benchmark-measures.svg",
         "alt": "How the benchmark measures",
         "title": "How the benchmark measures",
         "filename": "05-how-the-benchmark-measures.svg",
@@ -1041,7 +1041,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/whycode/06-cpu-per-frame-before-and-after.svg",
+        "src": "/projects/whycode/06-cpu-per-frame-before-and-after.svg",
         "alt": "CPU per frame before and after",
         "title": "CPU per frame before and after",
         "filename": "06-cpu-per-frame-before-and-after.svg",
@@ -1049,7 +1049,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/whycode/07-flame-graphs-before-and-after.svg",
+        "src": "/projects/whycode/07-flame-graphs-before-and-after.svg",
         "alt": "Flame graphs before and after",
         "title": "Flame graphs before and after",
         "filename": "07-flame-graphs-before-and-after.svg",
@@ -1057,7 +1057,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/whycode/08-detection-range.png",
+        "src": "/projects/whycode/08-detection-range.png",
         "alt": "Detection range",
         "title": "Detection range",
         "filename": "08-detection-range.png",
@@ -1065,7 +1065,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/whycode/09-accuracy-over-distance.png",
+        "src": "/projects/whycode/09-accuracy-over-distance.png",
         "alt": "Accuracy over distance",
         "title": "Accuracy over distance",
         "filename": "09-accuracy-over-distance.png",
@@ -1073,7 +1073,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/whycode/10-detection-over-viewing-angle.png",
+        "src": "/projects/whycode/10-detection-over-viewing-angle.png",
         "alt": "Detection over viewing angle",
         "title": "Detection over viewing angle",
         "filename": "10-detection-over-viewing-angle.png",
@@ -1081,7 +1081,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/whycode/11-class-diagram.png",
+        "src": "/projects/whycode/11-class-diagram.png",
         "alt": "Class diagram",
         "title": "Class diagram",
         "filename": "11-class-diagram.png",
@@ -1095,7 +1095,7 @@
     "media": [
       {
         "type": "image",
-        "src": "/my-portfolio/projects/whycode-sim/00-isaac-sim-warehouse-chase-view.jpg",
+        "src": "/projects/whycode-sim/00-isaac-sim-warehouse-chase-view.jpg",
         "alt": "Isaac Sim warehouse chase view",
         "title": "Isaac Sim warehouse chase view",
         "filename": "00-isaac-sim-warehouse-chase-view.jpg",
@@ -1103,7 +1103,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/whycode-sim/01-floor-plans-of-the-test-paths.png",
+        "src": "/projects/whycode-sim/01-floor-plans-of-the-test-paths.png",
         "alt": "Floor plans of the test paths",
         "title": "Floor plans of the test paths",
         "filename": "01-floor-plans-of-the-test-paths.png",
@@ -1111,7 +1111,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/whycode-sim/02-whycode-markers-from-the-robot-camera.jpg",
+        "src": "/projects/whycode-sim/02-whycode-markers-from-the-robot-camera.jpg",
         "alt": "WhyCode markers from the robot camera",
         "title": "WhyCode markers from the robot camera",
         "filename": "02-whycode-markers-from-the-robot-camera.jpg",
@@ -1119,7 +1119,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/whycode-sim/03-whycon-markers-in-the-same-aisle.jpg",
+        "src": "/projects/whycode-sim/03-whycon-markers-in-the-same-aisle.jpg",
         "alt": "WhyCon markers in the same aisle",
         "title": "WhyCon markers in the same aisle",
         "filename": "03-whycon-markers-in-the-same-aisle.jpg",
@@ -1127,7 +1127,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/whycode-sim/04-apriltags-in-the-same-aisle.jpg",
+        "src": "/projects/whycode-sim/04-apriltags-in-the-same-aisle.jpg",
         "alt": "AprilTags in the same aisle",
         "title": "AprilTags in the same aisle",
         "filename": "04-apriltags-in-the-same-aisle.jpg",
@@ -1135,7 +1135,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/whycode-sim/05-range-scene-from-near-to-far.jpg",
+        "src": "/projects/whycode-sim/05-range-scene-from-near-to-far.jpg",
         "alt": "Range scene from near to far",
         "title": "Range scene from near to far",
         "filename": "05-range-scene-from-near-to-far.jpg",
@@ -1143,7 +1143,7 @@
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/whycode-sim/06-marker-incidence-from-0-to-70-degrees.png",
+        "src": "/projects/whycode-sim/06-marker-incidence-from-0-to-70-degrees.png",
         "alt": "Marker incidence from 0 to 70 degrees",
         "title": "Marker incidence from 0 to 70 degrees",
         "filename": "06-marker-incidence-from-0-to-70-degrees.png",

@@ -77,7 +77,7 @@ async function main() {
 
       mediaItems.push({
         type: mediaType,
-        src: `/my-portfolio/projects/${project}/${filename}`,
+        src: `/projects/${project}/${filename}`,
         alt: generateTitle(filename),
         title: generateTitle(filename),
         filename,

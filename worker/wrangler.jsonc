@@ -14,8 +14,8 @@
     // day, about 250 to 450 an answer); anything else is a Gemini model. All four were tried with
     // the real knowledge on 2026-12-01; gemini-3.6-flash hung and is left out on purpose.
     "MODELS": "gemini-3.5-flash-lite,gemini-3.1-flash-lite,@cf/openai/gpt-oss-20b,@cf/mistralai/mistral-small-3.1-24b-instruct",
-    "KNOWLEDGE_URL": "https://adyansh04.github.io/my-portfolio/assistant.txt",
-    "ALLOWED_ORIGINS": "https://adyansh04.github.io",
+    "KNOWLEDGE_URL": "https://adyanshgupta.github.io/assistant.txt",
+    "ALLOWED_ORIGINS": "https://adyanshgupta.github.io,https://adyansh04.github.io",
     // questions answered in a day (UTC): by the assistant in all, and for any one visitor
     "DAILY_LIMIT": "50",
     "VISITOR_DAILY_LIMIT": "20"
