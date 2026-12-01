@@ -3,6 +3,21 @@ import type { Hackathon } from './types';
 
 export const hackathons: Hackathon[] = [
   {
+    "id": 4,
+    "rank": "Overall Winner",
+    "icon": "Trophy",
+    "accent": "#fbbf24",
+    "title": "CTRL Construction Robotics Hackathon 2026",
+    "organizer": "CTRL e.V., RWTH Aachen",
+    "date": "Nov 2026",
+    "description": "Built SightHound for nesseler's Site Safety Patrol challenge: a Unitree B2 quadruped that maps a construction site, inspects every ladder and writes the safety protocol with photo evidence.",
+    "tags": [
+      "Construction Robotics",
+      "Quadruped Inspection",
+      "Site Safety"
+    ]
+  },
+  {
     "id": 1,
     "rank": "1st Place",
     "icon": "Trophy",

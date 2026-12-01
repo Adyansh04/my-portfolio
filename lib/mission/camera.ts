@@ -4,7 +4,7 @@
  * previous zone, so a zone change is a glide, never a cut. Every shot keeps the robot in frame.
  */
 import type { RobotPose } from './store'
-import { PEDESTALS } from './facility'
+import { HALL, PEDESTALS } from './facility'
 
 /** the hall's first beat, as a fraction of the zone: its entry shot is timed against it, not against a fixed 10 */
 const FIRST_PROJECT = 1 / PEDESTALS.length
@@ -22,7 +22,6 @@ export interface Keyframe {
 const R: Vec3 = [0, 0.35, 0]
 const AHEAD_Z: Vec3 = [0, 0.4, 1.4] // robot travels +z (corridor)
 const BACK_Z: Vec3 = [0, 0.5, -1.6] // robot travels -z (archive)
-const HALL: Vec3 = [1.0, 0.35, 0] // robot travels -x; look slightly east so it sits left of centre (DOM card is on the right)
 
 export const SHOTS: Keyframe[][] = [
   // 0 spawn (room x 0..8, z 0..8): low and close, rising as the sweep reveals the room
@@ -81,13 +80,16 @@ const smooth = (u: number) => {
 }
 const lerp3 = (a: Vec3, b: Vec3, u: number): Vec3 => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u]
 
-const AISLE_Z = 38
+const AISLE_Z = HALL.aisleZ
 function resolvePos(k: Keyframe, robot: RobotPose, beat: number): Vec3 {
   if (k.pos === 'hall') {
     // stand across the aisle from the active pedestal, trailing the robot: the robot ends up between camera and hologram
     const p = PEDESTALS[Math.min(PEDESTALS.length - 1, Math.max(0, beat))]
-    // close to the aisle and high: the same-side neighbour pedestals stay behind the camera plane
-    return [robot.x + 4.2, 3.5, AISLE_Z - p.side * 2.6]
+    // Across the aisle and high, a step behind the robot. A whole row is on one side, so the camera
+    // has to sit nearly square to the active pedestal: trail any further and the one before it is
+    // closer to the lens than the one being talked about. Walking either row, travel is screen-right.
+    const x = Math.min(HALL.x1 - 0.8, Math.max(HALL.x0 + 0.8, robot.x - p.dir * 1.6))
+    return [x, 3.5, AISLE_Z - p.side * 2.6]
   }
   if (Array.isArray(k.pos)) return k.pos
   const o = k.pos.follow
@@ -96,9 +98,9 @@ function resolvePos(k: Keyframe, robot: RobotPose, beat: number): Vec3 {
 function resolveLook(k: Keyframe, robot: RobotPose, beat: number): Vec3 {
   if (k.look === 'hall') {
     const p = PEDESTALS[Math.min(PEDESTALS.length - 1, Math.max(0, beat))]
-    // midpoint of robot and hologram, nudged toward the camera's right so both sit left of centre
-    // (south camera looks -z → +x is right; north camera looks +z → -x is right)
-    return [(robot.x + p.x) / 2 - p.side * 1.1, 0.8, (robot.z + p.z) / 2]
+    // midpoint of robot and hologram, aimed a little further along the row so both sit left of
+    // centre (the DOM card is on the right) and the pedestals still to come recede behind it
+    return [(robot.x + p.x) / 2 + p.dir * 1.4, 1.1, (robot.z + p.z) / 2]
   }
   if (Array.isArray(k.look)) return k.look
   const o = k.look.robot

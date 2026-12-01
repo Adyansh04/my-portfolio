@@ -1,6 +1,6 @@
 'use client'
 
-import { useLayoutEffect, useMemo, useRef } from 'react'
+import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { useFrame } from '@react-three/fiber'
 import { RACKS } from '@/lib/mission/facility'
@@ -8,9 +8,8 @@ import { credentialGroups } from '@/content/credentials'
 import { mission } from '@/lib/mission/store'
 import { makeLabelTexture } from '../labels'
 
-const SHELVES = 4
-const BOXES_PER_SHELF = 5
-
+/** The shelving and its archive boxes are modelled in the building (scripts/blender/world); what
+ *  stays here is each rack's registry label, which lights when its group is the one on screen. */
 function Rack({ index }: { index: number }) {
   const r = RACKS[index]
   const group = credentialGroups[Math.floor(index / 2)]
@@ -19,22 +18,7 @@ function Rack({ index }: { index: number }) {
     [group],
   )
   const face = useMemo(() => new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }), [tex])
-  const boxes = useRef<THREE.InstancedMesh>(null)
   const label = useRef<THREE.MeshStandardMaterial>(null)
-  const tmp = useMemo(() => new THREE.Object3D(), [])
-  useLayoutEffect(() => {
-    const m = boxes.current
-    if (!m) return
-    let k = 0
-    for (let s = 0; s < SHELVES; s++)
-      for (let b = 0; b < BOXES_PER_SHELF; b++) {
-        tmp.position.set(0, 0.28 + s * 0.5, -1.0 + b * 0.5 + ((s * 7 + b * 3) % 5) * 0.01)
-        tmp.scale.set(1, 0.85 + ((s + b) % 3) * 0.08, 1)
-        tmp.updateMatrix()
-        m.setMatrixAt(k++, tmp.matrix)
-      }
-    m.instanceMatrix.needsUpdate = true
-  }, [tmp])
   useFrame((_, dt) => {
     const on = mission.zone === 5 && mission.beat === Math.floor(index / 2) ? 1 : 0.12
     if (label.current) label.current.emissiveIntensity += (on - label.current.emissiveIntensity) * Math.min(1, dt * 4)
@@ -44,23 +28,6 @@ function Rack({ index }: { index: number }) {
   const yaw = r.side === 1 ? Math.PI : 0
   return (
     <group position={[r.x - r.side * 0.25, 0, r.z]} rotation={[0, yaw, 0]}>
-      {/* uprights + shelves */}
-      {[-1.25, 1.25].map((z) => (
-        <mesh key={z} position={[0, 1.1, z]}>
-          <boxGeometry args={[0.45, 2.2, 0.04]} />
-          <meshStandardMaterial color="#1b222c" roughness={0.8} />
-        </mesh>
-      ))}
-      {Array.from({ length: SHELVES + 1 }, (_, s) => (
-        <mesh key={s} position={[0, 0.08 + s * 0.5, 0]}>
-          <boxGeometry args={[0.45, 0.03, 2.5]} />
-          <meshStandardMaterial color="#2a3340" roughness={0.8} />
-        </mesh>
-      ))}
-      <instancedMesh ref={boxes} args={[undefined, undefined, SHELVES * BOXES_PER_SHELF]}>
-        <boxGeometry args={[0.36, 0.36, 0.42]} />
-        <meshStandardMaterial color="#141a22" roughness={0.9} />
-      </instancedMesh>
       {/* label strip on the front edge of the top shelf */}
       <mesh position={[0.26, 2.05, 0]} rotation={[0, Math.PI / 2, 0]}>
         <planeGeometry args={[1.6, 0.42]} />

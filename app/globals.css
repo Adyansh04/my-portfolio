@@ -356,3 +356,15 @@ html[data-static='true'] .pz {
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }
+
+/* the project media carousel: each item fades in as it replaces the last */
+@keyframes media-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.media-fade {
+  animation: media-fade 0.4s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .media-fade { animation: none; }
+}

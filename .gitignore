@@ -22,3 +22,13 @@ assets-src/
 # static export: the deploy workflow rebuilds it and uploads its own copy, so a committed one is
 # never used and stores every video in public/projects a second time
 out/
+
+# the Blender world builder's intermediates: the plan it reads, and the raw bake before packing
+scripts/blender/world/world.json
+.cache/
+__pycache__/
+
+# what the AI assistant knows, generated from content/ by scripts/assistant-knowledge.mjs
+public/assistant.txt
+worker/src/knowledge.js
+worker/.wrangler/

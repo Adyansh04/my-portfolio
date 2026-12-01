@@ -1,69 +1,109 @@
 {
   "abu-robocon": {
     "project": "abu-robocon",
-    "total": 2,
+    "total": 3,
     "media": [
       {
         "type": "video",
-        "src": "/my-portfolio/projects/abu-robocon/Robocon 2.mp4",
-        "alt": "Robocon 2",
-        "title": "Robocon 2",
-        "filename": "Robocon 2.mp4",
-        "size": 6750208
+        "src": "/my-portfolio/projects/abu-robocon/00-r2-grain-picking-and-storing.mp4",
+        "alt": "R2 grain picking and storing",
+        "title": "R2 grain picking and storing",
+        "filename": "00-r2-grain-picking-and-storing.mp4",
+        "size": 6689816
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/abu-robocon/Robocon 3.mp4",
-        "alt": "Robocon 3",
-        "title": "Robocon 3",
-        "filename": "Robocon 3.mp4",
-        "size": 8519680
+        "src": "/my-portfolio/projects/abu-robocon/01-ball-and-silo-detection-with-yolo.mp4",
+        "alt": "Ball and silo detection with YOLO",
+        "title": "Ball and silo detection with YOLO",
+        "filename": "01-ball-and-silo-detection-with-yolo.mp4",
+        "size": 7450153
+      },
+      {
+        "type": "video",
+        "src": "/my-portfolio/projects/abu-robocon/02-r1-seedling-picking-and-placing.mp4",
+        "alt": "R1 seedling picking and placing",
+        "title": "R1 seedling picking and placing",
+        "filename": "02-r1-seedling-picking-and-placing.mp4",
+        "size": 8390145
       }
     ]
   },
   "agrobot": {
     "project": "agrobot",
-    "total": 5,
+    "total": 9,
     "media": [
       {
+        "type": "video",
+        "src": "/my-portfolio/projects/agrobot/00-claw-at-the-cotton-plant.mp4",
+        "alt": "Claw at the cotton plant",
+        "title": "Claw at the cotton plant",
+        "filename": "00-claw-at-the-cotton-plant.mp4",
+        "size": 11301941
+      },
+      {
+        "type": "video",
+        "src": "/my-portfolio/projects/agrobot/01-at-the-collection-box.mp4",
+        "alt": "At the collection box",
+        "title": "At the collection box",
+        "filename": "01-at-the-collection-box.mp4",
+        "size": 12178337
+      },
+      {
+        "type": "video",
+        "src": "/my-portfolio/projects/agrobot/02-arm-working-on-the-plant.mp4",
+        "alt": "Arm working on the plant",
+        "title": "Arm working on the plant",
+        "filename": "02-arm-working-on-the-plant.mp4",
+        "size": 18690124
+      },
+      {
         "type": "image",
-        "src": "/my-portfolio/projects/agrobot/AgroBot_back.png",
-        "alt": "AgroBot Back",
-        "title": "AgroBot Back",
-        "filename": "AgroBot_back.png",
+        "src": "/my-portfolio/projects/agrobot/03-robot-at-a-cotton-plant.webp",
+        "alt": "Robot at a cotton plant",
+        "title": "Robot at a cotton plant",
+        "filename": "03-robot-at-a-cotton-plant.webp",
+        "size": 1338700
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/agrobot/04-cad-front.png",
+        "alt": "CAD front",
+        "title": "CAD front",
+        "filename": "04-cad-front.png",
+        "size": 2813428
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/agrobot/05-cad-back.png",
+        "alt": "CAD back",
+        "title": "CAD back",
+        "filename": "05-cad-back.png",
         "size": 2726077
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/agrobot/AgroBot_front.png",
-        "alt": "AgroBot Front",
-        "title": "AgroBot Front",
-        "filename": "AgroBot_front.png",
-        "size": 2813428
+        "src": "/my-portfolio/projects/agrobot/06-electrical-connections.png",
+        "alt": "Electrical connections",
+        "title": "Electrical connections",
+        "filename": "06-electrical-connections.png",
+        "size": 915771
       },
       {
-        "type": "video",
-        "src": "/my-portfolio/projects/agrobot/demo_1.mp4",
-        "alt": "Demo 1",
-        "title": "Demo 1",
-        "filename": "demo_1.mp4",
-        "size": 45105220
+        "type": "image",
+        "src": "/my-portfolio/projects/agrobot/07-perf-boards-front.webp",
+        "alt": "Perf boards front",
+        "title": "Perf boards front",
+        "filename": "07-perf-boards-front.webp",
+        "size": 3155612
       },
       {
-        "type": "video",
-        "src": "/my-portfolio/projects/agrobot/demo_2.mp4",
-        "alt": "Demo 2",
-        "title": "Demo 2",
-        "filename": "demo_2.mp4",
-        "size": 48019964
-      },
-      {
-        "type": "video",
-        "src": "/my-portfolio/projects/agrobot/demo_3.mp4",
-        "alt": "Demo 3",
-        "title": "Demo 3",
-        "filename": "demo_3.mp4",
-        "size": 69507898
+        "type": "image",
+        "src": "/my-portfolio/projects/agrobot/08-perf-boards-back.webp",
+        "alt": "Perf boards back",
+        "title": "Perf boards back",
+        "filename": "08-perf-boards-back.webp",
+        "size": 3186924
       }
     ]
   },
@@ -74,40 +114,40 @@
       {
         "type": "image",
         "src": "/my-portfolio/projects/ai-robotics/01-robot-task.jpg",
-        "alt": "Robot Task",
-        "title": "Robot Task",
+        "alt": "Robot task",
+        "title": "Robot task",
         "filename": "01-robot-task.jpg",
         "size": 2951159
       },
       {
         "type": "video",
         "src": "/my-portfolio/projects/ai-robotics/02-robot-setup.mp4",
-        "alt": "Robot Setup",
-        "title": "Robot Setup",
+        "alt": "Robot setup",
+        "title": "Robot setup",
         "filename": "02-robot-setup.mp4",
         "size": 2793637
       },
       {
         "type": "image",
         "src": "/my-portfolio/projects/ai-robotics/03-lab-workspace.jpg",
-        "alt": "Lab Workspace",
-        "title": "Lab Workspace",
+        "alt": "Lab workspace",
+        "title": "Lab workspace",
         "filename": "03-lab-workspace.jpg",
         "size": 2341584
       },
       {
         "type": "video",
         "src": "/my-portfolio/projects/ai-robotics/04-obstacle-avoidance.mp4",
-        "alt": "Obstacle Avoidance",
-        "title": "Obstacle Avoidance",
+        "alt": "Obstacle avoidance",
+        "title": "Obstacle avoidance",
         "filename": "04-obstacle-avoidance.mp4",
         "size": 11277426
       },
       {
         "type": "image",
         "src": "/my-portfolio/projects/ai-robotics/05-3d-visualization.png",
-        "alt": "3d Visualization",
-        "title": "3d Visualization",
+        "alt": "3D visualization",
+        "title": "3D visualization",
         "filename": "05-3d-visualization.png",
         "size": 1822003
       },
@@ -121,133 +161,381 @@
       }
     ]
   },
+  "canopy": {
+    "project": "canopy",
+    "total": 19,
+    "media": [
+      {
+        "type": "video",
+        "src": "",
+        "alt": "Exploring an apartment",
+        "title": "Exploring an apartment",
+        "filename": "00-exploring-an-apartment.github",
+        "size": 0,
+        "remote": {
+          "repo": "Adyansh04/grove-g1",
+          "asset": "347d91c4-3810-4e02-85bc-f8b860215505"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/canopy/01-semantic-map-of-the-flat.png",
+        "alt": "Semantic map of the flat",
+        "title": "Semantic map of the flat",
+        "filename": "01-semantic-map-of-the-flat.png",
+        "size": 241333
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/canopy/02-the-simulated-flat.jpg",
+        "alt": "The simulated flat",
+        "title": "The simulated flat",
+        "filename": "02-the-simulated-flat.jpg",
+        "size": 144438
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/canopy/03-frontier-pass.png",
+        "alt": "Frontier pass",
+        "title": "Frontier pass",
+        "filename": "03-frontier-pass.png",
+        "size": 351121
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/canopy/04-camera-pass.png",
+        "alt": "Camera pass",
+        "title": "Camera pass",
+        "filename": "04-camera-pass.png",
+        "size": 390186
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/canopy/05-exploration-finished.png",
+        "alt": "Exploration finished",
+        "title": "Exploration finished",
+        "filename": "05-exploration-finished.png",
+        "size": 399697
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/canopy/06-approach-pose-for-each-object.png",
+        "alt": "Approach pose for each object",
+        "title": "Approach pose for each object",
+        "filename": "06-approach-pose-for-each-object.png",
+        "size": 140705
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/canopy/07-ground-truth-of-the-flat.png",
+        "alt": "Ground truth of the flat",
+        "title": "Ground truth of the flat",
+        "filename": "07-ground-truth-of-the-flat.png",
+        "size": 33399
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/canopy/08-path-walked-through-the-flat.png",
+        "alt": "Path walked through the flat",
+        "title": "Path walked through the flat",
+        "filename": "08-path-walked-through-the-flat.png",
+        "size": 59618
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/canopy/09-end-of-the-frontier-pass.png",
+        "alt": "End of the frontier pass",
+        "title": "End of the frontier pass",
+        "filename": "09-end-of-the-frontier-pass.png",
+        "size": 22271
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/canopy/10-map-editor-overview.png",
+        "alt": "Map editor overview",
+        "title": "Map editor overview",
+        "filename": "10-map-editor-overview.png",
+        "size": 168709
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/canopy/11-map-editor-a-room.png",
+        "alt": "Map editor a room",
+        "title": "Map editor a room",
+        "filename": "11-map-editor-a-room.png",
+        "size": 135793
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/canopy/12-map-editor-review-list.png",
+        "alt": "Map editor review list",
+        "title": "Map editor review list",
+        "filename": "12-map-editor-review-list.png",
+        "size": 130507
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/canopy/13-map-editor-an-object.png",
+        "alt": "Map editor an object",
+        "title": "Map editor an object",
+        "filename": "13-map-editor-an-object.png",
+        "size": 82240
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/canopy/14-map-editor-adding-an-object.png",
+        "alt": "Map editor adding an object",
+        "title": "Map editor adding an object",
+        "filename": "14-map-editor-adding-an-object.png",
+        "size": 77388
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/canopy/15-map-editor-merging-objects.png",
+        "alt": "Map editor merging objects",
+        "title": "Map editor merging objects",
+        "filename": "15-map-editor-merging-objects.png",
+        "size": 98748
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/canopy/16-map-editor-splitting-an-object.png",
+        "alt": "Map editor splitting an object",
+        "title": "Map editor splitting an object",
+        "filename": "16-map-editor-splitting-an-object.png",
+        "size": 70965
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/canopy/17-map-editor-relabelling.png",
+        "alt": "Map editor relabelling",
+        "title": "Map editor relabelling",
+        "filename": "17-map-editor-relabelling.png",
+        "size": 136924
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/canopy/18-map-editor-removing-an-object.png",
+        "alt": "Map editor removing an object",
+        "title": "Map editor removing an object",
+        "filename": "18-map-editor-removing-an-object.png",
+        "size": 118314
+      }
+    ]
+  },
   "drone-systems": {
     "project": "drone-systems",
     "total": 5,
     "media": [
       {
         "type": "video",
-        "src": "/my-portfolio/projects/drone-systems/Aruco Warehouse.mp4",
-        "alt": "Aruco Warehouse",
-        "title": "Aruco Warehouse",
-        "filename": "Aruco Warehouse.mp4",
+        "src": "/my-portfolio/projects/drone-systems/00-tello-following-aruco-markers.mp4",
+        "alt": "Tello following ArUco markers",
+        "title": "Tello following ArUco markers",
+        "filename": "00-tello-following-aruco-markers.mp4",
         "size": 42953277
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/drone-systems/Tello object detect flip.mp4",
-        "alt": "Tello Object Detect Flip",
-        "title": "Tello Object Detect Flip",
-        "filename": "Tello object detect flip.mp4",
+        "src": "/my-portfolio/projects/drone-systems/01-tello-object-detection-and-flip.mp4",
+        "alt": "Tello object detection and flip",
+        "title": "Tello object detection and flip",
+        "filename": "01-tello-object-detection-and-flip.mp4",
         "size": 74591223
       },
       {
-        "type": "image",
-        "src": "/my-portfolio/projects/drone-systems/image.png",
-        "alt": "Image",
-        "title": "Image",
-        "filename": "image.png",
-        "size": 1412493
-      },
-      {
         "type": "video",
-        "src": "/my-portfolio/projects/drone-systems/tello swarm.mp4",
-        "alt": "Tello Swarm",
-        "title": "Tello Swarm",
-        "filename": "tello swarm.mp4",
+        "src": "/my-portfolio/projects/drone-systems/02-tello-swarm.mp4",
+        "alt": "Tello swarm",
+        "title": "Tello swarm",
+        "filename": "02-tello-swarm.mp4",
         "size": 9726632
       },
       {
         "type": "image",
-        "src": "/my-portfolio/projects/drone-systems/tello.svg",
-        "alt": "Tello",
-        "title": "Tello",
-        "filename": "tello.svg",
+        "src": "/my-portfolio/projects/drone-systems/03-tello-node-graph.svg",
+        "alt": "Tello node graph",
+        "title": "Tello node graph",
+        "filename": "03-tello-node-graph.svg",
         "size": 418199
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/drone-systems/04-drone-on-the-bench.png",
+        "alt": "Drone on the bench",
+        "title": "Drone on the bench",
+        "filename": "04-drone-on-the-bench.png",
+        "size": 1412493
       }
     ]
   },
   "go2-inspection": {
     "project": "go2-inspection",
-    "total": 5,
+    "total": 8,
     "media": [
       {
         "type": "video",
         "src": "/my-portfolio/projects/go2-inspection/00-full-go2-demo.mp4",
-        "alt": "Full Go2 Demo",
-        "title": "Full Go2 Demo",
+        "alt": "Full Go2 demo",
+        "title": "Full Go2 demo",
         "filename": "00-full-go2-demo.mp4",
         "size": 2384530
       },
       {
         "type": "video",
         "src": "/my-portfolio/projects/go2-inspection/01-frontier-exploration.mp4",
-        "alt": "Frontier Exploration",
-        "title": "Frontier Exploration",
+        "alt": "Frontier exploration",
+        "title": "Frontier exploration",
         "filename": "01-frontier-exploration.mp4",
         "size": 1900705
       },
       {
         "type": "video",
         "src": "/my-portfolio/projects/go2-inspection/02-zone-segmentation.mp4",
-        "alt": "Zone Segmentation",
-        "title": "Zone Segmentation",
+        "alt": "Zone segmentation",
+        "title": "Zone segmentation",
         "filename": "02-zone-segmentation.mp4",
         "size": 269759
       },
       {
         "type": "video",
         "src": "/my-portfolio/projects/go2-inspection/03-zone-inspection.mp4",
-        "alt": "Zone Inspection",
-        "title": "Zone Inspection",
+        "alt": "Zone inspection",
+        "title": "Zone inspection",
         "filename": "03-zone-inspection.mp4",
         "size": 656196
       },
       {
         "type": "video",
         "src": "/my-portfolio/projects/go2-inspection/04-zone-report.mp4",
-        "alt": "Zone Report",
-        "title": "Zone Report",
+        "alt": "Zone report",
+        "title": "Zone report",
         "filename": "04-zone-report.mp4",
         "size": 617706
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/go2-inspection/05-facility-floor-plan.png",
+        "alt": "Facility floor plan",
+        "title": "Facility floor plan",
+        "filename": "05-facility-floor-plan.png",
+        "size": 9613
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/go2-inspection/06-zones-on-the-floor-plan.png",
+        "alt": "Zones on the floor plan",
+        "title": "Zones on the floor plan",
+        "filename": "06-zones-on-the-floor-plan.png",
+        "size": 20191
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/go2-inspection/07-zones-and-gauges-on-the-mapped-facility.png",
+        "alt": "Zones and gauges on the mapped facility",
+        "title": "Zones and gauges on the mapped facility",
+        "filename": "07-zones-and-gauges-on-the-mapped-facility.png",
+        "size": 19851
       }
     ]
   },
   "grove-g1": {
     "project": "grove-g1",
-    "total": 4,
+    "total": 8,
     "media": [
       {
         "type": "video",
-        "src": "/my-portfolio/projects/grove-g1/00-pick-and-place-mission.mp4",
-        "alt": "Pick And Place Mission",
-        "title": "Pick And Place Mission",
-        "filename": "00-pick-and-place-mission.mp4",
+        "src": "",
+        "alt": "Live on the real G1",
+        "title": "Live on the real G1",
+        "filename": "00-live-on-the-real-g1.github",
+        "size": 0,
+        "remote": {
+          "repo": "Adyansh04/grove-g1",
+          "asset": "ebe96eb2-2a23-461e-9b45-3257a3db3dda"
+        }
+      },
+      {
+        "type": "video",
+        "src": "/my-portfolio/projects/grove-g1/01-pick-and-place-mission.mp4",
+        "alt": "Pick and place mission",
+        "title": "Pick and place mission",
+        "filename": "01-pick-and-place-mission.mp4",
         "size": 12246214
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/grove-g1/01-nav2-navigation.mp4",
-        "alt": "Nav2 Navigation",
-        "title": "Nav2 Navigation",
-        "filename": "01-nav2-navigation.mp4",
+        "src": "/my-portfolio/projects/grove-g1/02-nav2-navigation.mp4",
+        "alt": "Nav2 navigation",
+        "title": "Nav2 navigation",
+        "filename": "02-nav2-navigation.mp4",
         "size": 5919443
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/grove-g1/02-moveit-dual-arm-planning.mp4",
-        "alt": "Moveit Dual Arm Planning",
-        "title": "Moveit Dual Arm Planning",
-        "filename": "02-moveit-dual-arm-planning.mp4",
+        "src": "/my-portfolio/projects/grove-g1/03-moveit-dual-arm-planning.mp4",
+        "alt": "MoveIt dual arm planning",
+        "title": "MoveIt dual arm planning",
+        "filename": "03-moveit-dual-arm-planning.mp4",
         "size": 3052269
       },
       {
+        "type": "video",
+        "src": "",
+        "alt": "Canopy exploring the lab on the real G1",
+        "title": "Canopy exploring the lab on the real G1",
+        "filename": "04-canopy-exploring-the-lab-on-the-real-g1.github",
+        "size": 0,
+        "remote": {
+          "repo": "Adyansh04/grove-g1",
+          "asset": "edcfee73-0cc6-4302-b754-59355ed0ff46"
+        }
+      },
+      {
+        "type": "video",
+        "src": "",
+        "alt": "Canopy exploring an apartment",
+        "title": "Canopy exploring an apartment",
+        "filename": "05-canopy-exploring-an-apartment.github",
+        "size": 0,
+        "remote": {
+          "repo": "Adyansh04/grove-g1",
+          "asset": "347d91c4-3810-4e02-85bc-f8b860215505"
+        }
+      },
+      {
+        "type": "video",
+        "src": "",
+        "alt": "NervROS fetching a mug",
+        "title": "NervROS fetching a mug",
+        "filename": "06-nervros-fetching-a-mug.github",
+        "size": 0,
+        "remote": {
+          "repo": "Adyansh04/grove-g1",
+          "asset": "9db9e88d-0e8f-4cfe-8ed9-3682b3a96143"
+        }
+      },
+      {
         "type": "image",
-        "src": "/my-portfolio/projects/grove-g1/03-architecture.svg",
+        "src": "/my-portfolio/projects/grove-g1/07-architecture.svg",
         "alt": "Architecture",
         "title": "Architecture",
-        "filename": "03-architecture.svg",
-        "size": 21098
+        "filename": "07-architecture.svg",
+        "size": 34590
+      }
+    ]
+  },
+  "hex-game": {
+    "project": "hex-game",
+    "total": 1,
+    "media": [
+      {
+        "type": "video",
+        "src": "/my-portfolio/projects/hex-game/00-winning-the-hackathon-final.mp4",
+        "alt": "Winning the hackathon final",
+        "title": "Winning the hackathon final",
+        "filename": "00-winning-the-hackathon-final.mp4",
+        "size": 794462
       }
     ]
   },
@@ -257,11 +545,133 @@
     "media": [
       {
         "type": "video",
-        "src": "/my-portfolio/projects/kiwi-drive/3-wheel-omni.mp4",
-        "alt": "Wheel Omni",
-        "title": "Wheel Omni",
-        "filename": "3-wheel-omni.mp4",
+        "src": "/my-portfolio/projects/kiwi-drive/00-three-wheel-omni-drive-test.mp4",
+        "alt": "Three wheel omni drive test",
+        "title": "Three wheel omni drive test",
+        "filename": "00-three-wheel-omni-drive-test.mp4",
         "size": 10577308
+      }
+    ]
+  },
+  "nervros": {
+    "project": "nervros",
+    "total": 14,
+    "media": [
+      {
+        "type": "video",
+        "src": "/my-portfolio/projects/nervros/00-fetching-a-mug-on-request.mp4",
+        "alt": "Fetching a mug on request",
+        "title": "Fetching a mug on request",
+        "filename": "00-fetching-a-mug-on-request.mp4",
+        "size": 4524918
+      },
+      {
+        "type": "video",
+        "src": "/my-portfolio/projects/nervros/01-nav2-slow-zone-and-collision-monitor.mp4",
+        "alt": "Nav2 slow zone and collision monitor",
+        "title": "Nav2 slow zone and collision monitor",
+        "filename": "01-nav2-slow-zone-and-collision-monitor.mp4",
+        "size": 6299792
+      },
+      {
+        "type": "video",
+        "src": "",
+        "alt": "MoveIt from chat",
+        "title": "MoveIt from chat",
+        "filename": "02-moveit-from-chat.github",
+        "size": 0,
+        "remote": {
+          "repo": "Adyansh04/nervros",
+          "asset": "f6234f46-2ef1-4e02-ab06-115bab6d5782"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/nervros/03-how-a-mission-runs.svg",
+        "alt": "How a mission runs",
+        "title": "How a mission runs",
+        "filename": "03-how-a-mission-runs.svg",
+        "size": 63746
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/nervros/04-plan-waiting-for-approval.png",
+        "alt": "Plan waiting for approval",
+        "title": "Plan waiting for approval",
+        "filename": "04-plan-waiting-for-approval.png",
+        "size": 363450
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/nervros/05-the-operator-window.png",
+        "alt": "The operator window",
+        "title": "The operator window",
+        "filename": "05-the-operator-window.png",
+        "size": 227135
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/nervros/06-agent-tab-and-its-models.png",
+        "alt": "Agent tab and its models",
+        "title": "Agent tab and its models",
+        "filename": "06-agent-tab-and-its-models.png",
+        "size": 268442
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/nervros/07-a-plan-with-nav2-and-moveit-steps.png",
+        "alt": "A plan with Nav2 and MoveIt steps",
+        "title": "A plan with Nav2 and MoveIt steps",
+        "filename": "07-a-plan-with-nav2-and-moveit-steps.png",
+        "size": 80380
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/nervros/08-a-failed-mission-reported-in-chat.png",
+        "alt": "A failed mission reported in chat",
+        "title": "A failed mission reported in chat",
+        "filename": "08-a-failed-mission-reported-in-chat.png",
+        "size": 55691
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/nervros/09-camera-check-with-numbered-marks.jpg",
+        "alt": "Camera check with numbered marks",
+        "title": "Camera check with numbered marks",
+        "filename": "09-camera-check-with-numbered-marks.jpg",
+        "size": 59777
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/nervros/10-robot-panel-and-driving-by-hand.png",
+        "alt": "Robot panel and driving by hand",
+        "title": "Robot panel and driving by hand",
+        "filename": "10-robot-panel-and-driving-by-hand.png",
+        "size": 87921
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/nervros/11-world-panel-rooms-zones-and-places.png",
+        "alt": "World panel rooms zones and places",
+        "title": "World panel rooms zones and places",
+        "filename": "11-world-panel-rooms-zones-and-places.png",
+        "size": 66918
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/nervros/12-mapping-a-new-building.png",
+        "alt": "Mapping a new building",
+        "title": "Mapping a new building",
+        "filename": "12-mapping-a-new-building.png",
+        "size": 312092
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/nervros/13-world-editor.png",
+        "alt": "World editor",
+        "title": "World editor",
+        "filename": "13-world-editor.png",
+        "size": 193457
       }
     ]
   },
@@ -272,64 +682,64 @@
       {
         "type": "video",
         "src": "/my-portfolio/projects/olive/00-maze-loop-demo.mp4",
-        "alt": "Maze Loop Demo",
-        "title": "Maze Loop Demo",
+        "alt": "Maze loop demo",
+        "title": "Maze loop demo",
         "filename": "00-maze-loop-demo.mp4",
         "size": 9240395
       },
       {
         "type": "image",
         "src": "/my-portfolio/projects/olive/01-trajectory-vs-ground-truth.png",
-        "alt": "Trajectory Vs Ground Truth",
-        "title": "Trajectory Vs Ground Truth",
+        "alt": "Trajectory vs ground truth",
+        "title": "Trajectory vs ground truth",
         "filename": "01-trajectory-vs-ground-truth.png",
         "size": 53691
       },
       {
         "type": "image",
         "src": "/my-portfolio/projects/olive/02-local-vs-wheel-odometry.png",
-        "alt": "Local Vs Wheel Odometry",
-        "title": "Local Vs Wheel Odometry",
+        "alt": "Local vs wheel odometry",
+        "title": "Local vs wheel odometry",
         "filename": "02-local-vs-wheel-odometry.png",
         "size": 87566
       },
       {
         "type": "image",
         "src": "/my-portfolio/projects/olive/03-accuracy-over-time.png",
-        "alt": "Accuracy Over Time",
-        "title": "Accuracy Over Time",
+        "alt": "Accuracy over time",
+        "title": "Accuracy over time",
         "filename": "03-accuracy-over-time.png",
         "size": 70193
       },
       {
         "type": "image",
         "src": "/my-portfolio/projects/olive/04-odometry-continuity.png",
-        "alt": "Odometry Continuity",
-        "title": "Odometry Continuity",
+        "alt": "Odometry continuity",
+        "title": "Odometry continuity",
         "filename": "04-odometry-continuity.png",
         "size": 84254
       },
       {
         "type": "image",
         "src": "/my-portfolio/projects/olive/05-bias-estimation.png",
-        "alt": "Bias Estimation",
-        "title": "Bias Estimation",
+        "alt": "Bias estimation",
+        "title": "Bias estimation",
         "filename": "05-bias-estimation.png",
         "size": 127331
       },
       {
         "type": "image",
         "src": "/my-portfolio/projects/olive/06-visual-odometry-features.png",
-        "alt": "Visual Odometry Features",
-        "title": "Visual Odometry Features",
+        "alt": "Visual odometry features",
+        "title": "Visual odometry features",
         "filename": "06-visual-odometry-features.png",
         "size": 534797
       },
       {
         "type": "image",
         "src": "/my-portfolio/projects/olive/07-visual-odometry-trajectory.png",
-        "alt": "Visual Odometry Trajectory",
-        "title": "Visual Odometry Trajectory",
+        "alt": "Visual odometry trajectory",
+        "title": "Visual odometry trajectory",
         "filename": "07-visual-odometry-trajectory.png",
         "size": 76300
       }
@@ -340,88 +750,404 @@
     "total": 5,
     "media": [
       {
-        "type": "image",
-        "src": "/my-portfolio/projects/sepsis-atlas/architecture1.png",
-        "alt": "Architecture1",
-        "title": "Architecture1",
-        "filename": "architecture1.png",
-        "size": 168710
-      },
-      {
-        "type": "image",
-        "src": "/my-portfolio/projects/sepsis-atlas/architecture2.png",
-        "alt": "Architecture2",
-        "title": "Architecture2",
-        "filename": "architecture2.png",
-        "size": 234162
-      },
-      {
         "type": "video",
-        "src": "/my-portfolio/projects/sepsis-atlas/uc1.mp4",
-        "alt": "Uc1",
-        "title": "Uc1",
-        "filename": "uc1.mp4",
+        "src": "/my-portfolio/projects/sepsis-atlas/00-uc1-counterfactual-mortality-estimation.mp4",
+        "alt": "UC1 counterfactual mortality estimation",
+        "title": "UC1 counterfactual mortality estimation",
+        "filename": "00-uc1-counterfactual-mortality-estimation.mp4",
         "size": 31628953
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/sepsis-atlas/uc2.mp4",
-        "alt": "Uc2",
-        "title": "Uc2",
-        "filename": "uc2.mp4",
+        "src": "/my-portfolio/projects/sepsis-atlas/01-uc2-sepsis-phenotype-extraction.mp4",
+        "alt": "UC2 sepsis phenotype extraction",
+        "title": "UC2 sepsis phenotype extraction",
+        "filename": "01-uc2-sepsis-phenotype-extraction.mp4",
         "size": 16389554
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/sepsis-atlas/uc3.mp4",
-        "alt": "Uc3",
-        "title": "Uc3",
-        "filename": "uc3.mp4",
+        "src": "/my-portfolio/projects/sepsis-atlas/02-uc3-biomarker-selection.mp4",
+        "alt": "UC3 biomarker selection",
+        "title": "UC3 biomarker selection",
+        "filename": "02-uc3-biomarker-selection.mp4",
         "size": 32517616
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/sepsis-atlas/03-ingestion-sequence.png",
+        "alt": "Ingestion sequence",
+        "title": "Ingestion sequence",
+        "filename": "03-ingestion-sequence.png",
+        "size": 168710
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/sepsis-atlas/04-query-sequence.png",
+        "alt": "Query sequence",
+        "title": "Query sequence",
+        "filename": "04-query-sequence.png",
+        "size": 234162
+      }
+    ]
+  },
+  "sighthound": {
+    "project": "sighthound",
+    "total": 15,
+    "media": [
+      {
+        "type": "video",
+        "src": "",
+        "alt": "Full patrol of the venue room at 10x",
+        "title": "Full patrol of the venue room at 10x",
+        "filename": "00-full-patrol-of-the-venue-room-at-10x.github",
+        "size": 0,
+        "remote": {
+          "repo": "Adyansh04/SightHound",
+          "asset": "e82d1c92-8af8-4260-8329-302a1f20e3fa"
+        }
+      },
+      {
+        "type": "video",
+        "src": "/my-portfolio/projects/sighthound/01-inspecting-a-ladder-in-simulation.mp4",
+        "alt": "Inspecting a ladder in simulation",
+        "title": "Inspecting a ladder in simulation",
+        "filename": "01-inspecting-a-ladder-in-simulation.mp4",
+        "size": 8039849
+      },
+      {
+        "type": "video",
+        "src": "",
+        "alt": "Review report and protocol",
+        "title": "Review report and protocol",
+        "filename": "02-review-report-and-protocol.github",
+        "size": 0,
+        "remote": {
+          "repo": "Adyansh04/SightHound",
+          "asset": "05dcd793-174c-45e3-a431-cf9f95ceb1a8"
+        }
+      },
+      {
+        "type": "video",
+        "src": "",
+        "alt": "Ladder report and PDF export",
+        "title": "Ladder report and PDF export",
+        "filename": "03-ladder-report-and-pdf-export.github",
+        "size": 0,
+        "remote": {
+          "repo": "Adyansh04/SightHound",
+          "asset": "3e4890db-729f-4e94-94b5-a5b66ae72a86"
+        }
+      },
+      {
+        "type": "video",
+        "src": "/my-portfolio/projects/sighthound/04-real-b2-mapping-the-venue.mp4",
+        "alt": "Real B2 mapping the venue",
+        "title": "Real B2 mapping the venue",
+        "filename": "04-real-b2-mapping-the-venue.mp4",
+        "size": 3345961
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/sighthound/05-architecture.svg",
+        "alt": "Architecture",
+        "title": "Architecture",
+        "filename": "05-architecture.svg",
+        "size": 39649
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/sighthound/06-how-a-patrol-runs.svg",
+        "alt": "How a patrol runs",
+        "title": "How a patrol runs",
+        "filename": "06-how-a-patrol-runs.svg",
+        "size": 41153
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/sighthound/07-inspecting-a-ladder.svg",
+        "alt": "Inspecting a ladder",
+        "title": "Inspecting a ladder",
+        "filename": "07-inspecting-a-ladder.svg",
+        "size": 39190
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/sighthound/08-how-one-ladder-is-reviewed.svg",
+        "alt": "How one ladder is reviewed",
+        "title": "How one ladder is reviewed",
+        "filename": "08-how-one-ladder-is-reviewed.svg",
+        "size": 46132
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/sighthound/09-how-the-verdict-is-decided.svg",
+        "alt": "How the verdict is decided",
+        "title": "How the verdict is decided",
+        "filename": "09-how-the-verdict-is-decided.svg",
+        "size": 34428
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/sighthound/10-localization.svg",
+        "alt": "Localization",
+        "title": "Localization",
+        "filename": "10-localization.svg",
+        "size": 47416
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/sighthound/11-robot-and-operator-laptop.svg",
+        "alt": "Robot and operator laptop",
+        "title": "Robot and operator laptop",
+        "filename": "11-robot-and-operator-laptop.svg",
+        "size": 45137
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/sighthound/12-entrance-world-in-the-operator-app.jpg",
+        "alt": "Entrance world in the operator app",
+        "title": "Entrance world in the operator app",
+        "filename": "12-entrance-world-in-the-operator-app.jpg",
+        "size": 303775
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/sighthound/13-semantic-map-of-the-entrance.png",
+        "alt": "Semantic map of the entrance",
+        "title": "Semantic map of the entrance",
+        "filename": "13-semantic-map-of-the-entrance.png",
+        "size": 115364
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/sighthound/14-semantic-map-of-the-site.png",
+        "alt": "Semantic map of the site",
+        "title": "Semantic map of the site",
+        "filename": "14-semantic-map-of-the-site.png",
+        "size": 54776
       }
     ]
   },
   "vanguard": {
     "project": "vanguard",
-    "total": 1,
+    "total": 6,
     "media": [
       {
         "type": "video",
-        "src": "/my-portfolio/projects/vanguard/1..mp4",
-        "alt": "1.",
-        "title": "1.",
-        "filename": "1..mp4",
+        "src": "/my-portfolio/projects/vanguard/00-arena-run-tracked-live-in-qgis.mp4",
+        "alt": "Arena run tracked live in QGIS",
+        "title": "Arena run tracked live in QGIS",
+        "filename": "00-arena-run-tracked-live-in-qgis.mp4",
         "size": 24436003
+      },
+      {
+        "type": "video",
+        "src": "/my-portfolio/projects/vanguard/01-task-2d-path-traced-in-qgis.mp4",
+        "alt": "Task 2D path traced in QGIS",
+        "title": "Task 2D path traced in QGIS",
+        "filename": "01-task-2d-path-traced-in-qgis.mp4",
+        "size": 1037700
+      },
+      {
+        "type": "video",
+        "src": "/my-portfolio/projects/vanguard/02-task-4a-classifying-the-events.mp4",
+        "alt": "Task 4A classifying the events",
+        "title": "Task 4A classifying the events",
+        "filename": "02-task-4a-classifying-the-events.mp4",
+        "size": 3098344
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/vanguard/03-the-arena.jpg",
+        "alt": "The arena",
+        "title": "The arena",
+        "filename": "03-the-arena.jpg",
+        "size": 394057
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/vanguard/04-arena-with-event-images.png",
+        "alt": "Arena with event images",
+        "title": "Arena with event images",
+        "filename": "04-arena-with-event-images.png",
+        "size": 708649
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/vanguard/05-task-2d-test-output.png",
+        "alt": "Task 2D test output",
+        "title": "Task 2D test output",
+        "filename": "05-task-2d-test-output.png",
+        "size": 137497
       }
     ]
   },
   "whycode": {
     "project": "whycode",
-    "total": 3,
+    "total": 12,
     "media": [
       {
-        "type": "image",
-        "src": "/my-portfolio/projects/whycode/architecture.png",
-        "alt": "Architecture",
-        "title": "Architecture",
-        "filename": "architecture.png",
-        "size": 298835
+        "type": "video",
+        "src": "",
+        "alt": "Detector with every debug output",
+        "title": "Detector with every debug output",
+        "filename": "00-detector-with-every-debug-output.github",
+        "size": 0,
+        "remote": {
+          "repo": "Adyansh04/whycode",
+          "asset": "69ed1863-5ebb-4684-8899-67896d51971d"
+        }
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/whycode/demo1.mp4",
-        "alt": "Demo1",
-        "title": "Demo1",
-        "filename": "demo1.mp4",
+        "src": "/my-portfolio/projects/whycode/01-two-markers-tracked.mp4",
+        "alt": "Two markers tracked",
+        "title": "Two markers tracked",
+        "filename": "01-two-markers-tracked.mp4",
         "size": 7840643
       },
       {
         "type": "video",
-        "src": "/my-portfolio/projects/whycode/demo2.mp4",
-        "alt": "Demo2",
-        "title": "Demo2",
-        "filename": "demo2.mp4",
+        "src": "/my-portfolio/projects/whycode/02-four-markers-tracked.mp4",
+        "alt": "Four markers tracked",
+        "title": "Four markers tracked",
+        "filename": "02-four-markers-tracked.mp4",
         "size": 10633020
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/whycode/03-one-frame-through-the-detector.svg",
+        "alt": "One frame through the detector",
+        "title": "One frame through the detector",
+        "filename": "03-one-frame-through-the-detector.svg",
+        "size": 198051
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/whycode/04-whycode-against-apriltag.svg",
+        "alt": "WhyCode against AprilTag",
+        "title": "WhyCode against AprilTag",
+        "filename": "04-whycode-against-apriltag.svg",
+        "size": 11101
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/whycode/05-how-the-benchmark-measures.svg",
+        "alt": "How the benchmark measures",
+        "title": "How the benchmark measures",
+        "filename": "05-how-the-benchmark-measures.svg",
+        "size": 8469
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/whycode/06-cpu-per-frame-before-and-after.svg",
+        "alt": "CPU per frame before and after",
+        "title": "CPU per frame before and after",
+        "filename": "06-cpu-per-frame-before-and-after.svg",
+        "size": 6406
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/whycode/07-flame-graphs-before-and-after.svg",
+        "alt": "Flame graphs before and after",
+        "title": "Flame graphs before and after",
+        "filename": "07-flame-graphs-before-and-after.svg",
+        "size": 106655
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/whycode/08-detection-range.png",
+        "alt": "Detection range",
+        "title": "Detection range",
+        "filename": "08-detection-range.png",
+        "size": 280042
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/whycode/09-accuracy-over-distance.png",
+        "alt": "Accuracy over distance",
+        "title": "Accuracy over distance",
+        "filename": "09-accuracy-over-distance.png",
+        "size": 157064
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/whycode/10-detection-over-viewing-angle.png",
+        "alt": "Detection over viewing angle",
+        "title": "Detection over viewing angle",
+        "filename": "10-detection-over-viewing-angle.png",
+        "size": 93637
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/whycode/11-class-diagram.png",
+        "alt": "Class diagram",
+        "title": "Class diagram",
+        "filename": "11-class-diagram.png",
+        "size": 298835
+      }
+    ]
+  },
+  "whycode-sim": {
+    "project": "whycode-sim",
+    "total": 7,
+    "media": [
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/whycode-sim/00-isaac-sim-warehouse-chase-view.jpg",
+        "alt": "Isaac Sim warehouse chase view",
+        "title": "Isaac Sim warehouse chase view",
+        "filename": "00-isaac-sim-warehouse-chase-view.jpg",
+        "size": 85614
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/whycode-sim/01-floor-plans-of-the-test-paths.png",
+        "alt": "Floor plans of the test paths",
+        "title": "Floor plans of the test paths",
+        "filename": "01-floor-plans-of-the-test-paths.png",
+        "size": 96858
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/whycode-sim/02-whycode-markers-from-the-robot-camera.jpg",
+        "alt": "WhyCode markers from the robot camera",
+        "title": "WhyCode markers from the robot camera",
+        "filename": "02-whycode-markers-from-the-robot-camera.jpg",
+        "size": 47733
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/whycode-sim/03-whycon-markers-in-the-same-aisle.jpg",
+        "alt": "WhyCon markers in the same aisle",
+        "title": "WhyCon markers in the same aisle",
+        "filename": "03-whycon-markers-in-the-same-aisle.jpg",
+        "size": 47564
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/whycode-sim/04-apriltags-in-the-same-aisle.jpg",
+        "alt": "AprilTags in the same aisle",
+        "title": "AprilTags in the same aisle",
+        "filename": "04-apriltags-in-the-same-aisle.jpg",
+        "size": 47532
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/whycode-sim/05-range-scene-from-near-to-far.jpg",
+        "alt": "Range scene from near to far",
+        "title": "Range scene from near to far",
+        "filename": "05-range-scene-from-near-to-far.jpg",
+        "size": 134617
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/whycode-sim/06-marker-incidence-from-0-to-70-degrees.png",
+        "alt": "Marker incidence from 0 to 70 degrees",
+        "title": "Marker incidence from 0 to 70 degrees",
+        "filename": "06-marker-incidence-from-0-to-70-degrees.png",
+        "size": 131526
       }
     ]
   }

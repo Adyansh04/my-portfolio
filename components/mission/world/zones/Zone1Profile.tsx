@@ -75,7 +75,10 @@ function drawScreen(ctx: CanvasRenderingContext2D, t: number, boot: number) {
   const cx0 = 1140
   const cy0 = 96
   const cw = 208
-  const ch = 44
+  // sized so the list fits the screen however long it gets: eight rows here, nine would still fit
+  const rowsNeeded = Math.ceil(techStack.length / cols)
+  const pitch = Math.min(52, Math.floor(356 / rowsNeeded))
+  const ch = pitch - 7
   ctx.fillStyle = '#8a94a6'
   ctx.font = mono(18)
   ctx.fillText(`TECH STACK · ${techStack.length} ITEMS`, cx0, 66)
@@ -83,7 +86,7 @@ function drawScreen(ctx: CanvasRenderingContext2D, t: number, boot: number) {
     const c = i % cols
     const r = Math.floor(i / cols)
     const x = cx0 + c * (cw + 10)
-    const y = cy0 + r * (ch + 8)
+    const y = cy0 + r * pitch
     const appear = Math.max(0, Math.min(1, (boot - 0.3 - i * 0.02) * 5))
     if (appear <= 0) return
     const wave = 0.5 + 0.5 * Math.sin(t * 1.6 - i * 0.42)
@@ -95,7 +98,7 @@ function drawScreen(ctx: CanvasRenderingContext2D, t: number, boot: number) {
     ctx.strokeRect(x + 0.5, y + 0.5, cw - 1, ch - 1)
     ctx.fillStyle = on ? '#ffb27a' : '#c9d1db'
     ctx.font = mono(17, on ? '600' : '500')
-    ctx.fillText(item, x + 12, y + 13)
+    ctx.fillText(item, x + 12, y + Math.round((ch - 17) / 2))
     ctx.globalAlpha = 1
   })
   // scanning line across the whole screen
@@ -163,10 +166,6 @@ export function Zone1Profile() {
     <group>
       <mesh position={[cx, cy, z]} material={mat}>
         <planeGeometry args={[w, h]} />
-      </mesh>
-      <mesh position={[cx, cy, z - 0.02]}>
-        <planeGeometry args={[w + 0.14, h + 0.14]} />
-        <meshStandardMaterial color="#1b222c" roughness={0.6} emissive="#ff7a1a" emissiveIntensity={0.08} />
       </mesh>
       <PooledLight ref={glow} position={[cx, 1.7, z + 1.8]} color="#cfe3ff" intensity={2} distance={10} decay={2} />
     </group>

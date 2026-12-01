@@ -18,7 +18,9 @@ void main() {
   vH = position.y;
   vec4 mvPosition = modelViewMatrix * vec4(position + uDrift, 1.0);
   float visible = step(aSeenAt, uT);
-  gl_PointSize = visible * uSize * uPixelRatio * (0.8 + 0.6 * aRand) * clamp(7.0 / -mvPosition.z, 0.35, 2.5);
+  // a return is a bright dot while the scan is on it and shrinks once that part of the map has settled
+  float settled = smoothstep(0.0, 0.05, uT - aSeenAt);
+  gl_PointSize = visible * uSize * uPixelRatio * (0.8 + 0.6 * aRand) * mix(1.0, 0.55, settled) * clamp(7.0 / -mvPosition.z, 0.35, 1.5);
   gl_Position = projectionMatrix * mvPosition;
   #include <fog_vertex>
 }
@@ -40,7 +42,12 @@ void main() {
   // returns from the very first scan (spawn room) start settled, like the floor
   float fresh = (1.0 - smoothstep(0.0, 0.02, uT - vSeen)) * step(0.004, vSeen);
   col = mix(col, uAccent, fresh * 0.85);
-  float a = 0.5 + 0.45 * vRand + fresh * 0.4;
+  // Returns flare where the robot is scanning, then fade: the floor's away to nothing, the walls'
+  // to a trace. Left at full strength they bury the building under a layer of confetti.
+  float settled = smoothstep(0.0, 0.05, uT - vSeen) * step(0.004, vSeen) + (1.0 - step(0.004, vSeen));
+  float keep = vH < 0.08 ? 0.0 : 0.14;
+  float a = (0.34 + 0.3 * vRand + fresh * 0.3) * mix(1.0, keep, settled);
+  if (a < 0.01) discard;
   gl_FragColor = vec4(col * a, a);
   #include <fog_fragment>
 }

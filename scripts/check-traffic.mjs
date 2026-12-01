@@ -3,8 +3,8 @@
  * clear of walls, pedestals, podiums and racks, and drones must stay inside the bounds.
  * Run: npm run check:traffic
  */
-import { BOUNDS, PEDESTALS, PLACARDS, PODIUMS, RACKS, ROOMS, roomAt, wallPieces } from '../lib/mission/facility.ts'
-import { AMR_ROUTES, DRONE_PATHS, HALL_RACKS, RACK_BAY, STATIONS, buildTimeline, samplePose, CATCH, fleet } from '../lib/mission/traffic.ts'
+import { BOUNDS, PEDESTALS, PEDESTAL_SPACING, PLACARDS, PODIUMS, RACKS, ROOMS, roomAt, wallPieces } from '../lib/mission/facility.ts'
+import { AMR_ROUTES, DRONE_PATHS, HALL_RACKS, PADS, PAD_RADIUS, RACK_BAY, STATIONS, buildTimeline, samplePose, CATCH, fleet } from '../lib/mission/traffic.ts'
 import { ROUTE, routePose, ENTRY_T } from '../lib/mission/path.ts'
 import { PROPS, RADIUS as PROP_R } from '../lib/mission/props.ts'
 import { ZONES } from '../lib/mission/zones.ts'
@@ -24,12 +24,6 @@ function segDist([px, pz], { a, b }) {
   const t = len2 ? Math.max(0, Math.min(1, ((px - a[0]) * dx + (pz - a[1]) * dz) / len2)) : 0
   return Math.hypot(px - (a[0] + dx * t), pz - (a[1] + dz * t))
 }
-
-/** kept in step with PADS in components/mission/world/ambient/Dressing.tsx */
-const PADS = [
-  [3.6, 34.0],
-  [24.5, 33.0],
-]
 
 const walls = wallPieces()
 /** circular props */
@@ -68,7 +62,7 @@ for (const route of AMR_ROUTES) {
       const d = boxDist(x, z, b)
       if (d < AMR_HALF) errors.push(`${route.id} @${s.toFixed(1)}s clips a ${b.what} (${d.toFixed(2)} m) at ${x.toFixed(2)},${z.toFixed(2)}`)
     }
-    for (const p of PADS) if (Math.hypot(x - p[0], z - p[1]) < AMR_HALF + 0.78) errors.push(`${route.id} @${s.toFixed(1)}s drives across a drone pad at ${x.toFixed(2)},${z.toFixed(2)}`)
+    for (const p of PADS) if (Math.hypot(x - p[0], z - p[1]) < AMR_HALF + PAD_RADIUS) errors.push(`${route.id} @${s.toFixed(1)}s drives across a drone pad at ${x.toFixed(2)},${z.toFixed(2)}`)
   }
 }
 
@@ -102,7 +96,7 @@ for (let zone = 0; zone < ROUTE.length; zone++)
         const d = boxDist(x, z, b)
         if (d < HERO_HALF) errors.push(`hero route zone ${zone} beat ${beat} runs into a ${b.what} (${d.toFixed(2)} m) at ${x.toFixed(2)},${z.toFixed(2)}`)
       }
-      for (const p of PADS) if (Math.hypot(x - p[0], z - p[1]) < HERO_HALF + 0.78) errors.push(`hero route zone ${zone} beat ${beat} crosses a drone pad at ${x.toFixed(2)},${z.toFixed(2)}`)
+      for (const p of PADS) if (Math.hypot(x - p[0], z - p[1]) < HERO_HALF + PAD_RADIUS) errors.push(`hero route zone ${zone} beat ${beat} crosses a drone pad at ${x.toFixed(2)},${z.toFixed(2)}`)
       for (const [name, p] of [['catch A', CATCH.a], ['catch B', CATCH.b]]) if (Math.hypot(x - p[0], z - p[1]) < HERO_HALF + 0.45) errors.push(`hero route zone ${zone} beat ${beat} walks into ${name}`)
     }
 
@@ -128,9 +122,10 @@ for (let zone = 1; zone < ZONES.length; zone++) {
 // rethink (a second row, or a longer room) rather than tighter spacing.
 const gaps = (xs) => xs.slice(1).map((v, i) => Math.abs(v - xs[i]))
 const placardGap = Math.min(...gaps(PLACARDS.map((p) => p.z)), Infinity)
-const pedestalGap = Math.min(...gaps(PEDESTALS.map((p) => p.x)), Infinity)
+// pedestals sit along a rail that turns back on itself, so their spacing is measured along it
+const pedestalGap = PEDESTALS.length > 1 ? PEDESTAL_SPACING : Infinity
 if (placardGap < 1.6) errors.push(`${PLACARDS.length} experience placards leave ${placardGap.toFixed(2)} m between neighbours (minimum 1.6): the corridor is full`)
-if (pedestalGap < 1.9) errors.push(`${PEDESTALS.length} project pedestals leave ${pedestalGap.toFixed(2)} m between neighbours (minimum 1.9): the hall is full`)
+if (pedestalGap < 2.66) errors.push(`${PEDESTALS.length} project pedestals leave ${pedestalGap.toFixed(2)} m between neighbours (minimum 2.66): the hall is full`)
 
 const lanes = fleet().length
 if (errors.length) {

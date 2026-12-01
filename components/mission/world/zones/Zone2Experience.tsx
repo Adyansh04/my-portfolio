@@ -1,12 +1,13 @@
 'use client'
 
-import { useEffect, useMemo, useRef } from 'react'
+import { Suspense, useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { useFrame } from '@react-three/fiber'
 import { PLACARDS } from '@/lib/mission/facility'
 import { experiences } from '@/content/experience'
 import { mission } from '@/lib/mission/store'
 import { asset } from '@/lib/base-path'
+import { Exhibit } from '../shell/Exhibit'
 
 // Each entry in content/experience.ts names its own logo file (public/logos) and whether it needs a
 // dark plate. The extension is part of the name: probing png-then-svg worked, but filled the console
@@ -107,7 +108,8 @@ function Placard({ index }: { index: number }) {
     return t
   }, [canvas])
   const face = useMemo(() => new THREE.MeshBasicMaterial({ map: texture, toneMapped: false }), [texture])
-  const frame = useRef<THREE.MeshStandardMaterial>(null)
+  const bar = useRef<THREE.MeshBasicMaterial>(null)
+  const level = useRef(0.18)
 
   useEffect(() => {
     const ctx = canvas.getContext('2d')
@@ -125,28 +127,35 @@ function Placard({ index }: { index: number }) {
   }, [canvas, texture, index, e.logo])
 
   useFrame((_, dt) => {
-    const on = mission.zone === 2 && mission.beat === index ? 1.3 : 0.18
-    if (frame.current) frame.current.emissiveIntensity += (on - frame.current.emissiveIntensity) * Math.min(1, dt * 4)
+    const on = mission.zone === 2 && mission.beat === index ? 1 : 0.12
+    level.current += (on - level.current) * Math.min(1, dt * 4)
+    // over 1 at full strength, so the bar blooms when its role is the one being talked about
+    if (bar.current) bar.current.color.setRGB(2.6 * level.current, 0.94 * level.current, 0.16 * level.current)
   })
 
-  // mounted off the wall on an arm and angled toward the approaching camera (which trails the robot, so it comes from -z)
+  // On a wall arm, swung toward the approaching camera (it trails the robot, so it comes from -z)
+  // and tipped back a little, because the camera looks down on it. The group origin is the pivot.
   const yaw = p.side === 1 ? Math.atan2(-0.78, -0.62) : Math.atan2(0.78, -0.62)
   const px = p.x - p.side * 0.5
   return (
     <group position={[px, 1.6, p.z]}>
-      {/* mounting arm back to the wall */}
-      <mesh position={[p.side * 0.25, 0, 0]}>
-        <boxGeometry args={[0.5, 0.05, 0.05]} />
-        <meshStandardMaterial color="#3b4a63" roughness={0.6} />
-      </mesh>
-      <group rotation={[-0.1, yaw, 0]}>
-        <mesh>
-          <boxGeometry args={[1.7, 0.9, 0.06]} />
-          <meshStandardMaterial ref={frame} color="#141a22" emissive="#ff7a1a" emissiveIntensity={0.18} roughness={0.6} />
-        </mesh>
-        <mesh position={[0, 0, 0.035]} material={face}>
-          <planeGeometry args={[1.6, 0.8]} />
-        </mesh>
+      <Suspense fallback={null}>
+        <Exhibit name="placard_arm" rotation-y={p.side === 1 ? 0 : Math.PI} />
+      </Suspense>
+      <group rotation-y={yaw}>
+        <group rotation-x={-0.1}>
+          <Suspense fallback={null}>
+            <Exhibit name="placard" />
+          </Suspense>
+          <mesh position={[0, 0, 0.1235]} material={face}>
+            <planeGeometry args={[1.62, 0.82]} />
+          </mesh>
+          {/* the lit edge under the glass */}
+          <mesh position={[0, -0.452, 0.118]}>
+            <boxGeometry args={[1.5, 0.01, 0.012]} />
+            <meshBasicMaterial ref={bar} toneMapped={false} />
+          </mesh>
+        </group>
       </group>
     </group>
   )

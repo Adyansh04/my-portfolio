@@ -24,7 +24,8 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          # 22.18 or later: the build runs a script that imports the TypeScript in content/ directly
+          node-version: 24
           cache: npm
 
       - name: Install dependencies

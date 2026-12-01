@@ -25,7 +25,17 @@ export const site = {
   sections: {
     profile: { title: 'Profile', subtitle: 'Background & Expertise', education: 'Education', techStack: 'Tech Stack' },
     experience: { title: 'Professional Journey' },
-    projects: { eyebrow: 'RESEARCH & PROJECTS', title: 'Engineering the Future' },
+    projects: {
+      eyebrow: 'RESEARCH & PROJECTS',
+      title: 'Engineering the Future',
+      // the four families, named as on the GitHub profile; `short` is for the jump bar
+      groups: {
+        stacks: { label: 'Robot autonomy stacks', short: 'Autonomy stacks' },
+        perception: { label: 'Perception, world models & AI agents', short: 'Perception & agents' },
+        mobile: { label: 'Mobile robots & drones', short: 'Mobile & drones' },
+        tooling: { label: 'Game AI & developer tooling', short: 'Game AI & tooling' },
+      },
+    },
     hackathons: { eyebrow: 'HACKATHONS & ACHIEVEMENTS', title: 'Built to Win' },
     credentials: { eyebrow: 'Credentials Registry', title: 'Publications, Patents & Certifications' },
     contact: { eyebrow: 'ESTABLISH_CONNECTION', title: 'Get In Touch', welcome: 'Welcome! Initializing contact protocols...' },

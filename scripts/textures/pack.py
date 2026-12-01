@@ -28,14 +28,13 @@ SRC, DST = (sys.argv[1:3] + ["/tmp/tex", "public/textures"])[:2]
 # How much relief each material should claim, how far the AO reaches, and the output sizes.
 #
 # `nsize` is separate because normal maps dominate the download: at 1024 they were 2.98 MB of a
-# 3.9 MB texture payload, four times the albedo they accompany. Rather than shrink them all, the
-# size follows how close the camera actually gets. The floor fills most of every frame from 1.5 m
-# and the wall panels are read from two or three metres, so both keep their full resolution. The
-# ceiling deck is only ever seen at a grazing angle, and the racking, crates and wheels are small
-# objects several metres out, so those halve with nothing visible to lose.
+# 3.9 MB texture payload, four times the albedo they accompany. They are all 512 or smaller now.
+# The floor and the wall panels kept 1024 while their normal map was most of their shading; since
+# the building's light is baked (scripts/blender/world) the normal only bends reflections, and at
+# 512 the two of them are 1.3 MB lighter with nothing visible lost.
 SETTINGS = {
-    "concrete": dict(normal=1.4, ao=3.0, size=1024, nsize=1024),
-    "panel": dict(normal=1.0, ao=2.5, size=1024, nsize=1024),
+    "concrete": dict(normal=1.4, ao=3.0, size=1024, nsize=512),
+    "panel": dict(normal=1.0, ao=2.5, size=1024, nsize=512),
     "deck": dict(normal=2.6, ao=5.0, size=1024, nsize=512),
     "steel": dict(normal=1.1, ao=2.5, size=1024, nsize=512),
     "crate": dict(normal=2.2, ao=4.0, size=512, nsize=256),

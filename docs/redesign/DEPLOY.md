@@ -1,7 +1,8 @@
 # Deploying the redesign
 
-Nothing here has been pushed. This is the state of the deployment path as of 2026-09-11, what was
-verified, and what is still in the way.
+The site has been published twice: on 2026-09-11 (`redesign-3d` merged into `main` as #1) and on
+2026-12-01 (merged again, with the 21 projects, the baked building and the new assistant). What
+follows is the deployment path as it was checked on 2026-09-11, with later sections dated.
 
 ## How this site deploys
 
@@ -40,8 +41,8 @@ Checked against a real production build (workflow env vars set) served from `out
   so on GitHub Pages it did nothing but 404 on `/_vercel/insights/script.js` on every load, as it
   does on `main`. PostHog and Umami are unaffected.
 - **The chat worker** is the same Cloudflare Worker (`portfolio-chat.gupta-adyansh.workers.dev`),
-  the request shape is unchanged, and the endpoint answers (405 to a GET, so it is alive and
-  POST-only).
+  and the request and response shapes are unchanged. Since 2026-12-01 its code is in `worker/`
+  and what it knows is generated from `content/` (`content/README.md`, "The AI assistant").
 - Every asset class resolves under the base path: resume, models, Draco decoder, textures, posters,
   the media manifest.
 
@@ -102,6 +103,22 @@ little anyone would notice:
 2. **Downscale to 1440p.** The carousel caps playback at 65vh, so on a 1440x900 screen a
    2560-tall source is already displayed at about 585 px, a quarter of its height.
 3. **Raise the CRF to 24 to 26.** The first visible option, and the one to reach for last.
+
+## Media, 2026-12-01
+
+The galleries grew from 70 entries to 127 while `public/projects` went from 540 MB to 418 MB.
+
+- Existing files were renamed for their captions and are byte-identical, except AgroBot's three
+  4K phone clips, which Adyansh asked to have shrunk: 1280 px on the long side, still 60 fps,
+  x264 CRF 23, **163 MB to 42 MB**, frame counts and durations unchanged (SSIM 0.96 against the
+  source scaled to the same size). At 30 fps as well they would be 18 MB; he was not asked that.
+- Ten README videos are not in the repo at all: they stream from GitHub through `.github` link
+  files (`content/README.md` has the format, `HANDOFF.md` session 4 has why it works the way it
+  does).
+- New files: the repos' diagrams as SVG, screenshots as they were, three AgroBot photos as WebP
+  at their own size, and two eYRC screen recordings re-encoded at the same size and frame rate
+  (43 MB to 4 MB).
+- The largest file is still the Tello clip at 71 MB; the two 4K Tello clips are 112 MB together.
 
 ## Still in the way
 

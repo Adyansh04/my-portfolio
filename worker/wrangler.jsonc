@@ -1,0 +1,49 @@
+{
+  "name": "portfolio-chat",
+  "main": "src/index.js",
+  "workers_dev": true,
+  // true gives every uploaded version an address of its own, for trying a change before it goes
+  // live (npm run assistant:preview). Off otherwise, so that no old test version stays reachable:
+  // apply a change to this line with `npx wrangler triggers deploy --config worker/wrangler.jsonc`.
+  "preview_urls": false,
+  "compatibility_date": "2026-06-07",
+  // GEMINI_API_KEY is a secret kept in Cloudflare (wrangler secret list); deploys never touch it
+  "vars": {
+    // Asked in this order: the next one only when the one before fails, is over its quota or is too
+    // slow. An id starting with @cf/ runs on Cloudflare's own Workers AI (no key, 10,000 free units a
+    // day, about 250 to 450 an answer); anything else is a Gemini model. All four were tried with
+    // the real knowledge on 2026-12-01; gemini-3.6-flash hung and is left out on purpose.
+    "MODELS": "gemini-3.5-flash-lite,gemini-3.1-flash-lite,@cf/openai/gpt-oss-20b,@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "KNOWLEDGE_URL": "https://adyansh04.github.io/my-portfolio/assistant.txt",
+    "ALLOWED_ORIGINS": "https://adyansh04.github.io",
+    // questions answered in a day (UTC): by the assistant in all, and for any one visitor
+    "DAILY_LIMIT": "50",
+    "VISITOR_DAILY_LIMIT": "20"
+  },
+  // Workers AI, for the models in MODELS that start with @cf/
+  "ai": { "binding": "AI" },
+  // where the day's counts are kept
+  "kv_namespaces": [
+    { "binding": "LIMITS", "id": "fe900e44f2444a5682eed5fad27fa2db" }
+  ],
+  // and never more than 20 questions a minute from one address
+  "ratelimits": [
+    { "name": "PER_VISITOR", "namespace_id": "1001", "simple": { "limit": 20, "period": 60 } }
+  ],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "redact_query_string": false,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "persist": true,
+      "invocation_logs": true
+    },
+    "traces": {
+      "enabled": false,
+      "persist": true,
+      "head_sampling_rate": 1
+    }
+  }
+}

@@ -21,6 +21,18 @@
         "docs/redesign"
       ],
       "port": 8787
+    },
+    {
+      "name": "portfolio-export",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8788",
+        "--directory",
+        ".cache/site"
+      ],
+      "port": 8788
     }
   ]
 }
