@@ -90,8 +90,11 @@ export function computeReveal(): RevealData {
       }
       // wall returns
       if (hit <= RANGE) {
-        const hx = s.x + dx * hit
-        const hz = s.z + dz * hit
+        // the ray was cast against the wall's centreline; step back to the face it actually struck,
+        // or every return sits inside the wall and is hidden by it
+        const face = Math.max(0, hit - 0.15)
+        const hx = s.x + dx * face
+        const hz = s.z + dz * face
         for (const e of ELEV) {
           const j = count * 3
           pos[j] = hx + (rnd() - 0.5) * 0.05

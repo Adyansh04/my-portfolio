@@ -4,9 +4,6 @@ import { Suspense, useEffect, useRef } from 'react'
 import * as THREE from 'three'
 import { Canvas, useThree } from '@react-three/fiber'
 import { PerformanceMonitor } from '@react-three/drei'
-import { Floor } from './Floor'
-import { Walls } from './Walls'
-import { Ceiling } from './Ceiling'
 import { Sky } from './Sky'
 import { CameraLight } from './CameraLight'
 import { LightPool } from './LightPool'
@@ -28,6 +25,7 @@ import { DebugHook } from './DebugHook'
 import { PointCloud } from './PointCloud'
 import { LidarSweep } from './LidarSweep'
 import { AmbientLife } from './ambient'
+import { Shell } from './shell/Shell'
 
 const DPR: [number, number] = [1, 1.5]
 
@@ -113,9 +111,9 @@ export function WorldScene() {
       <LightPool />
       <MissionDriver />
       <CameraRig />
-      <Floor />
-      <Walls />
-      <Ceiling />
+      <Suspense fallback={null}>
+        <Shell />
+      </Suspense>
       <Zone1Profile />
       <Zone2Experience />
       <Zone4Hackathons />
