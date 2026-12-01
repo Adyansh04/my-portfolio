@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/generate-media-manifest.mjs && next build",
+    "build": "node scripts/generate-media-manifest.mjs && npm run -s assistant:knowledge && next build",
     "start": "next start",
     "lint": "eslint .",
     "check:content": "node scripts/check-content.mjs",
@@ -14,7 +14,11 @@
     "world:plan": "node --import ./scripts/register-ts.mjs scripts/blender/world/export-world.mjs",
     "world:preview": "npm run -s world:plan && blender --background --factory-startup --python scripts/blender/world/build.py -- preview .cache/world",
     "world:bake": "npm run -s world:plan && blender --background --factory-startup --python scripts/blender/world/build.py -- bake .cache/world && python3 scripts/blender/world/pack.py .cache/world public/world",
-    "posters:bake": "node scripts/poster-bake.mjs"
+    "posters:bake": "node scripts/poster-bake.mjs",
+    "assistant:knowledge": "node --import ./scripts/register-ts.mjs scripts/assistant-knowledge.mjs",
+    "assistant:test": "npm run -s assistant:knowledge && node worker/test.mjs",
+    "assistant:preview": "npm run -s assistant:knowledge && npx wrangler versions upload --config worker/wrangler.jsonc",
+    "assistant:deploy": "npm run -s assistant:knowledge && npx wrangler deploy --config worker/wrangler.jsonc"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

@@ -27,3 +27,8 @@ out/
 scripts/blender/world/world.json
 .cache/
 __pycache__/
+
+# what the AI assistant knows, generated from content/ by scripts/assistant-knowledge.mjs
+public/assistant.txt
+worker/src/knowledge.js
+worker/.wrangler/
