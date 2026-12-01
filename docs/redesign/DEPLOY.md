@@ -40,8 +40,8 @@ Checked against a real production build (workflow env vars set) served from `out
   so on GitHub Pages it did nothing but 404 on `/_vercel/insights/script.js` on every load, as it
   does on `main`. PostHog and Umami are unaffected.
 - **The chat worker** is the same Cloudflare Worker (`portfolio-chat.gupta-adyansh.workers.dev`),
-  the request shape is unchanged, and the endpoint answers (405 to a GET, so it is alive and
-  POST-only).
+  and the request and response shapes are unchanged. Since 2026-12-01 its code is in `worker/`
+  and what it knows is generated from `content/` (`content/README.md`, "The AI assistant").
 - Every asset class resolves under the base path: resume, models, Draco decoder, textures, posters,
   the media manifest.
 

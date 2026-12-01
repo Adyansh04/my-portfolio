@@ -112,8 +112,11 @@ their places, and the bake makes one per hackathon.
 
 ## Not automatic
 
-- **The AI assistant** answers from its own prompt in the Cloudflare Worker, which lives outside
-  this repo. Tell it about new roles and projects there.
+- **The AI assistant** is the one thing here that lives on another service: a Cloudflare Worker,
+  whose code is in `worker/`. It needs nothing from you when the content changes. `npm run build`
+  writes everything in this folder into `assistant.txt`, the site publishes it, and the Worker
+  reads it from there, so the assistant knows a new project a few minutes after the site is
+  deployed. See "The AI assistant" below for changing the Worker itself.
 - **Static-mode posters** (`public/posters/zone-*.jpg`) are snapshots of the 3D world, used as the
   background on phones and for reduced-motion visitors. They show the placards and pedestals as
   they were when taken, blurred on phones. Re-take them with `npm run posters:bake` (while
@@ -131,3 +134,30 @@ their places, and the bake makes one per hackathon.
   and a half on a recent NVIDIA GPU; it needs Blender 5 on the PATH) and writes `public/world/`.
   `npm run world:preview` renders the site's own camera shots without baking, for judging a
   lighting change first. `scripts/blender/world/` has the builder.
+
+## The AI assistant (`worker/`)
+
+The chat sends the conversation to the Worker `portfolio-chat`; the Worker adds its rules and what
+it knows, asks Google's Gemini, and returns the answer. What it knows is generated from this
+folder by `scripts/assistant-knowledge.mjs` (run it with `npm run assistant:knowledge` and read
+`public/assistant.txt` to see exactly what the assistant is told).
+
+| to change | where |
+| --- | --- |
+| how it answers (tone, length, what it refuses) | `RULES` in `worker/src/index.js` |
+| the model | `GEMINI_MODEL` in `worker/wrangler.jsonc` |
+| the limits: questions a day in all, and per visitor | `DAILY_LIMIT`, `VISITOR_DAILY_LIMIT` in `worker/wrangler.jsonc` |
+| which sites may use it | `ALLOWED_ORIGINS` in `worker/wrangler.jsonc` (a site on `localhost` always may) |
+| the Gemini key | not in the repo: `npx wrangler secret put GEMINI_API_KEY --config worker/wrangler.jsonc` |
+
+After a change to the Worker (not needed for content):
+
+```bash
+npm run assistant:test       # the Worker's rules, checked here without Cloudflare or Gemini
+npm run assistant:preview    # uploads a version that is not live and prints its own address
+npm run assistant:deploy     # makes the current code the live assistant
+```
+
+`npx wrangler login` once per machine. To try a preview, send it what the site sends, with the
+site's `Origin` header (without it the Worker answers 403). `npx wrangler rollback --config
+worker/wrangler.jsonc` puts the previous version back.
