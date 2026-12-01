@@ -144,11 +144,19 @@ folder by `scripts/assistant-knowledge.mjs` (run it with `npm run assistant:know
 
 | to change | where |
 | --- | --- |
-| how it answers (tone, length, what it refuses) | `RULES` in `worker/src/index.js` |
-| the model | `GEMINI_MODEL` in `worker/wrangler.jsonc` |
+| how it answers (tone, length, what it refuses) | `worker/src/rules.js` |
+| the models, in the order they are tried | `MODELS` in `worker/wrangler.jsonc` |
 | the limits: questions a day in all, and per visitor | `DAILY_LIMIT`, `VISITOR_DAILY_LIMIT` in `worker/wrangler.jsonc` |
 | which sites may use it | `ALLOWED_ORIGINS` in `worker/wrangler.jsonc` (a site on `localhost` always may) |
 | the Gemini key | not in the repo: `npx wrangler secret put GEMINI_API_KEY --config worker/wrangler.jsonc` |
+
+**Models.** `MODELS` is a list. The first is asked; if it fails, is over its quota or takes too
+long, the second is, and so on, and only when none answers does the chat show an error. An id
+starting with `@cf/` runs on Cloudflare's own Workers AI, which needs no key and gives 10,000 free
+units a day (an answer costs 250 to 450); anything else is a Gemini model on the key above. Before
+adding a model, ask it a real question: of the candidates tried on 2026-12-01, one Gemini model
+hung for a minute, two Workers AI models had been withdrawn a week earlier, one spent its whole
+answer thinking, and one is not offered on the free plan.
 
 After a change to the Worker (not needed for content):
 
@@ -158,6 +166,9 @@ npm run assistant:preview    # uploads a version that is not live and prints its
 npm run assistant:deploy     # makes the current code the live assistant
 ```
 
-`npx wrangler login` once per machine. To try a preview, send it what the site sends, with the
-site's `Origin` header (without it the Worker answers 403). `npx wrangler rollback --config
-worker/wrangler.jsonc` puts the previous version back.
+`npx wrangler login` once per machine. A preview only has an address while `preview_urls` in
+`worker/wrangler.jsonc` is `true` (apply that line with `npx wrangler triggers deploy --config
+worker/wrangler.jsonc`, and set it back afterwards: every version ever uploaded is reachable while
+it is on). To try a preview, send it what the site sends, with the site's `Origin` header (without
+it the Worker answers 403). `npx wrangler rollback --config worker/wrangler.jsonc` puts the
+previous version back.
