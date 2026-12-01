@@ -111,9 +111,7 @@ export function WorldScene() {
       <LightPool />
       <MissionDriver />
       <CameraRig />
-      <Suspense fallback={null}>
-        <Shell />
-      </Suspense>
+      <Shell />
       <Zone1Profile />
       <Zone2Experience />
       <Zone4Hackathons />

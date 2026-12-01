@@ -37,8 +37,11 @@ corridor needs a second row or more length, not tighter spacing.
 
 ## A new project (`projects.ts`)
 
-1. Copy an existing entry. Array order is the order of the cards and the pedestals in the hall.
+1. Copy an existing entry. Array order is the order of the cards and of the pedestals along the
+   hall's tour, so put it with the others of its `group`.
 2. Give it the next free `id`. `award` is required: a string like `"1st Place"`, or `null`.
+   `group` is one of `stacks`, `perception`, `mobile`, `tooling` (the four families on the GitHub
+   profile; their names are in `site.ts`).
 3. `details.mediaFolder` is the project's key. Make a folder with that name in
    `public/projects/` and put its images and videos there. Files are sorted by name, so prefix them
    `00-`, `01-`, ...; the prefix is dropped and the rest becomes the title
@@ -46,20 +49,33 @@ corridor needs a second row or more length, not tighter spacing.
    `npm run build`. In development, run `node scripts/generate-media-manifest.mjs` to see new
    media. No folder at all is fine: the sheet simply has no gallery.
 
-That is enough for the project to appear everywhere. In the hall it gets a generic console: an
-orbiting-data model under a screen showing its code, title and tags. Two optional extras make it
-look like its own project:
+That is enough for the project to appear everywhere. Its panel in the hall and its sheet show a
+flowchart made from its tech stack, and its pedestal carries a generic orbiting-data stage. Two
+optional extras make it look like its own project:
 
-- **Line-art glyph** (the animated drawing on the sheet and on the hologram screen): add a
-  component to `components/glyphs/` and register it in `GLYPHS` in `components/glyphs/index.tsx`
-  under the project's `mediaFolder`.
-- **Custom hologram**: add a design under the same key to `SLAB_DESIGNS` in
+- **Flowchart** (the panel over the pedestal, and the diagram on the sheet): add an entry to
+  `FLOWS` in `content/flows.ts` under the project's `mediaFolder`. It is a list of boxes on a
+  12 x 7 grid and the arrows between them; the comment at the top of that file explains the kinds
+  of box. Keep it basic: six to ten boxes, in the order the data travels. `/lab/flows` (under
+  `npm run dev`) shows every flowchart side by side, and `/lab/flows?only=<mediaFolder>` shows one.
+- **Stage** (what stands on the pedestal): add a design under the same key to `SLAB_DESIGNS` in
   `components/mission/world/holograms/data/projects.ts`, and pick a stage for it in `STAGE_FOR` in
-  `components/mission/world/holograms/tall/stages.tsx`. The `patrol` and `rows` stages also need
-  an entry in `TRAFFIC` in the same data file; the others don't. `npm run check:holograms`
+  `components/mission/world/holograms/tall/stages.tsx`. The `patrol`, `rows` and `loop` stages also
+  need an entry in `TRAFFIC` in the same data file; the others don't. `npm run check:holograms`
   validates it, and `/lab/tall` (under `npm run dev`) shows every console up close.
 
-**Capacity:** the hall holds 15 projects. At 16, `check:traffic` fails.
+**Capacity:** the hall holds 24 projects. At 25, `check:traffic` fails.
+
+## A new hackathon (`hackathons.ts`)
+
+Copy an entry and put it where it ranks: the first is the tallest podium. The alcove grows a
+podium for it, the robot gets a stop in front of it, and the cards tighten from four up. What it
+projects over its podium is looked up by `id` in `TROPHY_FOR` in
+`components/mission/world/zones/podiumTrophies.tsx`; without an entry there it shows the first
+one's. The room has space for six.
+
+If the number of hackathons changes, re-bake the world (below): the podiums are lit standing in
+their places, and the bake makes one per hackathon.
 
 ## Not automatic
 
@@ -69,5 +85,16 @@ look like its own project:
   background on phones and for reduced-motion visitors. They show the placards and pedestals as
   they were when taken, blurred on phones. Re-take them with `npm run posters:shots` if the layout
   changes a lot.
-- **Hackathons and credentials** still have a fixed number of places in the 3D world (three
-  podiums, three archive rows), so a fourth hackathon needs a podium added first.
+- **Credentials** still have a fixed number of places in the 3D world (three archive rows).
+- **The building itself** is modelled and lit in Blender, not in the browser. Adding roles and
+  projects never needs a re-bake: pedestals and screens are placed by the site. Changing the
+  facility does (a wall, a door, a rack, a lamp, the number of podiums). Then:
+
+  ```bash
+  npm run world:bake
+  ```
+
+  That exports the plan from `lib/mission`, builds and path traces it in Blender (about a minute
+  and a half on a recent NVIDIA GPU; it needs Blender 5 on the PATH) and writes `public/world/`.
+  `npm run world:preview` renders the site's own camera shots without baking, for judging a
+  lighting change first. `scripts/blender/world/` has the builder.

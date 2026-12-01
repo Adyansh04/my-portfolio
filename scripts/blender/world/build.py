@@ -422,7 +422,7 @@ for x in W['trussX']:
     kit.truss(P, x, HALL['z0'] + T / 2, HALL['z1'] - T / 2, H - 0.82, H - 0.2)
 for k in range(7):
     z = HALL['z0'] + 0.8 + k * (HALL['z1'] - HALL['z0'] - 1.6) / 6
-    beam(P, 'struct', (HALL['x0'] + 0.13, H - 0.1, z), (HALL['x1'] - 0.13, H - 0.1, z), geo.channel(0.07, 0.14, 0.008), step=1.0)
+    beam(P, 'struct', (HALL['x0'] + 0.13, H - 0.1, z), (HALL['x1'] - 0.13, H - 0.1, z), geo.channel(0.07, 0.14, 0.008), step=2.0)
 kit.duct(P, (HALL['x0'] + 1.2, H - 1.22, HALL['aisleZ']), (HALL['x1'] - 1.2, H - 1.22, HALL['aisleZ']), 0.27, hang_to=H - 0.82)
 for x in [t + 4.0 for t in W['trussX'][:-1]]:   # supply diffusers between the trusses
     box(P, 'galv', 0.5, 0.16, 0.5, c=(x, H - 1.57, HALL['aisleZ']), bevel=0.02)
@@ -550,6 +550,11 @@ OBJ['exterior'] = geo.build_object(EXT, materials, col)
 OBJ['bakeonly'] = geo.build_object(BAKEONLY, materials, col)
 total = sum(p.tris for g in (LM, LMTOP, DET, DTOP) for p in g.values()) + EXT.tris
 print(f'geometry: {total} triangles; ' + ', '.join(f"{rid} {DET[rid].tris + DTOP[rid].tris}" for rid in DET))
+_by = {}
+for _part in (DET['projects'], DTOP['projects']):
+    for _f, _m in zip(_part.f, _part.m):
+        _by[_m] = _by.get(_m, 0) + len(_f) - 2
+print('hall by material: ' + ', '.join(f'{k} {v}' for k, v in sorted(_by.items(), key=lambda kv: -kv[1])))
 
 # ---- exhibits: modelled in their own frame, stood where one of them typically goes for the bake
 EXHIBIT = {}     # name -> (object, vertex coordinates in its own frame)
@@ -675,8 +680,12 @@ def bake_vertex(ob, samples):
     n = len(attr.data)
     buf = np.empty(n * 4, dtype=np.float32)
     attr.data.foreach_get('color', buf)
+    # Stored as a square root. The file quantises this attribute to 10 bits, and light spans a wide
+    # range: taking the root first spends those steps evenly on what the eye can tell apart, so a
+    # dim corner keeps its gradient. The site squares it back.
+    rgb = np.sqrt(np.clip(buf.reshape(n, 4)[:, :3], 0.0, 16.0))
     light = me.attributes.new('_LIGHT', 'FLOAT_VECTOR', 'CORNER')
-    light.data.foreach_set('vector', np.ascontiguousarray(buf.reshape(n, 4)[:, :3]).ravel())
+    light.data.foreach_set('vector', np.ascontiguousarray(rgb).ravel())
     me.color_attributes.remove(me.color_attributes['Bake'])
     return buf.reshape(n, 4)[:, :3]
 
@@ -742,7 +751,7 @@ def export(path):
         export_materials='EXPORT', export_attributes=True, export_vertex_color='NONE', export_texcoords=True, export_normals=True,
         export_draco_mesh_compression_enable=True, export_draco_mesh_compression_level=7,
         export_draco_position_quantization=14, export_draco_normal_quantization=10, export_draco_texcoord_quantization=14,
-        export_draco_generic_quantization=12, export_cameras=False, export_lights=False, export_extras=False)
+        export_draco_generic_quantization=10, export_cameras=False, export_lights=False, export_extras=False)
 
 
 for r in ROOMS:

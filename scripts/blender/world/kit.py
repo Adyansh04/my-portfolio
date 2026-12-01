@@ -201,7 +201,7 @@ def duct(P, a, b, r=0.18, hang_to=None, mat='galv'):
 def truss(P, x, z0, z1, y_bot, y_top):
     """Warren truss across the hall at x: square chords, tube verticals and diagonals."""
     for y in (y_bot, y_top):
-        beam(P, 'struct', (x, y, z0), (x, y, z1), rect(0.10, 0.10, 0.012), step=0.8)
+        beam(P, 'struct', (x, y, z0), (x, y, z1), rect(0.10, 0.10, 0.012), step=1.6)
     n = max(4, round((z1 - z0) / 1.6))
     for i in range(n + 1):
         z = z0 + (z1 - z0) * i / n
@@ -218,7 +218,7 @@ def truss(P, x, z0, z1, y_bot, y_top):
 def tote(P, at, w=0.60, h=0.30, d=0.40, mat='crate_a', fine=True):
     """Euro container: tapered body, a rim that overhangs it, grip slots. `fine` is for the ones
     the camera gets close to; the hundreds up on the racking do without the grips and the rim bevel."""
-    box(P, mat, w - 0.03, h - 0.03, d - 0.03, at, c=(0, (h - 0.03) / 2, 0), bevel=0.014)
+    box(P, mat, w - 0.03, h - 0.03, d - 0.03, at, c=(0, (h - 0.03) / 2, 0), bevel=0.014 if fine else 0.0)
     box(P, mat, w, 0.034, d, at, c=(0, h - 0.017, 0), bevel=0.007 if fine else 0.0)
     if fine:
         for s in (-1, 1):
@@ -229,8 +229,7 @@ def pallet(P, at, full=True):
     """EUR pallet, 1.2 x 0.8. `full` models every board; racks get the short form."""
     if not full:
         box(P, 'wood', 1.2, 0.03, 0.8, at, c=(0, 0.129, 0))
-        for dz in (-0.35, 0, 0.35):
-            box(P, 'wood', 1.2, 0.1, 0.1, at, c=(0, 0.064, dz))
+        box(P, 'wood', 1.14, 0.1, 0.62, at, c=(0, 0.064, 0))
         return
     for i in range(5):
         box(P, 'wood', 1.2, 0.022, 0.145 if i % 2 == 0 else 0.1, at, c=(0, 0.133, -0.3275 + i * 0.16375))
@@ -257,19 +256,19 @@ def load(P, at, kind, seed, fine=True):
         return 0.144 + rows * 0.302
     if kind == 'carton':
         hh = 0.55 + h01(seed, 3) * 0.5
-        box(P, 'carton', 1.12, hh, 0.74, at, c=(0, 0.144 + hh / 2, 0), bevel=0.012)
+        box(P, 'carton', 1.12, hh, 0.74, at, c=(0, 0.144 + hh / 2, 0), bevel=0.012 if fine else 0.0)
         box(P, 'white', 0.22, 0.14, 0.002, at, c=(0.3, 0.144 + hh * 0.62, 0.371))
         return 0.144 + hh
     if kind == 'wrap':
         hh = 0.7 + h01(seed, 4) * 0.45
-        box(P, 'wrap', 1.16, hh, 0.78, at, c=(0, 0.144 + hh / 2, 0), bevel=0.04)
+        box(P, 'wrap', 1.16, hh, 0.78, at, c=(0, 0.144 + hh / 2, 0), bevel=0.04 if fine else 0.0)
         return 0.144 + hh
     if kind == 'cartons':
         y = 0.144
         for r in range(2 + int(h01(seed, 5) * 1.6)):
             for ix in (-1, 1):
                 hh = 0.32
-                box(P, 'carton', 0.56, hh, 0.72, at, c=(ix * 0.29, y + hh / 2, (h01(seed, r, ix, 9) - 0.5) * 0.03), bevel=0.01)
+                box(P, 'carton', 0.56, hh, 0.72, at, c=(ix * 0.29, y + hh / 2, (h01(seed, r, ix, 9) - 0.5) * 0.03), bevel=0.01 if fine else 0.0)
             y += 0.325
         return y
     return 0.144
@@ -299,7 +298,7 @@ def rack_bay(P, x, z, yaw, width, depth, levels, seed, stock=True):
     for li, y in enumerate(levels):
         for s in (-1, 1):
             beam(P, 'safety2', at((-width / 2 + 0.04, y - 0.055, s * (depth / 2 - 0.02))), at((width / 2 - 0.04, y - 0.055, s * (depth / 2 - 0.02))),
-                 rect(0.045, 0.10, 0.006), step=0.8)
+                 rect(0.045, 0.10), step=1.3)
         box(P, 'galv', width - 0.1, 0.012, depth - 0.06, at, c=(0, y + 0.002, 0))
         if not stock:
             continue

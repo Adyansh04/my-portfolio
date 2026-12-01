@@ -157,7 +157,7 @@ export function baked(spec: BakedSpec, o: BakedOptions = {}) {
     Object.assign(shader.uniforms, x?.uniforms)
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>\n${vertexLit ? 'attribute vec3 _light;\nvarying vec3 vBaked;' : ''}\nvarying vec3 vWorldPos;`)
-      .replace('#include <begin_vertex>', `#include <begin_vertex>\n${vertexLit ? 'vBaked = _light;' : ''}\nvWorldPos = ( modelMatrix * vec4( transformed, 1.0 ) ).xyz;`)
+      .replace('#include <begin_vertex>', `#include <begin_vertex>\n${vertexLit ? 'vBaked = _light * _light; // stored as a square root' : ''}\nvWorldPos = ( modelMatrix * vec4( transformed, 1.0 ) ).xyz;`)
     let f = shader.fragmentShader
       .replace(
         '#include <common>',
