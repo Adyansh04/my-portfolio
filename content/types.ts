@@ -16,9 +16,13 @@ export interface Challenge {
   solution: string;
 }
 
+/** The four families the projects are shown in, the same ones as on the GitHub profile. */
+export type ProjectGroup = 'stacks' | 'perception' | 'mobile' | 'tooling';
+
 export interface Project {
   id: number;
   title: string;
+  group: ProjectGroup;
   /** one line: what this is, in the fewest words that still say something */
   gist: string;
   /** three claims the card can be read from — what it does, how, what came out */

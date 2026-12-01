@@ -17,6 +17,7 @@ import g1Json from '@/public/models/g1/robot.json'
 import { emissive, lineMat, useClock, useNear } from './tallParts'
 import { TRAFFIC, wallRuns, type SlabDesign, type XZ } from '../data/projects'
 import { PooledLight } from '../../LightPool'
+import { HexSearch, SnakeArena } from '../../zones/podiumTrophies'
 
 /**
  * The lower half of each hologram: the project's own hardware doing the project's own job.
@@ -1188,7 +1189,145 @@ export function FlightStage({ design }: StageProps) {
   )
 }
 
-export type StageKind = 'patrol' | 'humanoid' | 'arm' | 'fusion' | 'gimbal' | 'orbit' | 'launch' | 'spin' | 'watchtower' | 'rows' | 'flight'
+/** whycode-sim — a wheeled base lapping the racking, each marker lighting as its camera reads it. */
+export function LoopStage({ design, projectKey }: StageProps) {
+  const { pose, t } = usePathPose(design, 0.36)
+  const racks = useMemo(() => runGeometry(design.runs, 0.2, TRAFFIC[projectKey].runHalf * 2 * S, DECK), [design.runs, projectKey])
+  const rackMat = useMemo(() => new THREE.MeshStandardMaterial({ color: '#3d4a63', metalness: 0.5, roughness: 0.55 }), [])
+  const seen = useRef<number[]>([])
+  const cone = useMemo(() => lineMat(design.data, 0.5), [design.data])
+  const view = useMemo(() => {
+    const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0.3, 0.06, 0.13), new THREE.Vector3(), new THREE.Vector3(0.3, 0.06, -0.13), new THREE.Vector3(0.3, 0.06, 0.13), new THREE.Vector3(0.3, 0.06, -0.13)])
+    return new THREE.LineSegments(g, cone)
+  }, [cone])
+  useFrame(() => {
+    design.pins.forEach((pin, i) => {
+      if (seen.current.includes(i)) return
+      if (Math.hypot(pin.p[0] * S - pose.current.x, pin.p[1] * S - pose.current.z) < 0.24) seen.current.push(i)
+    })
+    if (pose.current.u < 0.02) seen.current.length = 0
+  })
+  return (
+    <group>
+      <Plinth accent={design.accent} />
+      <PooledLight position={[0, DECK + 0.46, 0.24]} color="#ffd7b0" intensity={1.4} distance={2.0} decay={1.7} />
+      {racks && <mesh geometry={racks} material={rackMat} />}
+      <Route design={design} color={design.accent} />
+      <Posts pts={design.pins.map((q) => q.p)} color={design.data} active={seen} height={0.26} />
+      <Rover pose={pose.current} color={design.data} t={t} wheels={4} drive="mecanum" size={(TRAFFIC[projectKey].half * 2 * S) / 1.7}>
+        <primitive object={view} position={[0.06, 0.04, 0]} />
+      </Rover>
+    </group>
+  )
+}
+
+/** Something that already exists as a podium projection, stood on a project plinth instead. */
+function Showpiece({ design, children, scale = 2.5, y = 0.4 }: { design: SlabDesign; children: React.ReactNode; scale?: number; y?: number }) {
+  const spin = useRef<THREE.Group>(null)
+  const t = useClock()
+  useFrame(() => {
+    if (spin.current) spin.current.rotation.y = t.current * 0.22
+  })
+  return (
+    <group>
+      <Plinth accent={design.accent} />
+      <PooledLight position={[0, DECK + 0.6, 0.24]} color="#ffd7b0" intensity={1.2} distance={2.0} decay={1.7} />
+      <group ref={spin} position={[0, DECK + y, 0]} scale={scale}>
+        {children}
+      </group>
+    </group>
+  )
+}
+
+/** hex-game — the board being searched, the same projection that stands on its podium. */
+export function HexStage({ design }: StageProps) {
+  return (
+    <Showpiece design={design}>
+      <HexSearch />
+    </Showpiece>
+  )
+}
+
+/** snake-bot — the arena and the two bots working it. */
+export function SnakeStage({ design }: StageProps) {
+  return (
+    <Showpiece design={design} scale={2.9} y={0.34}>
+      <SnakeArena />
+    </Showpiece>
+  )
+}
+
+/**
+ * ros-docker-dev and the project template — an image built up in layers. Each slab drops into
+ * place in turn; when the stack is whole a pulse runs up it and the build starts again. One slab
+ * per pin in the design, so the Docker images get their five layers and the template its three.
+ */
+export function StackStage({ design }: StageProps) {
+  const t = useClock()
+  const near = useNear()
+  const n = Math.max(2, design.pins.length)
+  const slabs = useRef<(THREE.Group | null)[]>([])
+  const slabMat = useMemo(() => new THREE.MeshStandardMaterial({ color: '#27313f', metalness: 0.55, roughness: 0.42 }), [])
+  const edges = useMemo(() => Array.from({ length: n }, () => emissive(design.accent, 0.5)), [design.accent, n])
+  const tagMat = useMemo(() => emissive(design.data, 1.6), [design.data])
+  const tag = useRef<THREE.Mesh>(null)
+  const STEP = 0.105
+  useFrame(() => {
+    if (!near()) return
+    const cycle = n * 0.9 + 3
+    const u = t.current % cycle
+    slabs.current.forEach((g, i) => {
+      if (!g) return
+      // each layer falls the last few centimetres onto the one below
+      const k = THREE.MathUtils.clamp((u - i * 0.9) / 0.7, 0, 1)
+      const ease = 1 - (1 - k) * (1 - k)
+      g.position.y = DECK + 0.05 + i * STEP + (1 - ease) * 0.5
+      g.visible = k > 0
+      const wave = Math.max(0, 1 - Math.abs((u - n * 0.9) * 2.4 - i) * 0.9)
+      edges[i].emissiveIntensity = 0.45 + wave * 2.4
+    })
+    if (tag.current) {
+      const done = u > n * 0.9 + 0.8
+      tag.current.visible = done
+      tag.current.position.set(Math.cos(t.current * 1.4) * 0.62, DECK + 0.05 + n * STEP + 0.12, Math.sin(t.current * 1.4) * 0.42)
+      tag.current.rotation.y = t.current * 2
+    }
+  })
+  return (
+    <group>
+      <Plinth accent={design.accent} />
+      <PooledLight position={[0, DECK + 0.7, 0.24]} color="#ffd7b0" intensity={1.2} distance={2.0} decay={1.7} />
+      {Array.from({ length: n }, (_, i) => {
+        // the stack narrows as it rises: the base image is the widest thing in it
+        const w = 1.0 - i * (0.34 / n)
+        const d = 0.66 - i * (0.2 / n)
+        return (
+          <group key={i} ref={(el) => { slabs.current[i] = el }} position={[0, DECK + 0.05 + i * STEP, 0]}>
+            <mesh material={slabMat}>
+              <boxGeometry args={[w, 0.07, d]} />
+            </mesh>
+            <mesh material={edges[i]} position={[0, 0, d / 2 + 0.002]}>
+              <boxGeometry args={[w * 0.92, 0.012, 0.004]} />
+            </mesh>
+            <mesh material={edges[i]} position={[0, 0, -d / 2 - 0.002]}>
+              <boxGeometry args={[w * 0.92, 0.012, 0.004]} />
+            </mesh>
+            {[-1, 1].map((sx) => (
+              <mesh key={sx} material={edges[i]} position={[sx * (w / 2 + 0.002), 0, 0]}>
+                <boxGeometry args={[0.004, 0.012, d * 0.92]} />
+              </mesh>
+            ))}
+          </group>
+        )
+      })}
+      <mesh ref={tag} material={tagMat}>
+        <boxGeometry args={[0.07, 0.07, 0.07]} />
+      </mesh>
+    </group>
+  )
+}
+
+export type StageKind = 'patrol' | 'humanoid' | 'arm' | 'fusion' | 'gimbal' | 'orbit' | 'launch' | 'spin' | 'watchtower' | 'rows' | 'flight' | 'loop' | 'hex' | 'snake' | 'stack'
 
 /** Each project gets the stage that describes what it actually is. */
 export const STAGES: Record<StageKind, (p: StageProps) => React.ReactElement> = {
@@ -1203,6 +1342,10 @@ export const STAGES: Record<StageKind, (p: StageProps) => React.ReactElement> = 
   watchtower: WatchtowerStage,
   rows: RowsStage,
   flight: FlightStage,
+  loop: LoopStage,
+  hex: HexStage,
+  snake: SnakeStage,
+  stack: StackStage,
 }
 
 export const STAGE_FOR: Record<string, StageKind> = {
@@ -1217,4 +1360,14 @@ export const STAGE_FOR: Record<string, StageKind> = {
   vanguard: 'watchtower',
   agrobot: 'rows',
   'drone-systems': 'flight',
+  sighthound: 'patrol',
+  'piper-stack': 'arm',
+  canopy: 'patrol',
+  nervros: 'orbit',
+  'whycode-sim': 'loop',
+  'skynet-ros2': 'flight',
+  'hex-game': 'hex',
+  'snake-bot': 'snake',
+  'ros-docker-dev': 'stack',
+  'ros2-project-template': 'stack',
 }

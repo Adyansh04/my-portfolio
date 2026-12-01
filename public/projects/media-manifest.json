@@ -121,6 +121,60 @@
       }
     ]
   },
+  "canopy": {
+    "project": "canopy",
+    "total": 6,
+    "media": [
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/canopy/00-semantic-map-of-the-flat.png",
+        "alt": "Semantic Map Of The Flat",
+        "title": "Semantic Map Of The Flat",
+        "filename": "00-semantic-map-of-the-flat.png",
+        "size": 241333
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/canopy/01-the-simulated-flat.jpg",
+        "alt": "The Simulated Flat",
+        "title": "The Simulated Flat",
+        "filename": "01-the-simulated-flat.jpg",
+        "size": 144438
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/canopy/02-frontier-pass.png",
+        "alt": "Frontier Pass",
+        "title": "Frontier Pass",
+        "filename": "02-frontier-pass.png",
+        "size": 351121
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/canopy/03-camera-pass.png",
+        "alt": "Camera Pass",
+        "title": "Camera Pass",
+        "filename": "03-camera-pass.png",
+        "size": 390186
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/canopy/04-exploration-finished.png",
+        "alt": "Exploration Finished",
+        "title": "Exploration Finished",
+        "filename": "04-exploration-finished.png",
+        "size": 399697
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/canopy/05-approach-pose-for-each-object.png",
+        "alt": "Approach Pose For Each Object",
+        "title": "Approach Pose For Each Object",
+        "filename": "05-approach-pose-for-each-object.png",
+        "size": 140705
+      }
+    ]
+  },
   "drone-systems": {
     "project": "drone-systems",
     "total": 5,
@@ -251,6 +305,20 @@
       }
     ]
   },
+  "hex-game": {
+    "project": "hex-game",
+    "total": 1,
+    "media": [
+      {
+        "type": "video",
+        "src": "/my-portfolio/projects/hex-game/00-winning-the-hackathon-final.mp4",
+        "alt": "Winning The Hackathon Final",
+        "title": "Winning The Hackathon Final",
+        "filename": "00-winning-the-hackathon-final.mp4",
+        "size": 794462
+      }
+    ]
+  },
   "kiwi-drive": {
     "project": "kiwi-drive",
     "total": 1,
@@ -262,6 +330,60 @@
         "title": "Wheel Omni",
         "filename": "3-wheel-omni.mp4",
         "size": 10577308
+      }
+    ]
+  },
+  "nervros": {
+    "project": "nervros",
+    "total": 6,
+    "media": [
+      {
+        "type": "video",
+        "src": "/my-portfolio/projects/nervros/00-fetching-a-mug-on-request.mp4",
+        "alt": "Fetching A Mug On Request",
+        "title": "Fetching A Mug On Request",
+        "filename": "00-fetching-a-mug-on-request.mp4",
+        "size": 4524918
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/nervros/01-plan-waiting-for-approval.png",
+        "alt": "Plan Waiting For Approval",
+        "title": "Plan Waiting For Approval",
+        "filename": "01-plan-waiting-for-approval.png",
+        "size": 363450
+      },
+      {
+        "type": "video",
+        "src": "/my-portfolio/projects/nervros/02-nav2-slow-zone-and-collision-monitor.mp4",
+        "alt": "Nav2 Slow Zone And Collision Monitor",
+        "title": "Nav2 Slow Zone And Collision Monitor",
+        "filename": "02-nav2-slow-zone-and-collision-monitor.mp4",
+        "size": 6299792
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/nervros/03-how-a-mission-runs.svg",
+        "alt": "How A Mission Runs",
+        "title": "How A Mission Runs",
+        "filename": "03-how-a-mission-runs.svg",
+        "size": 63746
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/nervros/04-mapping-a-new-building.png",
+        "alt": "Mapping A New Building",
+        "title": "Mapping A New Building",
+        "filename": "04-mapping-a-new-building.png",
+        "size": 312092
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/nervros/05-world-editor.png",
+        "alt": "World Editor",
+        "title": "World Editor",
+        "filename": "05-world-editor.png",
+        "size": 193457
       }
     ]
   },
@@ -381,6 +503,60 @@
       }
     ]
   },
+  "sighthound": {
+    "project": "sighthound",
+    "total": 6,
+    "media": [
+      {
+        "type": "video",
+        "src": "/my-portfolio/projects/sighthound/00-inspecting-a-ladder-in-simulation.mp4",
+        "alt": "Inspecting A Ladder In Simulation",
+        "title": "Inspecting A Ladder In Simulation",
+        "filename": "00-inspecting-a-ladder-in-simulation.mp4",
+        "size": 8039849
+      },
+      {
+        "type": "video",
+        "src": "/my-portfolio/projects/sighthound/01-real-b2-mapping-the-venue.mp4",
+        "alt": "Real B2 Mapping The Venue",
+        "title": "Real B2 Mapping The Venue",
+        "filename": "01-real-b2-mapping-the-venue.mp4",
+        "size": 3345961
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/sighthound/02-architecture.svg",
+        "alt": "Architecture",
+        "title": "Architecture",
+        "filename": "02-architecture.svg",
+        "size": 39649
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/sighthound/03-how-a-patrol-runs.svg",
+        "alt": "How A Patrol Runs",
+        "title": "How A Patrol Runs",
+        "filename": "03-how-a-patrol-runs.svg",
+        "size": 41153
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/sighthound/04-how-one-ladder-is-reviewed.svg",
+        "alt": "How One Ladder Is Reviewed",
+        "title": "How One Ladder Is Reviewed",
+        "filename": "04-how-one-ladder-is-reviewed.svg",
+        "size": 46132
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/sighthound/05-semantic-map-of-the-entrance-world.jpg",
+        "alt": "Semantic Map Of The Entrance World",
+        "title": "Semantic Map Of The Entrance World",
+        "filename": "05-semantic-map-of-the-entrance-world.jpg",
+        "size": 303775
+      }
+    ]
+  },
   "vanguard": {
     "project": "vanguard",
     "total": 1,
@@ -422,6 +598,60 @@
         "title": "Demo2",
         "filename": "demo2.mp4",
         "size": 10633020
+      }
+    ]
+  },
+  "whycode-sim": {
+    "project": "whycode-sim",
+    "total": 6,
+    "media": [
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/whycode-sim/00-isaac-sim-warehouse-chase-view.jpg",
+        "alt": "Isaac Sim Warehouse Chase View",
+        "title": "Isaac Sim Warehouse Chase View",
+        "filename": "00-isaac-sim-warehouse-chase-view.jpg",
+        "size": 85614
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/whycode-sim/01-floor-plans-of-the-test-paths.png",
+        "alt": "Floor Plans Of The Test Paths",
+        "title": "Floor Plans Of The Test Paths",
+        "filename": "01-floor-plans-of-the-test-paths.png",
+        "size": 96858
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/whycode-sim/02-whycode-markers-from-the-robot-camera.jpg",
+        "alt": "Whycode Markers From The Robot Camera",
+        "title": "Whycode Markers From The Robot Camera",
+        "filename": "02-whycode-markers-from-the-robot-camera.jpg",
+        "size": 47733
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/whycode-sim/03-apriltags-in-the-same-aisle.jpg",
+        "alt": "Apriltags In The Same Aisle",
+        "title": "Apriltags In The Same Aisle",
+        "filename": "03-apriltags-in-the-same-aisle.jpg",
+        "size": 47532
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/whycode-sim/04-range-scene-from-near-to-far.jpg",
+        "alt": "Range Scene From Near To Far",
+        "title": "Range Scene From Near To Far",
+        "filename": "04-range-scene-from-near-to-far.jpg",
+        "size": 134617
+      },
+      {
+        "type": "image",
+        "src": "/my-portfolio/projects/whycode-sim/05-marker-incidence-from-0-to-70-degrees.png",
+        "alt": "Marker Incidence From 0 To 70 Degrees",
+        "title": "Marker Incidence From 0 To 70 Degrees",
+        "filename": "05-marker-incidence-from-0-to-70-degrees.png",
+        "size": 131526
       }
     ]
   }

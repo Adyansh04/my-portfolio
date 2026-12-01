@@ -167,6 +167,56 @@ export const SLAB_DESIGNS: Record<string, SlabDesign> = {
     pins: [{ p: [0.0, 0.0], h: 0.26 }, { p: [-0.28, -0.16], h: 0.05 }, { p: [0.28, -0.10], h: 0.14 }, { p: [0.0, 0.20], h: 0.19 }],
     detail: ringRuns(0.09, 8, 0, 0),
   },
+  // a quadruped on a building site: a hoarding, two partitions, and three ladders to inspect
+  sighthound: {
+    accent: ORANGE, data: CYAN,
+    runs: rooms([[0, 0, 0.80, 0.52]]).concat([[[-0.13, -0.26], [-0.13, 0.02]], [[0.13, 0.26], [0.13, -0.02]]]),
+    path: [[-0.27, -0.15], [-0.27, 0.15], [0.0, 0.15], [0.0, -0.15], [0.27, -0.15], [0.27, 0.15]],
+    closed: true,
+    pins: [{ p: [-0.36, 0.0], h: 0.2 }, { p: [0.0, 0.22], h: 0.2 }, { p: [0.36, 0.0], h: 0.2 }],
+  },
+  // the same manipulator job as the hackathon's, on a different arm and in a different colour
+  'piper-stack': {
+    accent: CYAN, data: AMBER,
+    runs: rooms([[0.16, 0.0, 0.34, 0.34]]).concat([[[-0.42, -0.20], [-0.10, -0.20]], [[-0.42, 0.20], [-0.10, 0.20]], [[-0.42, -0.20], [-0.42, 0.20]]]),
+    path: [[-0.26, 0.0], [-0.10, -0.12], [0.06, -0.06], [0.16, 0.06], [0.06, 0.16], [-0.10, 0.10]],
+    pins: [{ p: [0.16, 0.0], h: 0.16 }, { p: [-0.26, 0.0], h: 0.09 }, { p: [0.06, -0.06], h: 0.07 }, { p: [0.06, 0.16], h: 0.07 }],
+    detail: rows(4, 0.02, 0.30, -0.13, 0.13),
+  },
+  // a four-room flat being explored, an object found in each room
+  canopy: {
+    accent: LIME, data: CYAN,
+    runs: rooms([[-0.2, -0.13, 0.40, 0.26], [0.2, -0.13, 0.40, 0.26], [-0.2, 0.13, 0.40, 0.26], [0.2, 0.13, 0.40, 0.26]]),
+    path: [[-0.2, -0.13], [0.2, -0.13], [0.2, 0.13], [-0.2, 0.13]],
+    closed: true,
+    pins: [{ p: [-0.33, -0.2], h: 0.08 }, { p: [-0.07, -0.21], h: 0.06 }, { p: [0.33, -0.2], h: 0.1 }, { p: [0.08, -0.05], h: 0.06 },
+           { p: [0.33, 0.21], h: 0.08 }, { p: [-0.08, 0.05], h: 0.07 }, { p: [-0.33, 0.21], h: 0.1 }],
+  },
+  // an agent: requests go in, plans come out. The orbit stage needs only its colours.
+  nervros: { accent: VIOLET, data: ORANGE, runs: [], path: [], pins: [] },
+  // warehouse racking with a marker on every other upright, lapped by a wheeled base
+  'whycode-sim': {
+    accent: CYAN, data: LIME,
+    runs: rows(3, -0.24, 0.24, -0.16, 0.16),
+    path: [[-0.36, -0.08], [0.36, -0.08], [0.36, 0.08], [-0.36, 0.08]],
+    closed: true,
+    pins: [{ p: [-0.2, -0.16], h: 0.26 }, { p: [0.04, -0.16], h: 0.26 }, { p: [0.22, 0.0], h: 0.26 }, { p: [-0.06, 0.0], h: 0.26 }, { p: [0.16, 0.16], h: 0.26 }, { p: [-0.16, 0.16], h: 0.26 }],
+  },
+  // a Crazyflie mapping a room with a partition in it
+  'skynet-ros2': {
+    accent: SKY, data: AMBER,
+    runs: rooms([[0, 0, 0.80, 0.52]]).concat([[[0.0, -0.26], [0.0, 0.0]]]),
+    path: [[-0.28, -0.14], [-0.14, 0.12], [0.14, 0.14], [0.28, -0.12], [0.14, 0.14], [-0.14, 0.12]],
+    closed: true,
+    pins: [{ p: [0.0, 0.14], h: 0.24 }, { p: [-0.28, -0.14], h: 0.06 }, { p: [0.28, -0.12], h: 0.16 }],
+    detail: ringRuns(0.09, 8, 0, 0.1),
+  },
+  // these two project the same things as their podiums in the alcove; only the colours are theirs
+  'hex-game': { accent: AMBER, data: VIOLET, runs: [], path: [], pins: [] },
+  'snake-bot': { accent: LIME, data: CYAN, runs: [], path: [], pins: [] },
+  // an image as a stack of layers: one pin per layer
+  'ros-docker-dev': { accent: CYAN, data: AMBER, runs: [], path: [], pins: [{ p: [0, 0] }, { p: [0, 0] }, { p: [0, 0] }, { p: [0, 0] }, { p: [0, 0] }] },
+  'ros2-project-template': { accent: CYAN, data: LIME, runs: [], path: [], pins: [{ p: [0, 0] }, { p: [0, 0] }, { p: [0, 0] }] },
 }
 
 /**
@@ -190,6 +240,10 @@ export const TRAFFIC: Record<string, Traffic> = {
   'go2-inspection': { half: 0.048, runHalf: 0.006, doors: true },
   agrobot: { half: 0.05, runHalf: 0.014, doors: false },
   'drone-systems': { half: 0.05, runHalf: 0.006, doors: false },
+  sighthound: { half: 0.048, runHalf: 0.006, doors: true },
+  canopy: { half: 0.048, runHalf: 0.006, doors: true },
+  // a Nova Carter is about 0.6 m wide; the aisles between the racking here are cut to match
+  'whycode-sim': { half: 0.036, runHalf: 0.012, doors: false },
 }
 
 /** Distance from a point to a segment. */

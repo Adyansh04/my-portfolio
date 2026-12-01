@@ -100,7 +100,7 @@ function resolveLook(k: Keyframe, robot: RobotPose, beat: number): Vec3 {
     const p = PEDESTALS[Math.min(PEDESTALS.length - 1, Math.max(0, beat))]
     // midpoint of robot and hologram, aimed a little further along the row so both sit left of
     // centre (the DOM card is on the right) and the pedestals still to come recede behind it
-    return [(robot.x + p.x) / 2 + p.dir * 1.4, 0.8, (robot.z + p.z) / 2]
+    return [(robot.x + p.x) / 2 + p.dir * 1.4, 1.1, (robot.z + p.z) / 2]
   }
   if (Array.isArray(k.look)) return k.look
   const o = k.look.robot
