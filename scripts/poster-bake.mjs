@@ -15,7 +15,7 @@ import { mkdtempSync, rmSync, writeFileSync, mkdirSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
-const URL = process.env.SITE_URL ?? 'http://localhost:3000/my-portfolio/?mode=world&capture=1'
+const URL = process.env.SITE_URL ?? 'http://localhost:3000/?mode=world&capture=1'
 const PORT = Number(process.env.CDP_PORT ?? 9377)
 const OUT = new globalThis.URL('../public/posters/', import.meta.url)
 const ZONES = ['hero', 'profile', 'experience', 'projects', 'hackathons', 'credentials', 'contact']

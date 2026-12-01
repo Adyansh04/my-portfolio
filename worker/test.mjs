@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import worker from './src/index.js'
 
-const SITE = 'https://adyansh04.github.io'
+const SITE = 'https://adyanshgupta.github.io'
 const env = { MODELS: 'test-model', GEMINI_API_KEY: 'test-key', ALLOWED_ORIGINS: SITE, KNOWLEDGE_URL: 'https://site.test/assistant.txt' }
 const turn = (role, text) => ({ role, parts: [{ text }] })
 const ask = (contents, origin = SITE, extra = {}) =>

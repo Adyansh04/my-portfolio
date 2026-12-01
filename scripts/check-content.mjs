@@ -75,7 +75,8 @@ const factsKept = (s) => {
 
 let missing = 0, checked = 0, rewritten = 0;
 for (const [file, decl] of Object.entries(OLD)) {
-  const src = execSync(`git show main:${file}`, { encoding: 'utf8' });
+  // the pre-redesign site: it was `main` until the redesign was merged there, and is kept as `website-v1`
+  const src = execSync(`git show website-v1:${file}`, { encoding: 'utf8' });
   const data = evalArr(sliceArray(src, decl));
   for (const s of strings(data)) {
     checked++;

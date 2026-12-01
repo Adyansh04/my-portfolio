@@ -14,7 +14,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { contactCommands, credentialGroups, education, experiences, hackathons, projects, site, techStack } from '../content/index.ts'
 
-const SITE = 'https://adyansh04.github.io/my-portfolio'
+const SITE = 'https://adyanshgupta.github.io'
 /** the Worker checks for this line before it trusts a fetched copy */
 export const HEADER = '# Adyansh Gupta: the facts on his portfolio'
 

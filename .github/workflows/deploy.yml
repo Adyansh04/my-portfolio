@@ -21,7 +21,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # The same code is pushed to two repos. adyanshgupta/adyanshgupta.github.io publishes the site.
+      # Adyansh04/my-portfolio, where it used to live, publishes only a page that sends every old
+      # link on to the new address.
+      - name: Build the redirect for the old address
+        if: github.repository == 'Adyansh04/my-portfolio'
+        run: mkdir out && cp redirect/index.html out/index.html && cp redirect/index.html out/404.html
+
       - name: Setup Node.js
+        if: github.repository != 'Adyansh04/my-portfolio'
         uses: actions/setup-node@v4
         with:
           # 22.18 or later: the build runs a script that imports the TypeScript in content/ directly
@@ -29,9 +37,11 @@ jobs:
           cache: npm
 
       - name: Install dependencies
+        if: github.repository != 'Adyansh04/my-portfolio'
         run: npm ci
 
       - name: Build static site
+        if: github.repository != 'Adyansh04/my-portfolio'
         run: npm run build
         env:
           NEXT_PUBLIC_POSTHOG_KEY: phc_x6Dquo72gAB99VXhnpgtThNXc9ZiBtwZ2ZAv2hr6NCAB
