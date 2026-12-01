@@ -2,8 +2,26 @@
   "name": "portfolio-chat",
   "main": "src/index.js",
   "workers_dev": true,
-  "preview_urls": false,
+  // every uploaded version gets an address of its own, so a change can be tried before it goes live
+  "preview_urls": true,
   "compatibility_date": "2026-06-07",
+  // GEMINI_API_KEY is a secret kept in Cloudflare (wrangler secret list); deploys never touch it
+  "vars": {
+    "GEMINI_MODEL": "gemini-3.5-flash-lite",
+    "KNOWLEDGE_URL": "https://adyansh04.github.io/my-portfolio/assistant.txt",
+    "ALLOWED_ORIGINS": "https://adyansh04.github.io",
+    // questions answered in a day (UTC): by the assistant in all, and for any one visitor
+    "DAILY_LIMIT": "100",
+    "VISITOR_DAILY_LIMIT": "50"
+  },
+  // where the day's counts are kept
+  "kv_namespaces": [
+    { "binding": "LIMITS", "id": "fe900e44f2444a5682eed5fad27fa2db" }
+  ],
+  // and never more than 20 questions a minute from one address
+  "ratelimits": [
+    { "name": "PER_VISITOR", "namespace_id": "1001", "simple": { "limit": 20, "period": 60 } }
+  ],
   "observability": {
     "enabled": true,
     "head_sampling_rate": 1,
