@@ -55,7 +55,7 @@ MATS = {
     'safety': (0.78, 0.50, 0.06), 'safety2': (0.80, 0.27, 0.035), 'red': (0.47, 0.055, 0.05), 'rubber': (0.03, 0.03, 0.034),
     'rack': (0.06, 0.115, 0.235), 'crate_a': (0.12, 0.185, 0.29), 'crate_b': (0.27, 0.29, 0.31), 'crate_c': (0.62, 0.27, 0.05),
     'carton': (0.42, 0.30, 0.17), 'wrap': (0.50, 0.55, 0.60), 'wood': (0.37, 0.27, 0.16), 'white': (0.80, 0.80, 0.78),
-    'archive': (0.085, 0.10, 0.13), 'archive2': (0.16, 0.19, 0.24), 'exterior': (0.05, 0.058, 0.07), 'roof': (0.07, 0.078, 0.09),
+    'archive': (0.085, 0.10, 0.13), 'archive2': (0.16, 0.19, 0.24), 'exterior': (0.10, 0.115, 0.14), 'roof': (0.16, 0.17, 0.19),
     'amr': (0.46, 0.49, 0.53),
 }
 EMIT = {
@@ -599,6 +599,19 @@ for i, (x, y, z, watts, along_x, length) in enumerate(LAMPS):
     lo.location = geo.to_bl((x, y, z))
     col.objects.link(lo)
 
+# Moonlight on the outside of the building. Every room is sealed by its roof deck, so none of this
+# reaches an interior; it is there for the one shot that rises above the roofs, where the wall tops
+# and the core's roof would otherwise be a single black mass.
+from mathutils import Vector  # noqa: E402
+
+moon = bpy.data.lights.new('moon', 'SUN')
+moon.energy = 0.9
+moon.color = (0.6, 0.72, 1.0)
+moon.angle = math.radians(3)
+moon_ob = bpy.data.objects.new('moon', moon)
+moon_ob.rotation_euler = Vector(geo.to_bl((-0.5, -0.75, -0.43))).to_track_quat('-Z', 'Y').to_euler()
+col.objects.link(moon_ob)
+
 # a trace of night sky, so the outside of the building is not a perfect black
 world = bpy.data.worlds.new('night')
 world.use_nodes = True
@@ -634,7 +647,6 @@ if MODE == 'preview':
     co = bpy.data.objects.new('cam', cam)
     col.objects.link(co)
     scene.camera = co
-    from mathutils import Vector
     for shot in W.get('shots', []):
         if ONLY and shot['name'] not in ONLY:
             continue

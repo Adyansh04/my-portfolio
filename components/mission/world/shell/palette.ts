@@ -33,8 +33,8 @@ export const SPEC: Record<string, BakedSpec> = {
   white: { albedo: [0.8, 0.8, 0.78], roughness: 0.8, env: 0.5 },
   archive: { albedo: [0.085, 0.1, 0.13], roughness: 0.85, env: 0.6 },
   archive2: { albedo: [0.16, 0.19, 0.24], roughness: 0.85, env: 0.6 },
-  exterior: { albedo: [0.05, 0.058, 0.07], roughness: 0.9, env: 0.4 },
-  roof: { albedo: [0.07, 0.078, 0.09], roughness: 0.95, env: 0.3 },
+  exterior: { albedo: [0.1, 0.115, 0.14], roughness: 0.9, env: 0.4 },
+  roof: { albedo: [0.16, 0.17, 0.19], roughness: 0.95, env: 0.3 },
   amr: { set: 'steel', scale: 0.5, albedo: [0.46, 0.49, 0.53], roughness: 0.75, metalness: 0.25, normalScale: 0.25, env: 1.0 },
 }
 /** [colour, brightness]. Over 1 so the bloom pass picks them up as light. */
