@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Calendar, ExternalLink, Github, MapPin, Trophy } from 'lucide-react'
 import { site } from '@/content/site'
 import { projects } from '@/content/projects'
+import type { ProjectGroup } from '@/content/types'
 import { useMission } from '@/lib/mission/store'
 import { Eyebrow } from '../ui/Eyebrow'
 import { Chip } from '../ui/Chip'
@@ -12,6 +13,19 @@ import { TagFilter } from './TagFilter'
 import { ProjectSheet } from './ProjectSheet'
 
 export const projectCode = (id: number) => `PRJ-${String(id).padStart(3, '0')}`
+
+const GROUPS = Object.keys(site.sections.projects.groups) as ProjectGroup[]
+/** index of the first project of each group: the hall is laid out in this order */
+const FIRST = Object.fromEntries(GROUPS.map((g) => [g, projects.findIndex((p) => p.group === g)])) as Record<ProjectGroup, number>
+
+/** Scroll to the moment the robot is standing at a project's pedestal. */
+function jumpTo(index: number) {
+  const el = document.getElementById('projects')
+  if (!el || index < 0) return
+  const top = el.getBoundingClientRect().top + window.scrollY
+  const travel = el.offsetHeight - window.innerHeight
+  window.scrollTo({ top: top + ((index + 0.8) / projects.length) * travel, behavior: 'smooth' })
+}
 
 /**
  * Projects zone layout: a slim tech-tag strip along the top, a compact heading top-left, and the
@@ -22,6 +36,7 @@ export function ProjectsSection() {
   const activeTag = useMission((s) => s.activeTag)
   const beat = useMission((s) => s.beat)
   const open = projects.find((p) => p.id === openId) ?? null
+  const current = projects[Math.min(projects.length - 1, Math.max(0, beat))]
 
   return (
     <div className="pz relative h-full">
@@ -30,7 +45,7 @@ export function ProjectsSection() {
         <TagFilter compact />
       </div>
 
-      {/* heading: compact, top-left */}
+      {/* heading: compact, top-left, with the four groups as a way to jump along the hall */}
       <div className="pz-abs absolute left-6 top-[8.875rem] sm:left-10">
         <Eyebrow>ZONE 03 · {site.sections.projects.eyebrow}</Eyebrow>
         <div className="mt-2 flex items-baseline gap-4">
@@ -38,6 +53,27 @@ export function ProjectsSection() {
           <span className="font-mono text-[0.6875rem] tracking-[0.14em] text-muted">
             <span className="text-text">{String(beat + 1).padStart(2, '0')}</span> / {String(projects.length).padStart(2, '0')}
           </span>
+        </div>
+        <div role="group" aria-label="Project groups" className="pointer-events-auto mt-3 hidden flex-col items-start gap-1 md:flex">
+          {GROUPS.map((g) => {
+            const on = current?.group === g
+            const count = projects.filter((p) => p.group === g).length
+            return (
+              <button
+                key={g}
+                type="button"
+                aria-pressed={on}
+                onClick={() => jumpTo(FIRST[g])}
+                className={`flex items-center gap-2 rounded-sm border px-2 py-0.5 font-mono text-[0.6875rem] uppercase leading-5 tracking-[0.1em] transition-colors ${
+                  on ? 'border-accent bg-accent/15 text-accent' : 'border-grid bg-ground/85 text-muted hover:border-muted hover:text-text'
+                }`}
+              >
+                <span className={`h-1.5 w-1.5 rounded-full ${on ? 'bg-accent' : 'bg-grid'}`} />
+                {site.sections.projects.groups[g].short}
+                <span className="text-[0.625rem] opacity-70">{String(count).padStart(2, '0')}</span>
+              </button>
+            )
+          })}
         </div>
       </div>
 

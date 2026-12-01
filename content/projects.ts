@@ -9,27 +9,27 @@ export const projects: Project[] = [
     "id": 11,
     "title": "Grove-G1: Humanoid Autonomy Stack (Unitree G1)",
     "group": "stacks",
-    "gist": "A Unitree G1 humanoid that keeps its own balance while it maps, navigates, and carries things across a building.",
+    "gist": "A Unitree G1 humanoid that keeps its own balance while it maps a building, finds things in it, and carries them where you ask.",
     "points": [
-      "A learned 50 Hz walking policy owns all 29 motors, with no onboard controller underneath",
-      "Nav2 drives it between rooms; MoveIt plans both arms against a live LiDAR octomap",
-      "A behaviour tree runs pick, carry and place end to end in simulation"
+      "A learned 50 Hz policy walks and balances it; one hardware component owns all 29 motors",
+      "Nav2 walks the real G1 on its own map; MoveIt plans both arms against a live LiDAR octomap",
+      "canopy keeps what is in each room on the map; NervROS turns a request into a mission you approve"
     ],
     "metrics": [
       {
         "value": "29",
-        "label": "motors under its own policy"
+        "label": "motors under one component"
       },
       {
         "value": "50 Hz",
         "label": "learned balance"
       },
       {
-        "value": "~10 cm",
-        "label": "LIO drift over 21 m"
+        "value": "14",
+        "label": "arm joints left to MoveIt"
       }
     ],
-    "description": "An autonomy stack for the Unitree G1 humanoid, built on ROS 2 Jazzy and developed simulation-first against unitree_mujoco. The robot maps a facility with SLAM Toolbox, localizes against the saved map, and drives itself to a goal under Nav2, while its own learned locomotion policy keeps it balanced by commanding all 29 body motors, with no onboard controller underneath. MoveIt plans for either arm or both against a live LiDAR octomap, and a BehaviorTree.CPP mission picks a cube up at one workbench, carries it across the building and puts it down on another.",
+    "description": "An autonomy stack for the Unitree G1 humanoid, built on ROS 2 Jazzy and developed simulation-first against unitree_mujoco. The robot maps a building with SLAM Toolbox, localizes against the saved map, and drives itself to a goal under Nav2, while a learned locomotion policy walks and balances it, with one hardware component owning all 29 body motors. MoveIt plans for either arm or both against a live LiDAR octomap, and a BehaviorTree.CPP mission picks a ball up at a bench, carries it across the building and drops it into a box. Two companion projects complete it: canopy, the world model, explores until its cameras have seen every room, and NervROS turns what you ask into missions you approve. The same code runs on the real G1.",
     "venue": "Personal Project",
     "year": "2026",
     "award": null,
@@ -47,17 +47,18 @@ export const projects: Project[] = [
     },
     "details": {
       "approach": [
-        "Simulation-first in unitree_mujoco, which speaks the real robot's DDS channels, so hardware is a domain-ID change",
+        "Simulation-first in unitree_mujoco, which speaks the real robot's DDS channels, so hardware is a change of DDS domain and network interface",
         "A ros2_control hardware interface is the only writer on rt/lowcmd: all 29 body motors at 200 Hz",
         "A learned locomotion policy at 50 Hz claims the legs and waist, and takes Nav2's /cmd_vel directly",
         "The 14 arm joints stay on a JointTrajectoryController, so MoveIt executes while the policy balances",
-        "SLAM Toolbox maps, AMCL localizes, and FAST-LIO2 on the Mid360 provides odometry for hardware",
-        "A BehaviorTree.CPP mission sequences navigate, approach, pick, carry and place"
+        "SLAM Toolbox maps, AMCL localizes, and FAST-LIO2 on the Mid360 LiDAR provides odometry",
+        "Objects are named in plain text, segmented in the head camera and placed in 3D with the aligned depth image",
+        "A BehaviorTree.CPP mission sequences navigate, approach, pick, carry and place; NervROS writes such missions from a request and its executor runs them with the same skills"
       ],
       "challenges": [
         {
           "title": "Nav2 stops short of the arm's reach",
-          "problem": "Nav2 parks within 0.5 m of a goal, but the arm's usable window is only about 0.2 m wide.",
+          "problem": "Nav2 parks anywhere within 0.5 m of a goal, a wider spread than the band the arm can reach from.",
           "solution": "A base-approach skill walks the last half metre under closed-loop control against the measured object rather than the map, and the mission tree runs it after navigation, never alongside it."
         },
         {
@@ -68,10 +69,10 @@ export const projects: Project[] = [
         {
           "title": "A learned policy behind a safety gate",
           "problem": "A vision-language-action policy proposes joint targets with no idea what is in the way.",
-          "solution": "Every action chunk is checked against MoveIt's live planning scene and refused before the arm moves. The pipeline runs end to end with a 3B model; the base checkpoint still needs fine-tuning on demonstrations from this robot to grasp."
+          "solution": "Every action chunk is checked against MoveIt's live planning scene and refused before the arm moves. The pipeline works end to end, but the pretrained policy does not grasp yet: that needs demonstrations recorded on this robot."
         }
       ],
-      "fullDescription": "Grove-G1 is an autonomy stack for the Unitree G1 humanoid on ROS 2 Jazzy, developed simulation-first against unitree_mujoco. Because the simulator speaks the same DDS channels as the real robot, the hardware interface, the navigation stack and the control-authority logic carry over without code changes: moving to the physical G1 is a domain-ID and interface change, not a rewrite. Balance is the stack's own job. MotionSwitcherClient releases the onboard mode, a ros2_control hardware interface becomes the only writer on rt/lowcmd for all 29 body motors at 200 Hz, and a learned locomotion policy running at 50 Hz inside a ros2_control controller claims the 12 leg joints plus waist roll and pitch. The 14 arm joints stay on an ordinary JointTrajectoryController, so MoveIt executes while the policy keeps the robot up. MoveIt plans for either arm or both together, collision-checked against a live octomap built from the LiDAR, and each Dex3-1 hand is its own planning group with open and closed postures. SLAM Toolbox maps the facility, AMCL localizes against the saved map, and Nav2 drives to goals, its /cmd_vel consumed directly by the policy. For hardware, FAST-LIO2 on the Mid360 provides odometry; in simulation it tracks ground truth to about 10 cm over a 21 m walk. Pick and place are served as actions, and a BehaviorTree.CPP tree, editable in Groot2, sequences them with navigation into a mission that drives to a workbench, walks the last half metre under closed-loop control, picks a cube up, carries it across the building and puts it down on a bench. On top of that, a vision-language-action policy proposes joint targets and every chunk is checked against the planning scene before it runs. The pipeline works end to end; the pretrained policy reaches toward the cube but does not grasp it reliably, which needs fine-tuning on demonstrations from this robot.",
+      "fullDescription": "Grove-G1 is an autonomy stack for the Unitree G1 humanoid on ROS 2 Jazzy, developed simulation-first against unitree_mujoco. Because the simulator speaks the same DDS channels as the real robot, the hardware interface, the navigation stack and the control-authority logic carry over without code changes: moving to the physical G1 is a domain-ID and interface change, not a rewrite. Balance is the stack's own job. MotionSwitcherClient releases the onboard mode, a ros2_control hardware interface becomes the only writer on rt/lowcmd for all 29 body motors at 200 Hz, and a learned locomotion policy running at 50 Hz inside a ros2_control controller claims the 12 leg joints plus waist roll and pitch. The 14 arm joints stay on an ordinary JointTrajectoryController, so MoveIt executes while the policy keeps the robot up. MoveIt plans for either arm or both together, collision-checked against a live octomap built from the LiDAR, and each hand is its own planning group with named postures: the Inspire RH56DFQ by default, or the Dex3-1. SLAM Toolbox maps the facility, AMCL localizes against the saved map, and Nav2 drives to goals, its /cmd_vel consumed directly by the policy. Odometry comes from FAST-LIO2 on the Mid360 LiDAR. Pick and place are served as actions, and a BehaviorTree.CPP tree, editable in Groot2, sequences them with navigation into a mission that drives to a bench, closes the last half metre on the measured object, picks a ball, carries it across the building and drops it into a box. Objects are named in plain text, segmented in the head camera and placed in 3D with the aligned depth image. canopy, the world model, explores a building until its cameras have seen every room and keeps the rooms, the objects in them and the camera coverage on the SLAM map, so missions name their targets instead of carrying coordinates. NervROS looks through the cameras, asks canopy where things are, and turns what you ask into missions you approve; its executor checks and runs them with the same skills as the hand-written trees. On top of that, a vision-language-action policy proposes joint targets and every chunk is checked against the planning scene before it runs. The pipeline works end to end, but the pretrained policy does not grasp yet: that needs demonstrations recorded on this robot. On the real G1, slam_toolbox maps the lab on FAST-LIO odometry, Nav2 walks the robot to goals on that map, and MoveIt moves both arms.",
       "techStack": [
         "ROS 2 Jazzy, C++20 & ros2_control",
         "unitree_mujoco & unitree_sdk2 (DDS)",
@@ -79,6 +80,7 @@ export const projects: Project[] = [
         "MoveIt 2 with a LiDAR octomap",
         "BehaviorTree.CPP & Groot2",
         "FAST-LIO2 on the Livox Mid360",
+        "canopy world model & NervROS agent",
         "GR00T N1.7 behind a planning-scene gate"
       ],
       "mediaFolder": "grove-g1"
@@ -567,9 +569,13 @@ export const projects: Project[] = [
       {
         "value": "6-DOF",
         "label": "marker pose"
+      },
+      {
+        "value": "~1.3 ms",
+        "label": "per 1280x720 frame, open-source rewrite"
       }
     ],
-    "description": "Developed whycode_vision, a high-performance ROS2 package for 6-DOF WhyCon/WhyCode fiducial marker localization. Leveraged C++ and AVX-512 SIMD to slash CPU utilization from 180% to 10-15% while enabling multi-marker decoding, hysteresis-based ID stabilization, and hierarchical triangulation for AMRs.",
+    "description": "Developed whycode_vision, a high-performance ROS2 package for 6-DOF WhyCon/WhyCode fiducial marker localization. Leveraged C++ and AVX-512 SIMD to slash CPU utilization from 180% to 10-15% while enabling multi-marker decoding, hysteresis-based ID stabilization, and hierarchical triangulation for AMRs. The open-source rewrite of the detector in C++20 runs in about 1.3 ms of one CPU core per 1280x720 frame and is benchmarked against AprilTag in Isaac Sim.",
     "venue": "Addverb Technologies",
     "year": "2024",
     "award": null,
