@@ -12,7 +12,10 @@
     "check:traffic": "node --import ./scripts/register-ts.mjs scripts/check-traffic.mjs",
     "check:holograms": "node --import ./scripts/register-ts.mjs scripts/check-holograms.mjs",
     "posters:shots": "node --import ./scripts/register-ts.mjs scripts/poster-shots.mjs",
-    "posters:sink": "node scripts/poster-sink.mjs"
+    "posters:sink": "node scripts/poster-sink.mjs",
+    "world:plan": "node --import ./scripts/register-ts.mjs scripts/blender/world/export-world.mjs",
+    "world:preview": "npm run -s world:plan && blender --background --factory-startup --python scripts/blender/world/build.py -- preview .cache/world",
+    "world:bake": "npm run -s world:plan && blender --background --factory-startup --python scripts/blender/world/build.py -- bake .cache/world && python3 scripts/blender/world/pack.py .cache/world public/world"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

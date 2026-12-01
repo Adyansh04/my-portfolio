@@ -16,14 +16,17 @@ export interface WallSegment {
   doors?: number[]
 }
 
+/** top of the wall's lower, panelled band; the accent strip runs just under it */
 export const WALL_HEIGHT = 2.6
+/** clear height of every doorway */
+export const DOOR_HEIGHT = 2.3
 export const WALL_THICKNESS = 0.25
 export const DOOR_WIDTH = 1.8
 export const CELL = 0.5
 /** The project hall. Long enough for 24 pedestals on the tour below; everything in it is placed from these. */
-export const HALL = { x0: 0, x1: 48, z0: 30, z1: 46, doorX: 18, aisleZ: 38, height: 4.75 }
+export const HALL = { x0: 0, x1: 48, z0: 30, z1: 46, doorX: 18, aisleZ: 38, height: 6 }
 /** ceiling height of every room but the hall */
-export const ROOM_HEIGHT = 3.2
+export const ROOM_HEIGHT = 3.5
 /** world bounds of the floor grid */
 export const BOUNDS = { minX: -8, maxX: HALL.x1, minZ: 0, maxZ: 46 }
 export const GRID_COLS = Math.round((BOUNDS.maxX - BOUNDS.minX) / CELL) // 112
@@ -162,6 +165,9 @@ export const cellIndex = (x: number, z: number) => {
   return cz * GRID_COLS + cx
 }
 export const cellCenter = (i: number): XZ => [BOUNDS.minX + (i % GRID_COLS) * CELL + CELL / 2, BOUNDS.minZ + Math.floor(i / GRID_COLS) * CELL + CELL / 2]
+
+/** Height of a room's ceiling (the roof deck). */
+export const roomHeight = (zone: number) => (zone === 3 ? HALL.height : ROOM_HEIGHT)
 
 /** Which room a world point is in, or -1 (walls / void). */
 export function roomAt(x: number, z: number): number {
