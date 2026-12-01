@@ -13,6 +13,8 @@ export interface Metric {
 export interface Challenge {
   title: string;
   problem: string;
+  /** the fix in a few words: the handle someone scanning reads instead of the paragraph */
+  fix: string;
   solution: string;
 }
 
@@ -27,6 +29,8 @@ export interface Project {
   gist: string;
   /** three claims the card can be read from — what it does, how, what came out */
   points: string[];
+  /** one or two words in front of each point, so the three can be told apart at a glance */
+  pointLeads: string[];
   /** hard numbers, shown before anyone has to read a sentence */
   metrics: Metric[];
   /** the original paragraph; kept for the full write-up at the bottom of the sheet */
@@ -39,11 +43,15 @@ export interface Project {
   details: {
     /** how it works, as steps rather than a wall */
     approach: string[];
+    /** a short title for each step, in the same order: what the step is, before how it is done */
+    steps: string[];
     challenges: Challenge[];
     /** the original long-form text, unchanged */
     fullDescription: string;
     techStack: string[];
     mediaFolder: string;
+    /** the system in one line: its main path, as a few names in order */
+    spine: string[];
   };
 }
 

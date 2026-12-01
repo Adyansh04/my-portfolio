@@ -10,6 +10,9 @@ import { Eyebrow } from '../ui/Eyebrow'
 import { Chip } from '../ui/Chip'
 import { Panel } from '../ui/Panel'
 import { TagFilter } from './TagFilter'
+import { Pipeline } from '../ui/Pipeline'
+import { MetricFigure } from '../ui/MetricFigure'
+import { flowFor } from '@/components/flow/FlowCanvas'
 import { ProjectSheet } from './ProjectSheet'
 
 export const projectCode = (id: number) => `PRJ-${String(id).padStart(3, '0')}`
@@ -99,24 +102,25 @@ export function ProjectsSection() {
                   </div>
                 )}
                 <h3 className="mt-3 text-xl font-semibold leading-snug text-text">{p.title}</h3>
-                {/* the card is read in a second or two while the camera holds; a gist and three
-                    claims do that, where the paragraph that used to live here did not */}
+                {/* The card is read in a second or two while the camera holds. So: one sentence, the
+                    system as a strip of its parts, three claims each behind a one-word handle, and the
+                    numbers drawn as figures. Everything else is on the sheet. */}
                 <p className="mt-2 text-[0.9375rem] leading-snug text-text">{p.gist}</p>
+                <Pipeline items={p.details.spine} color={flowFor(p).accent} className="mt-3" />
                 <ul className="mt-3 space-y-1.5">
-                  {p.points.map((pt) => (
-                    <li key={pt} className="grid grid-cols-[0.75rem_1fr] gap-2 text-[0.8125rem] leading-snug text-muted">
-                      <span className="mt-[0.45em] h-1 w-1 rounded-full bg-accent" />
-                      <span>{pt}</span>
+                  {p.points.map((pt, k) => (
+                    <li key={pt} className="text-[0.8125rem] leading-snug text-muted">
+                      <span className="mr-1.5 font-mono text-[0.625rem] font-medium uppercase tracking-[0.1em]" style={{ color: flowFor(p).accent }}>
+                        {p.pointLeads[k]}
+                      </span>
+                      {pt}
                     </li>
                   ))}
                 </ul>
                 {p.metrics.length > 0 && (
-                  <dl className="mt-3.5 flex flex-wrap gap-x-5 gap-y-2 border-t border-grid pt-3">
+                  <dl className="mt-3.5 flex flex-wrap items-start gap-x-5 gap-y-2.5 border-t border-grid pt-3">
                     {p.metrics.map((m) => (
-                      <div key={m.label}>
-                        <dt className="font-mono text-[0.8125rem] leading-tight text-accent">{m.value}</dt>
-                        <dd className="mt-0.5 font-mono text-[0.625rem] uppercase leading-tight tracking-[0.08em] text-muted">{m.label}</dd>
-                      </div>
+                      <MetricFigure key={m.label} metric={m} compact />
                     ))}
                   </dl>
                 )}

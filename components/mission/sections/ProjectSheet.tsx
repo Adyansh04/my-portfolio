@@ -1,12 +1,15 @@
 'use client'
 
-import { ExternalLink, Github } from 'lucide-react'
+import type { CSSProperties } from 'react'
+import { Check, ExternalLink, Github, TriangleAlert } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { MediaCarousel } from '@/components/media-carousel'
-import { FlowCanvas } from '@/components/flow/FlowCanvas'
+import { FlowCanvas, flowFor } from '@/components/flow/FlowCanvas'
 import { projects } from '@/content/projects'
 import type { Project } from '@/content/types'
 import { Chip } from '../ui/Chip'
+import { Pipeline } from '../ui/Pipeline'
+import { MetricFigure } from '../ui/MetricFigure'
 
 const ACCENT = '#FF7A1A'
 const code = (id: number) => `PRJ-${String(id).padStart(3, '0')}`
@@ -54,7 +57,7 @@ export function ProjectSheet({ project, onClose }: { project: Project | null; on
           unbreakable label, which pushed the sheet 28px past a phone's edge */}
       <DialogContent className="max-h-[92vh] w-[min(68.75rem,96vw)] max-w-[min(68.75rem,96vw)] grid-cols-[minmax(0,1fr)] overflow-y-auto border-grid bg-ground p-0 text-text sm:max-w-[min(68.75rem,96vw)] sm:rounded-lg">
         {project && (
-          <div className="p-6 sm:p-10">
+          <div className="p-6 sm:p-10" style={{ '--pa': flowFor(project).accent } as CSSProperties}>
             <DialogTitle className="sr-only">{project.title}</DialogTitle>
             <DialogDescription className="sr-only">Project sheet with media, overview, tech stack and challenges.</DialogDescription>
 
@@ -67,9 +70,11 @@ export function ProjectSheet({ project, onClose }: { project: Project | null; on
               </div>
             </div>
 
-            {/* The flowchart and, beside it, the two things someone opening a sheet wants first: what
-                it is in a sentence and what it achieved. On a phone the diagram keeps a readable
-                width and scrolls sideways rather than shrinking its labels to nothing. */}
+            {/* The sheet is laid out to be scanned before it is read. Every sentence the project has is
+                still here; each one sits behind a short handle (a step's title, a fix in four words, a
+                one-word lead), and whatever can be a figure is one: the flowchart, the strip of parts,
+                the numbers. On a phone the diagram keeps a readable width and scrolls sideways rather
+                than shrinking its labels to nothing. */}
             <div className="mt-7 grid items-start gap-6 lg:grid-cols-[minmax(0,38rem)_minmax(0,1fr)]">
               <div className="overflow-x-auto rounded-md border border-grid">
                 <FlowCanvas project={project} className="block aspect-[4/3] w-full min-w-[36rem] lg:min-w-0" />
@@ -77,67 +82,89 @@ export function ProjectSheet({ project, onClose }: { project: Project | null; on
               <div>
                 <h3 className="eyebrow mb-3">In one line</h3>
                 <p className="text-lg leading-snug text-text">{project.gist}</p>
-                {project.metrics.length > 0 && (
-                  <dl className="mt-6 grid gap-px overflow-hidden rounded-md border border-grid bg-grid sm:grid-cols-3 lg:grid-cols-1">
-                    {project.metrics.map((m) => (
-                      <div key={m.label} className="bg-ground px-4 py-3">
-                        <dt className="font-mono text-lg leading-tight text-accent">{m.value}</dt>
-                        <dd className="eyebrow mt-1">{m.label}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                )}
-              </div>
-            </div>
-
-            <div className="mt-8 grid gap-8 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-              <section>
-                <h3 className="eyebrow mb-3">How it works</h3>
-                <ol className="space-y-2.5">
-                  {project.details.approach.map((a, i) => (
-                    <li key={a} className="grid grid-cols-[1.75rem_1fr] gap-2 text-[0.875rem] leading-relaxed text-muted">
-                      <span className="font-mono text-accent">{String(i + 1).padStart(2, '0')}</span>
-                      <span>{a}</span>
-                    </li>
-                  ))}
-                </ol>
-              </section>
-              <section>
-                <h3 className="eyebrow mb-3">Tech stack</h3>
-                <ul className="space-y-1.5">
-                  {project.details.techStack.map((t) => (
-                    <li key={t} className="flex items-start gap-2 border-b border-grid/70 py-2 font-mono text-[0.8125rem] text-text">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                      {t}
+                <Pipeline items={project.details.spine} color="var(--pa)" className="mt-4" />
+                <h3 className="eyebrow mb-2.5 mt-6">At a glance</h3>
+                <ul className="space-y-2.5">
+                  {project.points.map((pt, k) => (
+                    <li key={pt} className="grid grid-cols-[5.75rem_minmax(0,1fr)] gap-3 text-[0.875rem] leading-snug text-muted">
+                      <span className="pt-0.5 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.1em] text-[var(--pa)]">{project.pointLeads[k]}</span>
+                      <span>{pt}</span>
                     </li>
                   ))}
                 </ul>
-              </section>
+              </div>
             </div>
 
-            {/* Each challenge is a problem and the thing that solved it. As one paragraph they read
-                as prose and got skipped; split, the pair is the interesting part. */}
-            {/* some projects' docs record no difficulty and how it was solved; they get no empty heading */}
-            {project.details.challenges.length > 0 && (
-            <section className="mt-8">
-              <h3 className="eyebrow mb-3">Hard parts</h3>
-              <div className="grid gap-3 md:grid-cols-3">
-                {project.details.challenges.map((c, i) => (
-                  <article key={c.title} className="rounded-md border border-grid bg-panel/60 p-4">
-                    <div className="flex items-baseline gap-2">
-                      <span className="font-mono text-[0.6875rem] text-accent">{String(i + 1).padStart(2, '0')}</span>
-                      <h4 className="text-[0.9375rem] font-semibold leading-snug text-text">{c.title}</h4>
-                    </div>
-                    <p className="mt-2.5 text-[0.8125rem] leading-relaxed text-muted">{c.problem}</p>
-                    <p className="mt-2.5 border-t border-grid pt-2.5 text-[0.8125rem] leading-relaxed text-text">
-                      <span className="eyebrow mr-1.5 text-accent">Fix</span>
-                      {c.solution}
-                    </p>
-                  </article>
+            {/* the numbers, each drawn as the figure its value suggests */}
+            {project.metrics.length > 0 && (
+              <dl
+                className="mt-7 grid gap-px overflow-hidden rounded-md border border-grid bg-grid max-sm:!grid-cols-1"
+                style={{ gridTemplateColumns: `repeat(${Math.min(project.metrics.length, 4)}, minmax(0, 1fr))` }}
+              >
+                {project.metrics.map((m) => (
+                  <div key={m.label} className="bg-ground px-4 py-3.5">
+                    <MetricFigure metric={m} color="var(--pa)" />
+                  </div>
                 ))}
-              </div>
-            </section>
+              </dl>
             )}
+
+            {/* how it works: one tile a step, the title first */}
+            <section className="mt-8">
+              <h3 className="eyebrow mb-3">How it works</h3>
+              <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {project.details.approach.map((a, i) => (
+                  <li key={a} className="rounded-md border border-grid bg-panel/50 p-4">
+                    <div className="flex items-center gap-2.5">
+                      <span className="grid h-6 min-w-6 place-items-center rounded-sm px-1 font-mono text-[0.6875rem] font-medium text-[var(--pa)]" style={{ background: 'color-mix(in srgb, var(--pa) 16%, transparent)' }}>
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+                      <h4 className="text-[0.9375rem] font-semibold leading-tight text-text">{project.details.steps[i]}</h4>
+                    </div>
+                    <p className="mt-2.5 text-[0.8125rem] leading-relaxed text-muted">{a}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            {/* Each hard part is a problem and the thing that solved it, side by side: what went wrong
+                on the left, the fix in a few words on the right, and under each the sentence behind it. */}
+            {project.details.challenges.length > 0 && (
+              <section className="mt-8">
+                <h3 className="eyebrow mb-3">Hard parts</h3>
+                <div className="space-y-3">
+                  {project.details.challenges.map((c) => (
+                    <article key={c.title} className="grid overflow-hidden rounded-md border border-grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+                      <div className="bg-panel/40 p-4">
+                        <div className="flex items-start gap-2.5">
+                          <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-muted" aria-hidden />
+                          <h4 className="text-[0.9375rem] font-semibold leading-snug text-text">{c.title}</h4>
+                        </div>
+                        <p className="mt-2 pl-[1.625rem] text-[0.8125rem] leading-relaxed text-muted">{c.problem}</p>
+                      </div>
+                      <div className="border-t border-grid p-4 md:border-l md:border-t-0" style={{ background: 'color-mix(in srgb, var(--pa) 6%, transparent)' }}>
+                        <div className="flex items-start gap-2.5">
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--pa)]" aria-hidden />
+                          <h4 className="text-[0.9375rem] font-semibold leading-snug text-[var(--pa)]">{c.fix}</h4>
+                        </div>
+                        <p className="mt-2 pl-[1.625rem] text-[0.8125rem] leading-relaxed text-text">{c.solution}</p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            <section className="mt-8">
+              <h3 className="eyebrow mb-3">Tech stack</h3>
+              <ul className="flex flex-wrap gap-2">
+                {project.details.techStack.map((t) => (
+                  <li key={t} className="rounded-sm border border-grid bg-panel/50 px-2.5 py-1.5 font-mono text-[0.8125rem] leading-snug text-text">
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </section>
 
             <section className="mt-8">
               <MediaCarousel project={project.details.mediaFolder} primaryColor={ACCENT} title={<h3 className="eyebrow mb-3">Media gallery</h3>} />

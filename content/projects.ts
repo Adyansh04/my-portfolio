@@ -15,6 +15,11 @@ export const projects: Project[] = [
       "Nav2 walks the real G1 on its own map; MoveIt plans both arms against a live LiDAR octomap",
       "canopy keeps what is in each room on the map; NervROS turns a request into a mission you approve"
     ],
+    "pointLeads": [
+      "Balance",
+      "Move",
+      "Understand"
+    ],
     "metrics": [
       {
         "value": "29",
@@ -55,20 +60,32 @@ export const projects: Project[] = [
         "Objects are named in plain text, segmented in the head camera and placed in 3D with the aligned depth image",
         "A BehaviorTree.CPP mission sequences navigate, approach, pick, carry and place; NervROS writes such missions from a request and its executor runs them with the same skills"
       ],
+      "steps": [
+        "Sim first",
+        "One writer",
+        "Learned walking",
+        "Arms for MoveIt",
+        "Map and localize",
+        "See objects",
+        "Run missions"
+      ],
       "challenges": [
         {
           "title": "Nav2 stops short of the arm's reach",
           "problem": "Nav2 parks anywhere within 0.5 m of a goal, a wider spread than the band the arm can reach from.",
+          "fix": "Closed-loop last half metre",
           "solution": "A base-approach skill walks the last half metre under closed-loop control against the measured object rather than the map, and the mission tree runs it after navigation, never alongside it."
         },
         {
           "title": "No controller underneath to catch a fall",
           "problem": "Commanding rt/lowcmd means owning balance, and any joint no controller claims is left unpowered.",
+          "fix": "One writer, explicit ownership",
           "solution": "Exactly one writer on the channel, with control-mode ownership made explicit through ros2_control: the policy claims the 12 leg joints and the waist, and the arms stay free for MoveIt."
         },
         {
           "title": "A learned policy behind a safety gate",
           "problem": "A vision-language-action policy proposes joint targets with no idea what is in the way.",
+          "fix": "Every chunk checked first",
           "solution": "Every action chunk is checked against MoveIt's live planning scene and refused before the arm moves. The pipeline works end to end, but the pretrained policy does not grasp yet: that needs demonstrations recorded on this robot."
         }
       ],
@@ -83,7 +100,15 @@ export const projects: Project[] = [
         "canopy world model & NervROS agent",
         "GR00T N1.7 behind a planning-scene gate"
       ],
-      "mediaFolder": "grove-g1"
+      "mediaFolder": "grove-g1",
+      "spine": [
+        "You ask",
+        "NervROS",
+        "Mission tree",
+        "Nav2 + MoveIt",
+        "Walking policy",
+        "Unitree G1"
+      ]
     }
   },
   {
@@ -95,6 +120,11 @@ export const projects: Project[] = [
       "One request and one approval, then it finds and inspects every ladder on its own",
       "SAM 3.1 masks from every camera feed canopy's map; fixed rules decide each verdict",
       "Full patrol in Isaac Sim; mapping, Nav2 and SAM 3.1 run on the real B2"
+    ],
+    "pointLeads": [
+      "Autonomy",
+      "Perception",
+      "Sim and real"
     ],
     "metrics": [
       {
@@ -135,20 +165,31 @@ export const projects: Project[] = [
         "Vision models answer the DGUV 208-016 checklist on two disjoint photo sets, and fixed rules decide",
         "NervROS turns one typed request into a mission of BehaviorTree.CPP skills, run after one approval"
       ],
+      "steps": [
+        "Safety gate",
+        "Localize and walk",
+        "Map the site",
+        "Inspect each ladder",
+        "Review by rules",
+        "One request"
+      ],
       "challenges": [
         {
           "title": "No unsafe ladder may be marked safe",
           "problem": "No unsafe ladder may ever be marked safe, yet the checklist is answered by vision models looking at photos.",
+          "fix": "Two photo sets, fixed rules",
           "solution": "Vision models answer the checklist on two disjoint photo sets per height band, a second model confirms before any PASS, and fixed rules decide: anything uncertain, missing or unreadable ends NEEDS_REVIEW."
         },
         {
           "title": "A fallen ladder is below the costmap's height band",
           "problem": "Nav2 marks obstacles only 0.15 to 1.0 m above the floor, and a ladder lying flat is about 0.1 m high.",
+          "fix": "Keep-out zones, depth floor fit",
           "solution": "Every ladder not known to stand becomes a keep-out zone in both costmaps and the collision monitor, and a floor fit on the depth camera marks the low obstacles the lidar misses."
         },
         {
           "title": "Arriving 12 to 29 degrees off the ladder",
           "problem": "Walked there with Nav2, the robot stops within 0.35 m of the spot but 12 to 29 degrees off its heading, because the goal check passes while it is still turning.",
+          "fix": "Turn in place to face it",
           "solution": "Once the robot stands still it turns in place to face the ladder by the bearing error, and only then takes its look-up and look-down postures."
         }
       ],
@@ -162,7 +203,16 @@ export const projects: Project[] = [
         "BehaviorTree.CPP v4 patrol trees",
         "Isaac Sim 6.2 with a learned B2 gait"
       ],
-      "mediaFolder": "sighthound"
+      "mediaFolder": "sighthound",
+      "spine": [
+        "One request",
+        "NervROS",
+        "Patrol tree",
+        "Unitree B2",
+        "SAM 3.1",
+        "Checklist review",
+        "Protocol"
+      ]
     }
   },
   {
@@ -174,6 +224,11 @@ export const projects: Project[] = [
       "Maps, splits into rooms and sweeps each one, with no waypoints given to it",
       "Open-vocabulary detections projected into the map and de-duplicated",
       "Claude drives the whole mission through 14 MCP tools"
+    ],
+    "pointLeads": [
+      "Autonomy",
+      "Perception",
+      "Control"
     ],
     "metrics": [
       {
@@ -212,20 +267,30 @@ export const projects: Project[] = [
         "Per zone: drive in with Nav2, spin 360° while YOLOE runs, project every hit into the map",
         "Nodes mirror the real Go2 topic contract, so the same code runs on hardware"
       ],
+      "steps": [
+        "Explore",
+        "Build the map",
+        "Split into zones",
+        "Inspect each zone",
+        "Same code on hardware"
+      ],
       "challenges": [
         {
           "title": "Natural-language mission control",
           "problem": "Plain-English requests are ambiguous, and a robot has to behave deterministically anyway.",
+          "fix": "14 tools, normalised zones",
           "solution": "A FastMCP server maps 14 mission tools onto a thin ROS2 service layer, normalises zone references (\"room 3\" / \"zone 3\" / \"3\" → zone_3), and runs heavy work in isolated subprocesses so the bridge never fights rclpy threading."
         },
         {
           "title": "Map-grounded open-vocabulary localisation",
           "problem": "A spinning camera produces noisy 2D detections, not an object list.",
+          "fix": "Project, validate, de-duplicate",
           "solution": "Each detection is projected into the map frame through the depth camera, validated against the occupancy grid to reject phantoms in free space, and de-duplicated by class and world position."
         },
         {
           "title": "Autonomy with no hard-coded poses",
           "problem": "The facility has never been seen before and no waypoints exist.",
+          "fix": "Frontiers plus zone anchors",
           "solution": "Information-gain frontier exploration with stuck-detection, blacklisting and TTL recovery, paired with a zone segmenter that gives every room a guaranteed-open navigation point."
         }
       ],
@@ -238,7 +303,15 @@ export const projects: Project[] = [
         "FastMCP + Claude (MCP)",
         "CHAMP Quadruped Gait"
       ],
-      "mediaFolder": "go2-inspection"
+      "mediaFolder": "go2-inspection",
+      "spine": [
+        "4D LiDAR",
+        "RTAB-Map",
+        "Frontier explorer",
+        "Watershed zones",
+        "YOLOE sweep",
+        "Zone report"
+      ]
     }
   },
   {
@@ -250,6 +323,11 @@ export const projects: Project[] = [
       "A C++ ros2_control driver over CAN is the only part that sends motor commands",
       "SAM 3.1 and GraspGenX pick objects named in text; behaviour trees sequence the missions",
       "An Isaac Lab reach policy runs as an ONNX controller inside the 200 Hz loop"
+    ],
+    "pointLeads": [
+      "Control",
+      "Skills",
+      "Learning"
     ],
     "metrics": [
       {
@@ -290,20 +368,31 @@ export const projects: Project[] = [
         "MoveIt 2 plans with Pilz and OMPL; BehaviorTree.CPP trees retry a failed pick and return to ready",
         "Isaac Lab 3.0 trains a reach policy with the controller's own motion law, exported to ONNX"
       ],
+      "steps": [
+        "CAN driver",
+        "One interface",
+        "Simulate",
+        "Find and grasp",
+        "Plan and sequence",
+        "Train a policy"
+      ],
       "challenges": [
         {
           "title": "Models that need a different Python",
           "problem": "GraspGenX needs a torch and LeRobot a numpy that have no wheels for the Python 3.14 of ROS 2 Lyrical.",
+          "fix": "Own environments over ZMQ",
           "solution": "Each runs in its own Python 3.12 environment behind a ZMQ link, and a C++ node puts it on the ROS graph. The grasp protocol is raw arrays with a binary header, so nothing is unpickled."
         },
         {
           "title": "A policy only works with the values it trained on",
           "problem": "A reach policy works only with the action scale, motion caps and rate it was trained with, so the trainer and the controller must never disagree.",
+          "fix": "Trainer reads the controller's values",
           "solution": "The Isaac Lab task reads those values from the policy controller's own parameters and trains with the same ramped motion law, so the exported ONNX runs unchanged at 50 Hz inside the 200 Hz loop."
         },
         {
           "title": "A wrist that only points down near the table",
           "problem": "The skills grasp with the gripper pointing down, which the Piper's wrist (joint 5 within 70 deg) reaches only low over the table.",
+          "fix": "Short reach, stated failures",
           "solution": "Places stay within 0.33 m of the base with 6 cm approaches, and a target farther out fails with a stated reason: no reachable grasp, or no free spot within reach."
         }
       ],
@@ -317,7 +406,16 @@ export const projects: Project[] = [
         "BehaviorTree.CPP 4 & Groot2",
         "LeRobot over a ZMQ bridge"
       ],
-      "mediaFolder": "piper-stack"
+      "mediaFolder": "piper-stack",
+      "spine": [
+        "Named in text",
+        "SAM 3.1",
+        "GraspGenX",
+        "Skill trees",
+        "MoveIt 2",
+        "ros2_control",
+        "AgileX Piper"
+      ]
     }
   },
   {
@@ -329,6 +427,11 @@ export const projects: Project[] = [
       "Depth camera builds a live 3D scene mesh with NvBlox",
       "FoundationPose estimates 6D pose zero-shot, without per-object training",
       "Target subtracted from the TSDF so the planner stops refusing the grasp"
+    ],
+    "pointLeads": [
+      "Scene",
+      "Pose",
+      "Planning"
     ],
     "metrics": [
       {
@@ -362,20 +465,30 @@ export const projects: Project[] = [
         "The clean background mesh goes straight into the MoveIt planning scene",
         "The whole loop was validated in Isaac Sim before deployment"
       ],
+      "steps": [
+        "Mesh the scene",
+        "Find the target",
+        "Cut it out",
+        "Plan around the rest",
+        "Sim first"
+      ],
       "challenges": [
         {
           "title": "Dynamic obstacle isolation",
           "problem": "The target object registered as a collision asset, so the planner aborted the grasp.",
+          "fix": "Subtract the target mesh",
           "solution": "Programmatic background mesh subtraction removes the target from the environment grid before the scene is published."
         },
         {
           "title": "Robust 6D pose under bad conditions",
           "problem": "Illumination varies and objects occlude each other.",
+          "fix": "Zero-shot pose model",
           "solution": "A zero-shot model architecture maps tight 3D coordinates without any localised model training."
         },
         {
           "title": "Perception-to-planning latency",
           "problem": "High-bandwidth volumetric meshing outran the planner and caused timeouts on sudden scene changes.",
+          "fix": "Mesh in step with planning",
           "solution": "Mesh generation now runs in step with the active MoveIt planning scene, and the data transformation path was optimised to stop the timeouts."
         }
       ],
@@ -387,7 +500,15 @@ export const projects: Project[] = [
         "FoundationPose",
         "ROS2 Humble"
       ],
-      "mediaFolder": "ai-robotics"
+      "mediaFolder": "ai-robotics",
+      "spine": [
+        "Depth camera",
+        "NvBlox",
+        "FoundationPose",
+        "Subtract target",
+        "MoveIt 2",
+        "Pick and place"
+      ]
     }
   },
   {
@@ -399,6 +520,11 @@ export const projects: Project[] = [
       "Keeps rooms, doorways, objects and camera coverage on top of the SLAM map",
       "Explores in two passes: frontiers first, then wherever the cameras have seen least",
       "Simulated six-room flat: all 6 rooms and 87-93% of objects found with SAM 3.1"
+    ],
+    "pointLeads": [
+      "Model",
+      "Exploration",
+      "Result"
     ],
     "metrics": [
       {
@@ -439,20 +565,31 @@ export const projects: Project[] = [
         "Models run off the robot: SAM 3.1 or YOLOE-26 masks, SigLIP 2 embeddings, Gemini or Qwen names",
         "Asked for an object, it returns a reachable pose facing it, ready for Nav2's NavigateToPose"
       ],
+      "steps": [
+        "Find the rooms",
+        "Count what was seen",
+        "Explore twice",
+        "Confirm objects",
+        "Models off-board",
+        "Answer queries"
+      ],
       "challenges": [
         {
           "title": "A detector slower than the robot",
           "problem": "SAM 3.1 on a small GPU answers slower than the robot moves, so a mask can arrive seconds after its frame.",
+          "fix": "Pair masks with their frames",
           "solution": "The detector queues the world model's keyframes, one per view from a still base, and each mask is paired with the depth and pose of the frame it was cut from rather than the newest one."
         },
         {
           "title": "Objects that are not there",
           "problem": "Detectors report things that are not in the flat (3 to 5 with SAM 3.1, 22 with YOLOE-26 on the same day), and crops of unlike things still look alike to an image embedder.",
+          "fix": "Two sightings to confirm",
           "solution": "An object is confirmed only by a second sighting, an embedding joins two detections only when close, and a clean-up pass and the map editor take out what remains."
         },
         {
           "title": "SLAM redraws the map underneath",
           "problem": "After a loop closure SLAM can redraw a wall a cell or two away, and a localiser drifts by decimetres.",
+          "fix": "Coverage and ids carry over",
           "solution": "A redrawn wall keeps the coverage the old one had been credited with, rooms keep their ids when the map is redrawn, and objects join by overlap plus label or embedding."
         }
       ],
@@ -465,7 +602,15 @@ export const projects: Project[] = [
         "ZMQ model servers on the host GPU",
         "Web map editor (Python)"
       ],
-      "mediaFolder": "canopy"
+      "mediaFolder": "canopy",
+      "spine": [
+        "SLAM map",
+        "RGB-D keyframes",
+        "SAM 3.1 / YOLOE",
+        "SigLIP 2",
+        "World model",
+        "Approach pose"
+      ]
     }
   },
   {
@@ -477,6 +622,11 @@ export const projects: Project[] = [
       "Plans with the robot's own skills, compiles a behaviour tree and waits for approval",
       "Works Nav2 and MoveIt from chat: zones, the collision monitor, reach checks and arm previews",
       "One profile file fits it to a robot, and a local model answers by default"
+    ],
+    "pointLeads": [
+      "Missions",
+      "Tools",
+      "Portability"
     ],
     "metrics": [
       {
@@ -517,20 +667,31 @@ export const projects: Project[] = [
         "One TOML profile names the robot's topics, services, cameras, skills and limits; nothing in the core is robot-specific",
         "Each model role has a fallback chain across llama.cpp, Gemini, OpenRouter and Claude, under quotas and a budget"
       ],
+      "steps": [
+        "Ask",
+        "Plan a mission",
+        "Check and approve",
+        "Execute",
+        "One profile per robot",
+        "Model fallbacks"
+      ],
       "challenges": [
         {
           "title": "A plan that does the opposite",
           "problem": "A language model can plan the wrong thing: asked to turn left 90 degrees, one planned TurnInPlace(degrees=-90), a right turn.",
+          "fix": "Plan checked against your words",
           "solution": "Every plan is checked against the operator's words (left or right, how far, which hand) and sent back before it reaches the approval card. Sent again unchanged, it carries the concern onto the card."
         },
         {
           "title": "An untrusted model next to a robot",
           "problem": "The agent and its model are not trusted, yet what they write ends up moving a robot.",
+          "fix": "Executor validates every tree",
           "solution": "NervROS never commands motors or velocities. The robot's own executor checks every tree against its hash, an allowlist of nodes and size and time caps before running it, and Stop works without a model."
         },
         {
           "title": "An app that hangs mid-mission",
           "problem": "A mission can outlive the app that started it: the window may close, hang or crash while the robot is moving.",
+          "fix": "Heartbeat and watchdog",
           "solution": "While a mission runs the app sends the executor a heartbeat, so the mission stops by itself when the beats stop, and a watchdog on the robot cancels the motions NervROS runs itself within two seconds."
         }
       ],
@@ -544,7 +705,16 @@ export const projects: Project[] = [
         "Behaviour-tree missions (BehaviorTree.CPP 4)",
         "Nav2 & MoveIt integrations"
       ],
-      "mediaFolder": "nervros"
+      "mediaFolder": "nervros",
+      "spine": [
+        "You ask",
+        "Agent",
+        "Mission plan",
+        "Checked",
+        "You approve",
+        "Executor",
+        "Robot moves"
+      ]
     }
   },
   {
@@ -556,6 +726,11 @@ export const projects: Project[] = [
       "Hand-vectorised the detector with AVX-512 through xsimd",
       "Hysteresis ID stabiliser stops markers flickering under motion blur",
       "Hierarchical triangulation from multiple markers removes orientation ambiguity"
+    ],
+    "pointLeads": [
+      "Speed",
+      "Stable IDs",
+      "Pose"
     ],
     "metrics": [
       {
@@ -596,20 +771,29 @@ export const projects: Project[] = [
         "That starved the downstream localisation and navigation stack",
         "The new package detects multiple markers, decodes IDs and estimates 6-DOF pose at high framerate"
       ],
+      "steps": [
+        "Rebuild",
+        "The cost before",
+        "What it starved",
+        "What it does now"
+      ],
       "challenges": [
         {
           "title": "Irregular code the compiler would not vectorise",
           "problem": "Connected-component labelling and flood fill branch per pixel, which breaks auto-vectorisation.",
+          "fix": "Hand-written AVX loops",
           "solution": "Custom unrolled loops with explicit AVX mask registers via xsimd, dropping CPU from 180% to 10-15% at 640x480."
         },
         {
           "title": "Flickering IDs",
           "problem": "Fast camera motion and motion blur made WhyCode IDs flicker or drop out entirely.",
+          "fix": "Hysteresis plus tracking",
           "solution": "A hysteresis-based ID stabiliser paired with lightweight 2D tracking holds a continuous track through the blur."
         },
         {
           "title": "Orientation ambiguity from one marker",
           "problem": "6-DOF pose from a single marker is ambiguous in orientation.",
+          "fix": "Triangulate known layouts",
           "solution": "Dedicated four_marker and two_marker triangulation nodes use the known marker layout to compute stable, error-resistant odometry."
         }
       ],
@@ -620,7 +804,16 @@ export const projects: Project[] = [
         "Computer Vision (OpenCV 4.2)",
         "Sensors & Calibration"
       ],
-      "mediaFolder": "whycode"
+      "mediaFolder": "whycode",
+      "spine": [
+        "Camera frame",
+        "Binarise",
+        "Find rings",
+        "Decode ID",
+        "6-DoF pose",
+        "Track",
+        "/tf"
+      ]
     }
   },
   {
@@ -632,6 +825,11 @@ export const projects: Project[] = [
       "LiDAR, IMU, encoders, fiducials and monocular VO in one iSAM2 graph",
       "Two outputs: a global pose that may jump, a local stream that never does",
       "A drop-in AMCL replacement that Nav2 drives on directly"
+    ],
+    "pointLeads": [
+      "Fusion",
+      "Outputs",
+      "Use"
     ],
     "metrics": [
       {
@@ -670,20 +868,30 @@ export const projects: Project[] = [
         "IMU preintegration estimates gyro and accel bias online; wheel odometry anchors metric scale",
         "WhyCode markers enter as TagSLAM-style landmark variables"
       ],
+      "steps": [
+        "One graph",
+        "Five factor types",
+        "LiDAR frontend",
+        "IMU and wheels",
+        "Markers as landmarks"
+      ],
       "challenges": [
         {
           "title": "Keeping global corrections out of the controller (REP-105)",
           "problem": "Controllers need continuous odometry, but loop closures and marker anchors arrive as teleports.",
+          "fix": "Two synchronised outputs",
           "solution": "Two synchronised outputs from the same graph: a map-frame pose allowed to jump, and a ~50 Hz odom-frame stream where the correction lands entirely in map→odom. Max step across three 56 m loops was 2.4 cm."
         },
         {
           "title": "Fusing a weak, drifting modality",
           "problem": "Monocular VO has unobservable translation scale on a planar robot and its heading drifts.",
+          "fix": "Loose, robust VO factor",
           "solution": "VO translation is scaled from wheel odometry and entered as a loose robust factor. An A/B test showed tight sigmas blow the estimate out to 29 m, while loose sigmas hold ~2 cm against 3.6 cm with VO off."
         },
         {
           "title": "Recovering from total sensor dropout",
           "problem": "Long GPS-denied corridors and blackouts make conventional filters diverge outright.",
+          "fix": "Markers in the same graph",
           "solution": "Markers as landmark variables in the same graph: a surveyed marker resolves an 8.5 m spawn offset to centimetres on first sighting, and a 25 s LiDAR blackout recovers to 1.1 cm against 4.9 m of unrecoverable drift without them."
         }
       ],
@@ -695,7 +903,13 @@ export const projects: Project[] = [
         "WhyCode Fiducial Landmarks",
         "Monocular Visual Odometry"
       ],
-      "mediaFolder": "olive"
+      "mediaFolder": "olive",
+      "spine": [
+        "LiDAR · IMU · wheels · tags · VO",
+        "iSAM2 factor graph",
+        "Global pose + local stream",
+        "Nav2"
+      ]
     }
   },
   {
@@ -707,6 +921,11 @@ export const projects: Project[] = [
       "A Nova Carter loops the racks while camera, odometry and marker poses go to a bag",
       "One key swaps WhyCode, WhyCon or AprilTag; path, poses and lighting stay identical",
       "Five detectors are replayed on the same bags and scored against ground truth"
+    ],
+    "pointLeads": [
+      "Recording",
+      "Fair comparison",
+      "Scoring"
     ],
     "metrics": [
       {
@@ -746,20 +965,31 @@ export const projects: Project[] = [
         "Bags are retimed to replay exactly 1/30 s apart, then checked for frozen frames, missing ground truth and partial laps",
         "Each detector is replayed on a bag and scored against ground truth: detection, IDs, pose error and CPU per frame"
       ],
+      "steps": [
+        "One config",
+        "Drive the loop",
+        "Exact ground truth",
+        "Swap the family",
+        "Clean the bags",
+        "Replay and score"
+      ],
       "challenges": [
         {
           "title": "Antialiasing that ghosts the markers",
           "problem": "DLSS is temporal and ghosts small moving markers, while the rendered frames still look fine.",
+          "fix": "DLAA or off",
           "solution": "Antialiasing is fixed to DLAA or Off in the scene configuration, so the detection statistics come from clean frames."
         },
         {
           "title": "Rings that merge into the shelving",
           "problem": "A WhyCode ring runs edge to edge in its texture, and without a border it merges with dark shelving at the detector's threshold.",
+          "fix": "White margin per marker",
           "solution": "Each marker family gets a white margin per side, set as a fraction of the marker size, while the outer black edge keeps the same printed size across families."
         },
         {
           "title": "Nine ids for 22 markers",
           "problem": "A marker family supplies nine ids, but the longest loop places 22 markers.",
+          "fix": "Reuse ids never seen together",
           "solution": "A slot may reuse an id only while the two markers are never in frame together. run_sim.py --verify-path checks this and must report zero, and check_bag.py fails a bag where two visible markers share an id."
         }
       ],
@@ -772,7 +1002,15 @@ export const projects: Project[] = [
         "Python replay, scoring and plotting tools",
         "Docker Compose (whycode-bench)"
       ],
-      "mediaFolder": "whycode-sim"
+      "mediaFolder": "whycode-sim",
+      "spine": [
+        "scene.yaml",
+        "Isaac Sim loop",
+        "rosbag",
+        "check_bag",
+        "Five detectors",
+        "Scores"
+      ]
     }
   },
   {
@@ -784,6 +1022,11 @@ export const projects: Project[] = [
       "Parent-child chunking into ChromaDB, all of it local-first",
       "Claude extracts against a Pydantic schema, not free text",
       "Every field traced back to a quote in the source document"
+    ],
+    "pointLeads": [
+      "Indexing",
+      "Extraction",
+      "Grounding"
     ],
     "metrics": [
       {
@@ -817,20 +1060,30 @@ export const projects: Project[] = [
         "Built for three clinical uses: counterfactual mortality, phenotype extraction, biomarker ranking",
         "Runs entirely locally, so nothing leaves the clinician's machine"
       ],
+      "steps": [
+        "Index",
+        "Extract",
+        "Verify",
+        "Three uses",
+        "Local only"
+      ],
       "challenges": [
         {
           "title": "Tables that survive extraction",
           "problem": "Standard PDF segmenters split tabular clinical statistics across unrelated text chunks.",
+          "fix": "Layout-aware ingestion",
           "solution": "Layout-aware ingestion routines with Visual Language Model (VLM) summary hooks keep a table together."
         },
         {
           "title": "Hallucination is unacceptable in clinical use",
           "problem": "Clinical intelligence cannot tolerate a generated fact or a misattributed one.",
+          "fix": "Trace every quote",
           "solution": "A validation module parses every extracted field and strictly traces its quote against the raw local source segment."
         },
         {
           "title": "One schema, many paper formats",
           "problem": "Mortality statistics and clustering descriptions do not reconcile into a single shape.",
+          "fix": "Per-use validation rules",
           "solution": "Modular use-case-specific validation rules in Pydantic, with self-repairing JSON structural checks."
         }
       ],
@@ -841,7 +1094,15 @@ export const projects: Project[] = [
         "Streamlit Architecture",
         "Clinical Verification Pipelines"
       ],
-      "mediaFolder": "sepsis-atlas"
+      "mediaFolder": "sepsis-atlas",
+      "spine": [
+        "Clinical PDFs",
+        "Parent-child chunks",
+        "ChromaDB",
+        "LLM extraction",
+        "Quote check",
+        "Evidence table"
+      ]
     }
   },
   {
@@ -853,6 +1114,11 @@ export const projects: Project[] = [
       "X-drive base with dual ESP32 Micro-ROS firmware",
       "YOLO spots bolls; the arm solves IK and picks them",
       "Cartographer SLAM plus fiducials hold localisation between identical crop rows"
+    ],
+    "pointLeads": [
+      "Base",
+      "Picking",
+      "Localisation"
     ],
     "metrics": [
       {
@@ -887,20 +1153,30 @@ export const projects: Project[] = [
         "A separate YOLO pipeline scans continuously for cotton bolls",
         "ROS2 action servers tie navigation, detection and the picking trajectory into one mission"
       ],
+      "steps": [
+        "Omni base",
+        "Firmware",
+        "Map the field",
+        "Spot bolls",
+        "One mission"
+      ],
       "challenges": [
         {
           "title": "Telling a boll from a leaf",
           "problem": "Outdoor lighting and dense foliage make cotton hard to segment from leaves and branches.",
+          "fix": "Augmented YOLO training",
           "solution": "A specialised YOLO model trained with extensive field data augmentation and environmental noise injection."
         },
         {
           "title": "Coordinating the base and the arm",
           "problem": "SLAM-based navigation and 6-DOF picking run at completely different levels.",
+          "fix": "Hierarchical action servers",
           "solution": "A hierarchical action-server architecture accepts target coordinates and computes collision-free picking paths by inverse kinematics."
         },
         {
           "title": "Localising between identical rows",
           "problem": "GPS-denied fields of highly repetitive crops defeat loop closure.",
+          "fix": "SLAM plus fiducials",
           "solution": "Cartographer SLAM integrated with a secondary fiducial marker system holds loop closure across long field missions."
         }
       ],
@@ -912,7 +1188,15 @@ export const projects: Project[] = [
         "Cartographer SLAM",
         "Manipulator Kinematics"
       ],
-      "mediaFolder": "agrobot"
+      "mediaFolder": "agrobot",
+      "spine": [
+        "Depth camera",
+        "Cartographer",
+        "YOLO",
+        "Action servers",
+        "Two ESP32s",
+        "Lift and claw"
+      ]
     }
   },
   {
@@ -924,6 +1208,11 @@ export const projects: Project[] = [
       "Four-wheel mecanum platform that ran the arena without a driver",
       "YOLO finds balls and silos; LSA08 and TF-Luna handle alignment",
       "Micro-ROS streams sensor state to ROS2 with near-zero latency"
+    ],
+    "pointLeads": [
+      "Autonomy",
+      "Sensing",
+      "Link"
     ],
     "metrics": [
       {
@@ -958,20 +1247,30 @@ export const projects: Project[] = [
         "Custom motor controller nodes drive the mecanum base",
         "r2_description URDF validates the physical spatial parameters"
       ],
+      "steps": [
+        "Workspace",
+        "Track targets",
+        "Align",
+        "Drive",
+        "Validate geometry"
+      ],
       "challenges": [
         {
           "title": "Microcontroller to ROS2 synchronisation",
           "problem": "High-level ROS2 logic and low-level sensor hardware sat on opposite sides of a gap.",
+          "fix": "Micro-ROS sensor stream",
           "solution": "A Micro-ROS network streams TF-Luna distance and LSA08 line state with near-zero latency, so alignment corrects instantly."
         },
         {
           "title": "Tracking under arena lighting",
           "problem": "Balls move and silos glare under the competition lights.",
+          "fix": "Tuned YOLO, custom messages",
           "solution": "Optimised YOLO detection pipelines with custom ROS2 message interfaces feed target coordinates straight to the navigation stack."
         },
         {
           "title": "Mecanum kinematics at speed",
           "problem": "Strafing and rotating at speed drifts if the kinematics are even slightly off.",
+          "fix": "Tuned controllers, URDF-checked",
           "solution": "Tuned motor controller nodes, with the physical spatial parameters validated against the r2_description URDF."
         }
       ],
@@ -982,7 +1281,15 @@ export const projects: Project[] = [
         "Computer Vision & YOLO",
         "Sensor Integration"
       ],
-      "mediaFolder": "abu-robocon"
+      "mediaFolder": "abu-robocon",
+      "spine": [
+        "Camera",
+        "YOLO",
+        "ROS 2 nodes",
+        "Alignment",
+        "micro-ROS",
+        "Mecanum base"
+      ]
     }
   },
   {
@@ -994,6 +1301,11 @@ export const projects: Project[] = [
       "Custom acrylic chassis, N20 encoder motors, ESP32 firmware",
       "EKF fuses encoder ticks with IMU to kill holonomic slip drift",
       "CNN on an LVIS-pretrained model gives it a large object vocabulary"
+    ],
+    "pointLeads": [
+      "Hardware",
+      "Odometry",
+      "Vision"
     ],
     "metrics": [
       {
@@ -1028,20 +1340,30 @@ export const projects: Project[] = [
         "Gazebo simulation validates navigation before it touches hardware",
         "A CSI camera feeds a CNN pipeline pre-trained on LVIS"
       ],
+      "steps": [
+        "Chassis",
+        "Firmware",
+        "Estimate state",
+        "Sim first",
+        "See objects"
+      ],
       "challenges": [
         {
           "title": "Omnidirectional odometry drift",
           "problem": "Three-wheel kinematics create slip dynamics that make pure wheel odometry drift fast.",
+          "fix": "EKF with IMU",
           "solution": "An Extended Kalman Filter tightly fuses high-rate ESP32 encoder ticks with IMU data."
         },
         {
           "title": "Sim-to-real",
           "problem": "A clean Gazebo environment behaves nothing like N20 motors on a real chassis.",
+          "fix": "Micro-ROS on the ESP32",
           "solution": "Micro-ROS on the ESP32 gives deterministic, low-latency communication between the ROS2 network and the physical actuators."
         },
         {
           "title": "Scene understanding on edge hardware",
           "problem": "Accurate perception normally means off-board compute the robot does not have.",
+          "fix": "LVIS-pretrained CNN",
           "solution": "A lightweight CSI camera feed into a CNN pipeline pre-trained on LVIS identifies a large vocabulary at runtime."
         }
       ],
@@ -1052,7 +1374,15 @@ export const projects: Project[] = [
         "Computer Vision",
         "Simulation & Navigation"
       ],
-      "mediaFolder": "kiwi-drive"
+      "mediaFolder": "kiwi-drive",
+      "spine": [
+        "Encoders + IMU",
+        "EKF",
+        "SLAM Toolbox",
+        "Nav2",
+        "ros2_control",
+        "Three omni wheels"
+      ]
     }
   },
   {
@@ -1064,6 +1394,11 @@ export const projects: Project[] = [
       "A static 'Watchtower' camera classifies arena events with a CNN",
       "A* recalculates the route as classifications arrive",
       "Live QGIS dashboard tracks the robot's real coordinates"
+    ],
+    "pointLeads": [
+      "Sensing",
+      "Planning",
+      "Tracking"
     ],
     "metrics": [
       {
@@ -1102,20 +1437,30 @@ export const projects: Project[] = [
         "Adaptive A* routes to priority targets and treats other mapped areas as danger zones",
         "A telemetry bridge maps ESP32 odometry onto a live QGIS dashboard"
       ],
+      "steps": [
+        "The robot",
+        "Command from above",
+        "Classify events",
+        "Route by priority",
+        "Track on a map"
+      ],
       "challenges": [
         {
           "title": "Overhead distortion and event classification",
           "problem": "The Watchtower feed suffered lighting variation and noise, so events were hard to recognise.",
+          "fix": "Augmented, denoised CNN",
           "solution": "A CNN pipeline reinforced with data augmentation and noise reduction classifies the five event categories reliably."
         },
         {
           "title": "Priority routing that changes mid-run",
           "problem": "Events had to be visited in strict priority order while other mapped areas counted as danger zones.",
+          "fix": "Adaptive A* replans",
           "solution": "An adaptive A* implementation recalculates the optimal route whenever the CNN's classifications change."
         },
         {
           "title": "Georeferencing with low latency",
           "problem": "The robot's exact coordinates had to appear on a digital map in near real time.",
+          "fix": "Telemetry bridge to QGIS",
           "solution": "A telemetry bridge maps physical ESP32 odometry directly onto a live QGIS geospatial dashboard."
         }
       ],
@@ -1126,7 +1471,15 @@ export const projects: Project[] = [
         "Hardware & IoT",
         "Geospatial Tracking"
       ],
-      "mediaFolder": "vanguard"
+      "mediaFolder": "vanguard",
+      "spine": [
+        "Overhead camera",
+        "CNN",
+        "Priority order",
+        "Adaptive A*",
+        "ESP32 robot",
+        "QGIS"
+      ]
     }
   },
   {
@@ -1138,6 +1491,11 @@ export const projects: Project[] = [
       "Multi-ranger readings go to SLAM Toolbox to build the map",
       "Nav2 navigates autonomously; a velocity multiplexer handles takeoff, hover and landing",
       "AI-deck video streaming, keyboard teleoperation and a Docker image to run it all"
+    ],
+    "pointLeads": [
+      "Mapping",
+      "Flight",
+      "Extras"
     ],
     "metrics": [
       {
@@ -1177,6 +1535,14 @@ export const projects: Project[] = [
         "A simple mapper offers a second way to build an occupancy grid from the Multi-ranger readings",
         "An AI-deck streamer publishes the onboard camera as ROS image topics"
       ],
+      "steps": [
+        "Server node",
+        "Velocity mux",
+        "Map",
+        "Navigate",
+        "Simple mapper",
+        "Video"
+      ],
       "challenges": [],
       "fullDescription": "SkyNet-ROS2 is a ROS 2 package for controlling and managing Crazyflie 2.1 drones on ROS 2 Humble. It provides four things: AI-deck streaming, Multi-ranger mapping, navigation with Nav2 and teleoperation. A server node handles communication with the drone, a velocity multiplexer turns incoming velocity commands into takeoff, hover and landing, and a separate interfaces package defines the messages and services, among them hover and full-state messages and arm, takeoff, land, go-to and trajectory-upload calls.\n\nFour launch files cover the modes of use. The mapping launch runs SLAM Toolbox on the Multi-ranger data, the navigation launch runs the ROS 2 Navigation Stack for autonomous flight, a simple mapper builds a map directly from the range readings, and a startup launch brings up the server for manual flight with teleop_twist_keyboard, where t takes off and b lands. A Docker image and two helper scripts run the stack in a container with access to the host display, USB devices and the GPU.",
       "techStack": [
@@ -1187,7 +1553,15 @@ export const projects: Project[] = [
         "teleop_twist_keyboard",
         "Docker"
       ],
-      "mediaFolder": "skynet-ros2"
+      "mediaFolder": "skynet-ros2",
+      "spine": [
+        "Crazyflie 2.1",
+        "Server node",
+        "Range scan",
+        "SLAM Toolbox",
+        "Nav2",
+        "Velocity mux"
+      ]
     }
   },
   {
@@ -1199,6 +1573,11 @@ export const projects: Project[] = [
       "MultiRanger and Flow decks stand in for GPS indoors",
       "ROS2, Nav2 and SLAM Toolbox plan and replan in corridors",
       "Tello EDU used alongside for computer-vision work"
+    ],
+    "pointLeads": [
+      "Sensing",
+      "Navigation",
+      "Vision"
     ],
     "metrics": [
       {
@@ -1232,20 +1611,29 @@ export const projects: Project[] = [
         "A Tello EDU platform covers the computer-vision side of the project",
         "Carried out as a research project at Avignon University"
       ],
+      "steps": [
+        "Sense indoors",
+        "Map and navigate",
+        "Vision platform",
+        "Where"
+      ],
       "challenges": [
         {
           "title": "Localising without GPS",
           "problem": "Indoor flight has no satellite fix to fall back on.",
+          "fix": "LiDAR, flow and multi-ranger",
           "solution": "LiDAR, optical flow and multi-ranger distance sensors together provide robust indoor localisation."
         },
         {
           "title": "Confined spaces",
           "problem": "Narrow corridors and clutter leave no room for a slow replan.",
+          "fix": "Replan in real time",
           "solution": "Real-time obstacle detection with dynamic path replanning keeps the drone flying through tight environments."
         },
         {
           "title": "Flight stability across mixed sensor rates",
           "problem": "Multiple sensors update at different rates, which destabilises the low-level controller.",
+          "fix": "Tuned low-level control",
           "solution": "Tuning the low-level control parameters held the flight stable while all those sensor inputs came in."
         }
       ],
@@ -1257,7 +1645,14 @@ export const projects: Project[] = [
         "Tello EDU",
         "Computer Vision & OpenCV"
       ],
-      "mediaFolder": "drone-systems"
+      "mediaFolder": "drone-systems",
+      "spine": [
+        "MultiRanger + Flow",
+        "SLAM Toolbox",
+        "Nav2",
+        "Crazyflie",
+        "Tello: ArUco + YOLO"
+      ]
     }
   },
   {
@@ -1269,6 +1664,11 @@ export const projects: Project[] = [
       "Iterative-deepening alpha-beta with PVS, a transposition table and bitboard win checks",
       "Pure Python and NumPy, with every move inside the platform's 5 s limit",
       "A post-hackathon resistance evaluation beats the winning agent in 80% of 100 games"
+    ],
+    "pointLeads": [
+      "Search",
+      "Constraints",
+      "After the event"
     ],
     "metrics": [
       {
@@ -1308,20 +1708,31 @@ export const projects: Project[] = [
         "v7, after the event: the same search, with the evaluation replaced by an electrical-resistance model",
         "arena.py plays agents over random openings, each once per colour, at about 4.5 s per move"
       ],
+      "steps": [
+        "Start searching",
+        "Add Hex knowledge",
+        "Make it fast",
+        "The winner",
+        "A better judge",
+        "Test head to head"
+      ],
       "challenges": [
         {
           "title": "MCTS is too slow in pure Python",
           "problem": "MCTS needs tens of thousands of simulations per move, pure Python manages a few thousand playouts per second, and the platform allows only the standard library and NumPy.",
+          "fix": "Alpha-beta instead",
           "solution": "An MCTS agent was built and turned out weaker, so the submitted agent uses alpha-beta instead: a shallow search with a strong evaluation, the approach of the classical engines Hexy, Six and Wolve."
         },
         {
           "title": "A shortest path sees only one route",
           "problem": "The winning agent scored positions by shortest connection path, which sees a single route and is blind to several routes reinforcing each other.",
+          "fix": "Resistor-network evaluation",
           "solution": "After the event the board became a resistor network scored as log(R_opponent / R_me). Tuning how strongly own stones conduct lifted the win rate against the hackathon agent from about 65% to about 80%."
         },
         {
           "title": "A linear solve at every search leaf",
           "problem": "The resistance score needs a 121x121 solve per player at every leaf, and multithreaded BLAS spent about 9 ms per solve on thread dispatch.",
+          "fix": "Single-threaded BLAS",
           "solution": "BLAS is forced to a single thread before NumPy is imported, which drops the solve to about 0.1 ms and makes the evaluation affordable inside the 5 s limit."
         }
       ],
@@ -1334,7 +1745,14 @@ export const projects: Project[] = [
         "Electrical-resistance evaluation",
         "aica-gamelib, arena.py & HTML visualizer"
       ],
-      "mediaFolder": "hex-game"
+      "mediaFolder": "hex-game",
+      "spine": [
+        "11 x 11 board",
+        "Move ordering",
+        "Alpha-beta, PVS",
+        "Evaluation",
+        "Best move"
+      ]
     }
   },
   {
@@ -1346,6 +1764,11 @@ export const projects: Project[] = [
       "Reads the field and posts a direction on every server tick",
       "Breadth-first pathing, flood-fill territory and a survival lookahead choose the move",
       "An arena runner, a replay parser and a decision log for checking its choices"
+    ],
+    "pointLeads": [
+      "Loop",
+      "Decision",
+      "Tooling"
     ],
     "metrics": [
       {
@@ -1385,6 +1808,14 @@ export const projects: Project[] = [
         "Item use (sword, speed boost, instant stack) is decided together with the direction and sent in the same tick",
         "Each decision is logged with its mode, head position and reason; a parser walks recorded replays tick by tick"
       ],
+      "steps": [
+        "Tick loop",
+        "Wrap-around board",
+        "Stay alive",
+        "Choose by priority",
+        "Use items",
+        "Log and replay"
+      ],
       "challenges": [],
       "fullDescription": "The Bonding × Itestra hackathon ran from 29 to 31 May 2026 around a Snake variant. Teams wrote bots that played each other in a series of tournaments. A match puts several snakes on one board that wraps at the edges: four in the rules as announced, and up to twelve on a 41x41 board in the level files kept in the repository. All snakes move at the same time, and a snake dies when its head touches any body. The server ticks at fixed intervals, once per second in the base rules, and only the last direction a client posts before a tick counts. Points follow the length of the snake at the end of a game, and items beyond the classic apple were announced for later rounds.\n\nThe bot is a Python client. Each tick it fetches the field, works out where every other snake's head can be on the next tick, and builds the set of moves that do not collide. Each candidate is then checked two ways: a depth-limited search for how many further moves the snake can survive, and a flood fill that counts the cells it can reach before any opponent. Moves that pass are ranked by a fixed priority: get away from an invincible snake, cut an opponent with a sword, collect a star or an item it can reach first, grow or shrink towards a target length, and otherwise keep the most space.\n\nAround the bot sit the tools for checking it: a unit-test suite for the decision logic, scripted two-snake scenarios that run against a local server, an arena runner that starts copies of the bot as separate processes, a parser that walks a recorded game replay tick by tick, and a log that records the mode, head position and reason for every decision.",
       "techStack": [
@@ -1395,7 +1826,16 @@ export const projects: Project[] = [
         "unittest suite & scripted server scenarios",
         "Arena runner, replay parser & decision log"
       ],
-      "mediaFolder": "snake-bot"
+      "mediaFolder": "snake-bot",
+      "spine": [
+        "Server tick",
+        "Field",
+        "BFS paths",
+        "Flood fill",
+        "Lookahead",
+        "Priority rules",
+        "Direction"
+      ]
     }
   },
   {
@@ -1407,6 +1847,11 @@ export const projects: Project[] = [
       "ROS 1 Noetic and ROS 2 Humble to Rolling, each on a CUDA and cuDNN base image",
       "Packages come from text files; libraries install from drop-in shell scripts",
       "A GitHub Actions matrix publishes every distro, and each has its own test script"
+    ],
+    "pointLeads": [
+      "Coverage",
+      "Configuration",
+      "CI"
     ],
     "metrics": [
       {
@@ -1446,20 +1891,31 @@ export const projects: Project[] = [
         "A test script per distro checks GPU access, the ROS environment, topic communication, the libraries and the tools",
         "A GitHub Actions workflow builds one distro or all six in a parallel matrix and pushes the tags to Docker Hub"
       ],
+      "steps": [
+        "A folder per distro",
+        "Packages as lists",
+        "Drop-in scripts",
+        "GPU libraries",
+        "Test each image",
+        "Publish"
+      ],
       "challenges": [
         {
           "title": "No CUDA image for Ubuntu 26.04 yet",
           "problem": "ROS 2 Lyrical runs on Ubuntu 26.04, and NVIDIA has not published a CUDA image for that release.",
+          "fix": "Overridable base image",
           "solution": "The Lyrical Dockerfile uses a placeholder tag, and BASE_IMAGE can be overridden at build time or through the workflow's base_image input until an official image exists."
         },
         {
           "title": "pip on externally managed Python",
           "problem": "Ubuntu 24.04 uses PEP 668 externally managed environments, which changes how Python packages have to be installed.",
+          "fix": "--break-system-packages",
           "solution": "The Dockerfiles for the Ubuntu 24.04 and newer bases pass --break-system-packages to their pip installs, and the distro READMEs note it."
         },
         {
           "title": "Rolling does not have every package",
           "problem": "Rolling is a development distribution, and some ROS packages are not built for it yet.",
+          "fix": "Desktop variant, rebuild often",
           "solution": "The Rolling image installs the desktop variant instead of desktop-full, and its README says to rebuild often and to build a missing package from source."
         }
       ],
@@ -1472,7 +1928,16 @@ export const projects: Project[] = [
         "GitHub Actions & Docker Hub",
         "Bash build, run and test scripts"
       ],
-      "mediaFolder": "ros-docker-dev"
+      "mediaFolder": "ros-docker-dev",
+      "spine": [
+        "CUDA + cuDNN base",
+        "ROS desktop",
+        "Package lists",
+        "Drop-in scripts",
+        "Test script",
+        "GitHub Actions",
+        "Docker Hub"
+      ]
     }
   },
   {
@@ -1484,6 +1949,11 @@ export const projects: Project[] = [
       "Docker Compose is the runtime source of truth; the Dev Container is the editor layer",
       "GPU, GUI and device access are enabled by default for local robotics work",
       "One root-level config each for clangd, clang-format and Ruff"
+    ],
+    "pointLeads": [
+      "Runtime",
+      "Hardware access",
+      "Tooling"
     ],
     "metrics": [
       {
@@ -1523,15 +1993,25 @@ export const projects: Project[] = [
         "Packages stay in their own repositories and are imported into workspace/src from a workspace.repos manifest",
         "scripts/manage.sh wraps start, stop, restart, recreate, logs and exec"
       ],
+      "steps": [
+        "One service",
+        "Thin image layer",
+        "One .env",
+        "Editor attaches",
+        "Import packages",
+        "One script"
+      ],
       "challenges": [
         {
           "title": "Two language servers, two sets of diagnostics",
           "problem": "With clangd as the C++ language server, the C/C++ extension's IntelliSense engine would add a second, conflicting set of diagnostics.",
+          "fix": "clangd only",
           "solution": "C_Cpp.intelliSenseEngine is disabled, and the build task exports compile_commands.json so clangd indexes the workspace accurately."
         },
         {
           "title": "Container names that change with the distro",
           "problem": "The container name includes the ROS distro, so anything that addresses the container by name breaks when the distro changes.",
+          "fix": "Address the service",
           "solution": "manage.sh exec targets the Compose service ros-dev instead, and start and recreate print docker compose ps so the resolved container name is visible."
         }
       ],
@@ -1544,7 +2024,16 @@ export const projects: Project[] = [
         "vcstool with a workspace.repos manifest",
         "colcon"
       ],
-      "mediaFolder": "ros2-project-template"
+      "mediaFolder": "ros2-project-template",
+      "spine": [
+        ".env",
+        "Docker Compose",
+        "ros-dev container",
+        "VS Code",
+        "vcstool",
+        "colcon",
+        "clangd"
+      ]
     }
   }
 ];
