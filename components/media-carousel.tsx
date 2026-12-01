@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect, type ReactNode } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Volume2, VolumeX } from 'lucide-react';
 
 interface MediaItem {
@@ -93,15 +92,9 @@ export function MediaCarousel({ project, primaryColor = '#00ffff', title }: Medi
       {/* Media Display Container */}
       <div className="relative group">
         <div className="flex items-center justify-center rounded-xl overflow-hidden bg-gradient-to-br from-black/50 to-black/30 border border-white/10">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentIndex}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.4 }}
-              className="flex w-full items-center justify-center"
-            >
+          {/* keyed, so each item fades in as it replaces the last (a CSS keyframe; this was the only
+              thing still pulling an animation library into the page) */}
+            <div key={currentIndex} className="media-fade flex w-full items-center justify-center">
               {!isVideo ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -123,41 +116,37 @@ export function MediaCarousel({ project, primaryColor = '#00ffff', title }: Medi
                   controlsList="nodownload"
                 />
               )}
-            </motion.div>
-          </AnimatePresence>
+            </div>
 
           {/* Navigation Arrows */}
           {media.length > 1 && (
             <>
-              <motion.button
-                whileHover={{ scale: 1.1, x: -4 }}
-                whileTap={{ scale: 0.95 }}
+              <button
+                type="button"
                 onClick={goToPrevious}
-                className="absolute left-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors z-10 opacity-0 group-hover:opacity-100 transition-opacity pointer-coarse:p-3 pointer-coarse:opacity-100"
+                className="hover:scale-110 hover:-translate-x-1 active:scale-95 absolute left-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors z-10 opacity-0 group-hover:opacity-100 transition-opacity pointer-coarse:p-3 pointer-coarse:opacity-100"
                 title="Previous media"
               >
                 <ChevronLeft className="w-5 h-5 text-white" />
-              </motion.button>
+              </button>
 
-              <motion.button
-                whileHover={{ scale: 1.1, x: 4 }}
-                whileTap={{ scale: 0.95 }}
+              <button
+                type="button"
                 onClick={goToNext}
-                className="absolute right-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors z-10 opacity-0 group-hover:opacity-100 transition-opacity pointer-coarse:p-3 pointer-coarse:opacity-100"
+                className="hover:scale-110 hover:translate-x-1 active:scale-95 absolute right-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors z-10 opacity-0 group-hover:opacity-100 transition-opacity pointer-coarse:p-3 pointer-coarse:opacity-100"
                 title="Next media"
               >
                 <ChevronRight className="w-5 h-5 text-white" />
-              </motion.button>
+              </button>
             </>
           )}
 
           {/* Volume Toggle for Videos */}
           {isVideo && media.length > 0 && (
-            <motion.button
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
+            <button
+              type="button"
               onClick={() => setIsMuted(!isMuted)}
-              className="absolute bottom-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors z-10 pointer-coarse:p-3.5"
+              className="transition-transform hover:scale-110 active:scale-95 absolute bottom-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors z-10 pointer-coarse:p-3.5"
               title={isMuted ? 'Unmute' : 'Mute'}
             >
               {isMuted ? (
@@ -165,7 +154,7 @@ export function MediaCarousel({ project, primaryColor = '#00ffff', title }: Medi
               ) : (
                 <Volume2 className="w-4 h-4 text-white" />
               )}
-            </motion.button>
+            </button>
           )}
 
           {/* Media Counter */}
@@ -188,12 +177,11 @@ export function MediaCarousel({ project, primaryColor = '#00ffff', title }: Medi
       {media.length > 1 && (
         <div className="flex gap-2 overflow-x-auto pb-2 scroll-smooth">
           {media.map((item, index) => (
-            <motion.button
+            <button
+              type="button"
               key={index}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
               onClick={() => goToIndex(index)}
-              className={`relative h-16 min-w-16 rounded-lg overflow-hidden border-2 transition-all flex-shrink-0 ${
+              className={`hover:scale-105 active:scale-95 relative h-16 min-w-16 rounded-lg overflow-hidden border-2 transition-all flex-shrink-0 ${
                 index === currentIndex
                   ? 'border-white/40 ring-2 ring-white/20'
                   : 'border-white/10 hover:border-white/20'
@@ -223,7 +211,7 @@ export function MediaCarousel({ project, primaryColor = '#00ffff', title }: Medi
                   </div>
                 </>
               )}
-            </motion.button>
+            </button>
           ))}
         </div>
       )}

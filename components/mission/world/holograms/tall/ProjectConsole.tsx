@@ -5,7 +5,7 @@ import * as THREE from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { useFrame } from '@react-three/fiber'
 import { emissive, lineMat, useClock, useNear } from './tallParts'
-import { useGlyphTexture } from './useGlyphTexture'
+import { useFlowTexture } from './useFlowTexture'
 import { STAGES, STAGE_FOR, DECK } from './stages'
 import type { SlabDesign } from '../data/projects'
 
@@ -14,8 +14,8 @@ import type { SlabDesign } from '../data/projects'
  *
  * The split is set by the shot. The hall camera is 7.4 m out at 3.5 m looking 21 degrees down, so
  * anything laid flat foreshortens to nothing — the lower half has to carry silhouette and motion,
- * and the detail has to live on an upright surface. What goes on that surface is the project's own
- * SVG poster, the detailed schematic from the previous site, rasterised live so it keeps animating.
+ * and the detail has to live on an upright surface. What goes on that surface is the project's
+ * architecture flowchart (content/flows.ts), drawn straight to a canvas so it is there at once.
  *
  * The height budget is set by the shot, not by the ceiling. The hall is 4.75 m tall, but the top of
  * this frame — measured in the browser, not estimated — lands at 3.53 m at the pedestal's distance,
@@ -26,18 +26,16 @@ import type { SlabDesign } from '../data/projects'
  */
 
 const PW = 1.95
-const PH = PW * 0.75 // the glyphs are all authored 400×300
+const PH = PW * 0.75 // the flowcharts are drawn 4:3
 const SCREEN_Y = 1.38
 const PANEL_Z = -0.52
 const MAST_Z = -0.74
-const CANVAS_W = 900
-const CANVAS_H = 675
 
 export function ProjectConsole({ design, projectKey }: { design: SlabDesign; projectKey: string }) {
   const t = useClock()
   const near = useNear()
   const root = useRef<THREE.Group>(null)
-  const texture = useGlyphTexture(projectKey, root, CANVAS_W, CANVAS_H)
+  const texture = useFlowTexture(projectKey, root)
   // orbit, not patrol: patrol and rows need per-project TRAFFIC clearances that a new project lacks
   const Stage = STAGES[STAGE_FOR[projectKey] ?? 'orbit']
 

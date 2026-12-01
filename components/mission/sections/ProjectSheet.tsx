@@ -3,7 +3,7 @@
 import { ExternalLink, Github } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { MediaCarousel } from '@/components/media-carousel'
-import { GLYPHS, ProjectGlyph } from '@/components/glyphs'
+import { FlowCanvas } from '@/components/flow/FlowCanvas'
 import { projects } from '@/content/projects'
 import type { Project } from '@/content/types'
 import { Chip } from '../ui/Chip'
@@ -58,41 +58,37 @@ export function ProjectSheet({ project, onClose }: { project: Project | null; on
             <DialogTitle className="sr-only">{project.title}</DialogTitle>
             <DialogDescription className="sr-only">Project sheet with media, overview, tech stack and challenges.</DialogDescription>
 
-            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-              <div className="space-y-6">
-                <TitleBlock p={project} />
-                <div className="flex flex-wrap gap-1.5">
-                  {project.tags.map((t) => (
-                    <Chip key={t}>{t}</Chip>
-                  ))}
-                </div>
+            <div className="space-y-5">
+              <TitleBlock p={project} />
+              <div className="flex flex-wrap gap-1.5">
+                {project.tags.map((t) => (
+                  <Chip key={t}>{t}</Chip>
+                ))}
               </div>
-              {/* the project's line-art glyph, kept from the previous site; a new project may not have one yet */}
-              {GLYPHS[project.details.mediaFolder] && (
-                <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-grid bg-panel">
-                  <ProjectGlyph folder={project.details.mediaFolder} />
-                </div>
-              )}
             </div>
 
-            {/* The numbers first: someone who opens a sheet wants to know what it achieved before
-                they decide whether to read anything. The column count follows the metric count —
-                a fixed three left an empty cell on every project with only two worth showing. */}
-            {project.metrics.length > 0 && (
-              <dl
-                className="mt-8 grid gap-px overflow-hidden rounded-md border border-grid bg-grid"
-                style={{ gridTemplateColumns: `repeat(${Math.min(project.metrics.length, 3)}, minmax(0, 1fr))` }}
-              >
-                {project.metrics.map((m) => (
-                  <div key={m.label} className="bg-ground px-4 py-3">
-                    <dt className="font-mono text-lg leading-tight text-accent">{m.value}</dt>
-                    <dd className="eyebrow mt-1">{m.label}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-
-            <p className="mt-6 max-w-[64ch] text-lg leading-snug text-text">{project.gist}</p>
+            {/* The flowchart and, beside it, the two things someone opening a sheet wants first: what
+                it is in a sentence and what it achieved. On a phone the diagram keeps a readable
+                width and scrolls sideways rather than shrinking its labels to nothing. */}
+            <div className="mt-7 grid items-start gap-6 lg:grid-cols-[minmax(0,38rem)_minmax(0,1fr)]">
+              <div className="overflow-x-auto rounded-md border border-grid">
+                <FlowCanvas project={project} className="block aspect-[4/3] w-full min-w-[36rem] lg:min-w-0" />
+              </div>
+              <div>
+                <h3 className="eyebrow mb-3">In one line</h3>
+                <p className="text-lg leading-snug text-text">{project.gist}</p>
+                {project.metrics.length > 0 && (
+                  <dl className="mt-6 grid gap-px overflow-hidden rounded-md border border-grid bg-grid sm:grid-cols-3 lg:grid-cols-1">
+                    {project.metrics.map((m) => (
+                      <div key={m.label} className="bg-ground px-4 py-3">
+                        <dt className="font-mono text-lg leading-tight text-accent">{m.value}</dt>
+                        <dd className="eyebrow mt-1">{m.label}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+              </div>
+            </div>
 
             <div className="mt-8 grid gap-8 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
               <section>
@@ -121,6 +117,8 @@ export function ProjectSheet({ project, onClose }: { project: Project | null; on
 
             {/* Each challenge is a problem and the thing that solved it. As one paragraph they read
                 as prose and got skipped; split, the pair is the interesting part. */}
+            {/* some projects' docs record no difficulty and how it was solved; they get no empty heading */}
+            {project.details.challenges.length > 0 && (
             <section className="mt-8">
               <h3 className="eyebrow mb-3">Hard parts</h3>
               <div className="grid gap-3 md:grid-cols-3">
@@ -139,6 +137,7 @@ export function ProjectSheet({ project, onClose }: { project: Project | null; on
                 ))}
               </div>
             </section>
+            )}
 
             <section className="mt-8">
               <MediaCarousel project={project.details.mediaFolder} primaryColor={ACCENT} title={<h3 className="eyebrow mb-3">Media gallery</h3>} />
@@ -153,7 +152,7 @@ export function ProjectSheet({ project, onClose }: { project: Project | null; on
               </summary>
               <div className="border-t border-grid px-4 py-4">
                 <p className="max-w-[72ch] leading-relaxed text-text">{project.description}</p>
-                <p className="mt-4 max-w-[72ch] leading-relaxed text-muted">{project.details.fullDescription}</p>
+                <p className="mt-4 max-w-[72ch] whitespace-pre-line leading-relaxed text-muted">{project.details.fullDescription}</p>
               </div>
             </details>
 
