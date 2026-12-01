@@ -31,7 +31,7 @@ export function PointCloud() {
           {
             uT: { value: 0 },
             uDrift: { value: new THREE.Vector3() },
-            uSize: { value: 3.4 },
+            uSize: { value: 2.2 },
             uPixelRatio: { value: 1 },
             uAccent: { value: new THREE.Color('#ff7a1a') },
           },

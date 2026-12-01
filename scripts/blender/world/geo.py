@@ -278,7 +278,9 @@ def disc(part, mat, r, y, at=ID, seg=28, r_in=0.0, lm=None):
 def build_object(part, materials, collection, lightmapped=False):
     """Turns a Part into a mesh object. UV0 is a metre-scale projection on each face's dominant
     axis (the same triplanar the site used to do on the CPU); UV1 is the lightmap layout."""
-    me = bpy.data.meshes.new(part.name)
+    # not the object's name: three.js keeps node and mesh names unique in one namespace, so sharing a
+    # name gets one of them a numeric suffix, and which one depends on load order
+    me = bpy.data.meshes.new(part.name + '-mesh')
     me.from_pydata([to_bl(p) for p in part.v], [], part.f)
     names = sorted(set(part.m))
     slot = {n: i for i, n in enumerate(names)}

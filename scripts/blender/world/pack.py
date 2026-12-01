@@ -51,10 +51,15 @@ for rid, m in maps.items():
 
 import hashlib  # noqa: E402
 
+shutil.copyfile(os.path.join(SRC, 'exhibits.glb'), os.path.join(DST, 'exhibits.glb'))
+total += os.path.getsize(os.path.join(DST, 'exhibits.glb'))
+print(f'exhibits     model {os.path.getsize(os.path.join(DST, "exhibits.glb")) / 1024:6.0f} kB')
+
 digest = hashlib.sha1()
 for rid in maps:
     for name in (f'{rid}-lm.webp', f'{rid}.glb'):
         digest.update(open(os.path.join(DST, name), 'rb').read())
+digest.update(open(os.path.join(DST, 'exhibits.glb'), 'rb').read())
 # the version goes on every URL, so a new bake is never mixed with a cached piece of the old one
 out = {'version': digest.hexdigest()[:8], 'lmMax': round(lm_max, 4), 'rooms': meta['rooms'], 'lamps': meta['lamps']}
 json.dump(out, open(META, 'w'), indent=1)

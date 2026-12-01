@@ -1,23 +1,20 @@
 'use client'
 
-import { useMemo, useRef } from 'react'
+import { Suspense, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { useFrame } from '@react-three/fiber'
-import { RoundedBox } from '@react-three/drei'
 import { mission } from '@/lib/mission/store'
 import { buildTimeline, samplePose, type RouteDef } from '@/lib/mission/traffic'
 import { makeLabelTexture } from '../labels'
 import { ContactShadow } from '../ContactShadow'
+import { Exhibit } from '../shell/Exhibit'
 
 const ACCENT = '#ff7a1a'
 const CYAN = '#4fd1ff'
 const CULL = 30
 
-/** shared across the fleet — five units, one set of materials */
-const shell = () => new THREE.MeshStandardMaterial({ color: '#98a3b2', metalness: 0.5, roughness: 0.42 })
-const dark = () => new THREE.MeshStandardMaterial({ color: '#171d26', metalness: 0.3, roughness: 0.7 })
-const deckMat = () => new THREE.MeshStandardMaterial({ color: '#2b3644', metalness: 0.4, roughness: 0.5 })
-const toteMat = () => new THREE.MeshStandardMaterial({ color: '#4a5666', metalness: 0.15, roughness: 0.75 })
+/** the telescoping part of the lift column: the only piece of the unit not modelled in Blender, because it stretches */
+const column = () => new THREE.MeshStandardMaterial({ color: '#171d26', metalness: 0.3, roughness: 0.7 })
 
 interface Props {
   route: RouteDef
@@ -36,7 +33,7 @@ interface Props {
  */
 export function Amr({ route, label, phase, yieldRadius = 2.1 }: Props) {
   const tl = useMemo(() => buildTimeline(route), [route])
-  const mats = useMemo(() => ({ shell: shell(), dark: dark(), deck: deckMat(), tote: toteMat() }), [])
+  const columnMat = useMemo(column, [])
   const status = useMemo(() => new THREE.MeshBasicMaterial({ color: CYAN, toneMapped: false }), [])
   const glowMat = useMemo(() => new THREE.MeshBasicMaterial({ color: CYAN, transparent: true, opacity: 0.14, blending: THREE.AdditiveBlending, depthWrite: false }), [])
   const fanMat = useMemo(() => new THREE.MeshBasicMaterial({ color: CYAN, transparent: true, opacity: 0.1, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }), [])
@@ -83,19 +80,20 @@ export function Amr({ route, label, phase, yieldRadius = 2.1 }: Props) {
 
     // deck lift + telescoping post
     const lift = pose.load * 0.17
-    if (deck.current) deck.current.position.y = 0.3 + lift
+    if (deck.current) deck.current.position.y = 0.33 + lift
     if (post.current) {
-      post.current.scale.y = 1 + pose.load * 1.9
-      post.current.position.y = 0.21 + lift / 2
+      post.current.scale.y = 0.2 + pose.load * 1.7
+      post.current.position.y = 0.31 + lift / 2
     }
     if (tote.current) {
       tote.current.visible = pose.load > 0.02
-      tote.current.position.y = 0.55 + lift
+      tote.current.position.y = 0.356 + lift
     }
     // wheels roll with ground speed
     if (wheels.current) {
       spin.current += (pose.moving && !yielding ? route.speed : 0) * d / 0.11
-      wheels.current.children.forEach((w) => (w.rotation.x = spin.current))
+      // the axle runs across the unit (local Z), and it drives toward +X
+      wheels.current.children.forEach((w) => (w.rotation.z = -spin.current))
     }
     if (fan.current) fan.current.rotation.z -= d * 5.5
 
@@ -114,56 +112,51 @@ export function Amr({ route, label, phase, yieldRadius = 2.1 }: Props) {
       <mesh material={glowMat} position={[0, 0.012, 0]} rotation-x={-Math.PI / 2}>
         <circleGeometry args={[0.6, 24]} />
       </mesh>
-      {/* bumper skirt + chassis */}
-      <mesh material={mats.dark} position={[0, 0.075, 0]}>
-        <boxGeometry args={[0.98, 0.11, 0.68]} />
+      {/* the unit itself: modelled and lit in Blender */}
+      <Suspense fallback={null}>
+        <Exhibit name="amr_body" />
+        <group ref={wheels}>
+          {[-0.31, 0.31].map((z) => (
+            <Exhibit key={z} name="amr_wheel" position={[0, 0.11, z]} />
+          ))}
+        </group>
+      </Suspense>
+      {/* status strips on the nose and tail */}
+      <mesh material={status} position={[0.4625, 0.215, 0]}>
+        <boxGeometry args={[0.006, 0.05, 0.46]} />
       </mesh>
-      <RoundedBox args={[0.9, 0.2, 0.6]} radius={0.045} smoothness={3} position={[0, 0.2, 0]} material={mats.shell} />
-      {/* status strip wrapping the nose */}
-      <mesh material={status} position={[0.452, 0.2, 0]}>
-        <boxGeometry args={[0.012, 0.07, 0.5]} />
+      <mesh material={status} position={[-0.4625, 0.24, 0]}>
+        <boxGeometry args={[0.006, 0.03, 0.46]} />
       </mesh>
-      <mesh material={status} position={[-0.452, 0.2, 0]}>
-        <boxGeometry args={[0.012, 0.07, 0.5]} />
-      </mesh>
-      {/* safety scanner: puck + rotating wedge */}
-      <mesh material={mats.dark} position={[0.36, 0.335, -0.22]}>
-        <cylinderGeometry args={[0.075, 0.08, 0.075, 14]} />
-      </mesh>
-      <mesh ref={fan} material={fanMat} position={[0.36, 0.335, -0.22]} rotation={[-Math.PI / 2, 0, 0]}>
+      {/* safety scanner's rotating wedge */}
+      <mesh ref={fan} material={fanMat} position={[0.36, 0.36, -0.22]} rotation={[-Math.PI / 2, 0, 0]}>
         <circleGeometry args={[1.9, 20, 0, 0.9]} />
       </mesh>
-      {/* drive wheels */}
-      <group ref={wheels}>
-        {[-0.31, 0.31].map((z) => (
-          <mesh key={z} material={mats.dark} position={[0, 0.11, z]} rotation={[0, 0, Math.PI / 2]}>
-            <cylinderGeometry args={[0.11, 0.11, 0.06, 14]} />
-          </mesh>
-        ))}
-      </group>
       {/* lift column + deck + tote */}
-      <mesh ref={post} material={mats.dark} position={[0, 0.21, 0]}>
-        <boxGeometry args={[0.16, 0.1, 0.16]} />
+      <mesh ref={post} material={columnMat} position={[0, 0.31, 0]} scale={[1, 0.2, 1]}>
+        <boxGeometry args={[0.12, 0.1, 0.12]} />
       </mesh>
-      <group ref={deck} position={[0, 0.3, 0]}>
-        <mesh material={mats.deck}>
-          <boxGeometry args={[0.72, 0.05, 0.5]} />
-        </mesh>
-        <mesh material={status} position={[0, 0.028, 0]} rotation-x={-Math.PI / 2}>
-          <ringGeometry args={[0.2, 0.225, 20]} />
+      <group ref={deck} position={[0, 0.33, 0]}>
+        <Suspense fallback={null}>
+          <Exhibit name="amr_deck" />
+        </Suspense>
+        <mesh material={status} position={[0, 0.032, 0]} rotation-x={-Math.PI / 2}>
+          <ringGeometry args={[0.2, 0.222, 20]} />
         </mesh>
       </group>
-      <group ref={tote} position={[0, 0.55, 0]}>
-        <RoundedBox args={[0.52, 0.4, 0.44]} radius={0.03} smoothness={2} material={mats.tote} />
-        <mesh material={status} position={[0.262, 0.06, 0]} rotation-y={Math.PI / 2}>
-          <planeGeometry args={[0.2, 0.06]} />
+      <group ref={tote} position={[0, 0.356, 0]}>
+        <Suspense fallback={null}>
+          <Exhibit name="amr_tote" />
+        </Suspense>
+        <mesh material={status} position={[0.2615, 0.2, 0]} rotation-y={Math.PI / 2}>
+          <planeGeometry args={[0.2, 0.05]} />
         </mesh>
       </group>
       {/* unit id on the flank */}
-      <mesh material={plate} position={[-0.06, 0.235, 0.302]}>
+      <mesh material={plate} position={[-0.06, 0.24, 0.3115]}>
         <planeGeometry args={[0.36, 0.1]} />
       </mesh>
-      <mesh material={plate} position={[-0.06, 0.235, -0.302]} rotation-y={Math.PI}>
+      <mesh material={plate} position={[-0.06, 0.24, -0.3115]} rotation-y={Math.PI}>
         <planeGeometry args={[0.36, 0.1]} />
       </mesh>
     </group>

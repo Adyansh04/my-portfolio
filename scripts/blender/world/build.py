@@ -56,6 +56,7 @@ MATS = {
     'rack': (0.06, 0.115, 0.235), 'crate_a': (0.12, 0.185, 0.29), 'crate_b': (0.27, 0.29, 0.31), 'crate_c': (0.62, 0.27, 0.05),
     'carton': (0.42, 0.30, 0.17), 'wrap': (0.50, 0.55, 0.60), 'wood': (0.37, 0.27, 0.16), 'white': (0.80, 0.80, 0.78),
     'archive': (0.085, 0.10, 0.13), 'archive2': (0.16, 0.19, 0.24), 'exterior': (0.05, 0.058, 0.07), 'roof': (0.07, 0.078, 0.09),
+    'amr': (0.46, 0.49, 0.53),
 }
 EMIT = {
     'lens': ((0.80, 0.90, 1.00), 9.0),
@@ -241,7 +242,8 @@ def floor_lm(room):
 
 
 # ------------------------------------------------------------------------------ parts
-LM = {r['id']: Part(f"{r['id']}_lm") for r in ROOMS}          # floor, walls, floor paint
+LM = {r['id']: Part(f"{r['id']}_lm") for r in ROOMS}          # floor, walls
+DECAL = {r['id']: Part(f"{r['id']}_decal") for r in ROOMS}    # floor paint: reads the floor's lightmap, takes no part in the bake
 LMTOP = {r['id']: Part(f"{r['id']}_lmtop") for r in ROOMS}    # roof deck
 DET = {r['id']: Part(f"{r['id']}_detail") for r in ROOMS}     # everything standing in the room
 DTOP = {r['id']: Part(f"{r['id']}_top") for r in ROOMS}       # everything hung from the roof
@@ -394,7 +396,7 @@ for r in ROOMS:
         x, z = (r['x0'] + t, (r['z0'] + r['z1']) / 2) if along_x else ((r['x0'] + r['x1']) / 2, r['z0'] + t)
         y = h - 0.36
         kit.luminaire(P, xf(x, y, z, math.pi / 2 if along_x else 0.0), drop=0.3)
-        LAMPS.append((x, y - 0.11, z, 105.0 if short > 5 else 70.0, along_x, 1.3))
+        LAMPS.append((x, y - 0.11, z, 84.0 if short > 5 else 58.0, along_x, 1.3))
     # a duct down one side and a sprinkler main down the other
     o = short * 0.27
     y = h - 0.5
@@ -438,7 +440,7 @@ for p in W['props']:
         if rid != 'projects':
             continue    # rooms get their luminaires from the centre-line rule above
         kit.luminaire(DTOP[rid], xf(p['x'], y, p['z'], yaw), drop=H - 0.17 - y, length=1.5)
-        LAMPS.append((p['x'], y - 0.11, p['z'], 300.0, False, 1.5))
+        LAMPS.append((p['x'], y - 0.11, p['z'], 215.0, False, 1.5))
     elif p['kind'] == 'cabletray':
         kit.cabletray(DTOP[rid], xf(p['x'], y, p['z'], yaw))
     else:
@@ -479,6 +481,8 @@ dw = W['displayWall']
 P = DET['profile']
 zf = dw['z'] + T / 2 - 0.02
 cx, cy, ww, hh = (dw['x0'] + dw['x1']) / 2, (dw['y0'] + dw['y1']) / 2, dw['x1'] - dw['x0'], dw['y1'] - dw['y0']
+wall_z = T / 2
+box(P, 'dark', ww + 0.3, hh + 0.3, zf - wall_z, c=(cx, cy, (zf + wall_z) / 2), bevel=0.014)      # housing, back to the wall
 for (bw, bh, bx, by) in ((ww + 0.24, 0.12, cx, dw['y1'] + 0.06), (ww + 0.24, 0.12, cx, dw['y0'] - 0.06), (0.12, hh, dw['x0'] - 0.06, cy), (0.12, hh, dw['x1'] + 0.06, cy)):
     box(P, 'dark', bw, bh, 0.1, c=(bx, by, zf + 0.03), bevel=0.012)
 box(P, 'struct', ww + 0.7, 0.05, 0.16, c=(cx, dw['y0'] - 0.3, zf + 0.06), bevel=0.01)
@@ -515,7 +519,7 @@ for lane in W['lanes']:
                     continue
                 fl = floor_lm(r)
                 pts = [(a[0] + ux * t + nx * (off + s * width / 2), 0.004, a[1] + uz * t + nz * (off + s * width / 2)) for t, s in ((ta, -1), (tb, -1), (tb, 1), (ta, 1))]
-                facing(LM[r['id']], pts, (0, 1, 0), mat, [fl(p[0], p[2]) for p in pts])
+                facing(DECAL[r['id']], pts, (0, 1, 0), mat, [fl(p[0], p[2]) for p in pts])
 
         strip(0, L, LANE_W / 2, 0.06)
         strip(0, L, -LANE_W / 2, 0.06)
@@ -527,18 +531,18 @@ for lane in W['lanes']:
 for px, pz in W['pads']:
     r = room_at(px, pz)
     fl = floor_lm(r)
-    disc(LM[r['id']], 'pad', W['padRadius'], 0.004, xf(px, 0, pz), lm=fl)
-    disc(LM[r['id']], 'paint_cyan', 0.68, 0.006, xf(px, 0, pz), r_in=0.6, lm=fl)
-    disc(LM[r['id']], 'paint_cyan', 0.24, 0.006, xf(px, 0, pz), r_in=0.2, lm=fl)
+    disc(DECAL[r['id']], 'pad', W['padRadius'], 0.004, xf(px, 0, pz), lm=fl)
+    disc(DECAL[r['id']], 'paint_cyan', 0.68, 0.006, xf(px, 0, pz), r_in=0.6, lm=fl)
+    disc(DECAL[r['id']], 'paint_cyan', 0.24, 0.006, xf(px, 0, pz), r_in=0.2, lm=fl)
 for (px, pz), rid in ((W['spawnPad'], 'hero'), (W['dockPad'], 'contact')):
     fl = floor_lm(BY_ID[rid])
-    disc(LM[rid], 'pad', 0.9, 0.004, xf(px, 0, pz), lm=fl)
-    disc(LM[rid], 'paint_white' if rid == 'hero' else 'paint_dark', 1.0, 0.006, xf(px, 0, pz), r_in=0.9, lm=fl)
+    disc(DECAL[rid], 'pad', 0.9, 0.004, xf(px, 0, pz), lm=fl)
+    disc(DECAL[rid], 'paint_white' if rid == 'hero' else 'paint_dark', 1.0, 0.006, xf(px, 0, pz), r_in=0.9, lm=fl)
 
 # ------------------------------------------------------------------------------ into Blender
 col = scene.collection
 OBJ = {}
-for group, lightmapped in ((LM, True), (LMTOP, True), (DET, False), (DTOP, False)):
+for group, lightmapped in ((LM, True), (LMTOP, True), (DECAL, True), (DET, False), (DTOP, False)):
     for rid, part in group.items():
         if part.f:
             OBJ[part.name] = geo.build_object(part, materials, col, lightmapped)
@@ -546,6 +550,38 @@ OBJ['exterior'] = geo.build_object(EXT, materials, col)
 OBJ['bakeonly'] = geo.build_object(BAKEONLY, materials, col)
 total = sum(p.tris for g in (LM, LMTOP, DET, DTOP) for p in g.values()) + EXT.tris
 print(f'geometry: {total} triangles; ' + ', '.join(f"{rid} {DET[rid].tris + DTOP[rid].tris}" for rid in DET))
+
+# ---- exhibits: modelled in their own frame, stood where one of them typically goes for the bake
+EXHIBIT = {}     # name -> (object, vertex coordinates in its own frame)
+
+
+def tilt(a):
+    c, sn = math.cos(a), math.sin(a)
+    return lambda p: (p[0], p[1] * c - p[2] * sn, p[1] * sn + p[2] * c)
+
+
+def exhibit(name, build, at):
+    part = Part(name)
+    build(part)
+    ob = geo.build_object(part, materials, col)
+    local = [c for q in part.v for c in geo.to_bl(q)]
+    ob.data.vertices.foreach_set('co', [c for q in part.v for c in geo.to_bl(at(q))])
+    ob.data.update()
+    EXHIBIT[name] = (ob, local)
+
+
+exhibit('pedestal', kit.pedestal, xf(30.0, 0, 34.5))
+_yaw = math.atan2(-0.78, -0.62)      # an east-wall screen, turned to meet the camera coming down the corridor
+exhibit('placard', kit.placard, geo.then(xf(19.35, 1.6, 18.0, _yaw), tilt(-0.1)))
+exhibit('placard_arm', kit.placard_arm, xf(19.35, 1.6, 18.0))
+for i, pod in enumerate(W['podiums']):
+    exhibit(f'podium_{i}', lambda P, h=pod['h']: kit.podium(P, h), xf(pod['x'], 0, pod['z']))
+AMR_AT = (33.0, 37.9)
+exhibit('amr_body', kit.amr_body, xf(AMR_AT[0], 0, AMR_AT[1]))
+exhibit('amr_deck', kit.amr_deck, xf(AMR_AT[0], 0.33, AMR_AT[1]))
+exhibit('amr_wheel', kit.amr_wheel, xf(AMR_AT[0], 0.11, AMR_AT[1] + 0.31))
+exhibit('amr_tote', kit.EXHIBITS['amr_tote'], xf(AMR_AT[0], 0.356, AMR_AT[1]))
+AMR_PARTS = ('amr_body', 'amr_deck', 'amr_wheel', 'amr_tote')
 
 for i, (x, y, z, watts, along_x, length) in enumerate(LAMPS):
     ld = bpy.data.lights.new(f'lamp{i}', 'AREA')
@@ -646,6 +682,11 @@ def bake_vertex(ob, samples):
 
 
 t_all = time.time()
+for ob, _ in EXHIBIT.values():
+    ob.hide_render = True
+for part in DECAL.values():
+    if part.name in OBJ:
+        OBJ[part.name].hide_render = True
 for r in ROOMS:
     rid = r['id']
     if ONLY and rid not in ONLY:
@@ -683,28 +724,48 @@ for r in ROOMS:
     print(f'baked {rid} in {time.time() - t0:.1f}s')
 if not ONLY:
     bake_vertex(OBJ['exterior'], 256)
+    for name, (ob, local) in EXHIBIT.items():
+        # alone in the room, except the AMR's own parts, which shade each other
+        for other, (o2, _) in EXHIBIT.items():
+            o2.hide_render = not (other == name or (name in AMR_PARTS and other in AMR_PARTS))
+        bake_vertex(ob, 768)
+    for name, (ob, local) in EXHIBIT.items():
+        ob.hide_render = False
+        ob.data.vertices.foreach_set('co', local)
+        ob.data.update()
 print(f'all bakes {time.time() - t_all:.1f}s')
 
 # ------------------------------------------------------------------------------ export
+def export(path):
+    bpy.ops.export_scene.gltf(
+        filepath=path, export_format='GLB', use_selection=True, export_apply=True, export_yup=True,
+        export_materials='EXPORT', export_attributes=True, export_vertex_color='NONE', export_texcoords=True, export_normals=True,
+        export_draco_mesh_compression_enable=True, export_draco_mesh_compression_level=7,
+        export_draco_position_quantization=14, export_draco_normal_quantization=10, export_draco_texcoord_quantization=14,
+        export_draco_generic_quantization=12, export_cameras=False, export_lights=False, export_extras=False)
+
+
 for r in ROOMS:
     rid = r['id']
     if ONLY and rid not in ONLY:
         continue
     bpy.ops.object.select_all(action='DESELECT')
-    names = [f'{rid}_lm', f'{rid}_lmtop', f'{rid}_detail', f'{rid}_top'] + (['exterior'] if rid == 'hero' and not ONLY else [])
+    names = [f'{rid}_lm', f'{rid}_lmtop', f'{rid}_decal', f'{rid}_detail', f'{rid}_top'] + (['exterior'] if rid == 'hero' and not ONLY else [])
     for nm in names:
         if nm in OBJ:
             # the bake gave every slot its own copy; the site looks materials up by their plain name
             for slot in OBJ[nm].material_slots:
                 slot.material = materials[slot.material.name.split('.')[0]]
             OBJ[nm].select_set(True)
-    bpy.ops.export_scene.gltf(
-        filepath=os.path.join(OUT, f'{rid}.glb'), export_format='GLB', use_selection=True, export_apply=True, export_yup=True,
-        export_materials='EXPORT', export_attributes=True, export_vertex_color='NONE', export_texcoords=True, export_normals=True,
-        export_draco_mesh_compression_enable=True, export_draco_mesh_compression_level=7,
-        export_draco_position_quantization=14, export_draco_normal_quantization=10, export_draco_texcoord_quantization=14,
-        export_draco_generic_quantization=12, export_cameras=False, export_lights=False, export_extras=False)
+    export(os.path.join(OUT, f'{rid}.glb'))
     print(f'exported {rid}.glb  {os.path.getsize(os.path.join(OUT, rid + ".glb")) / 1024:.0f} kB')
+if not ONLY:
+    bpy.ops.object.select_all(action='DESELECT')
+    for ob, _ in EXHIBIT.values():
+        ob.select_set(True)
+    export(os.path.join(OUT, 'exhibits.glb'))
+    print(f'exported exhibits.glb  {os.path.getsize(os.path.join(OUT, "exhibits.glb")) / 1024:.0f} kB')
 meta['lamps'] = [[round(v, 3) for v in l[:3]] for l in LAMPS]
 json.dump(meta, open(os.path.join(OUT, 'meta.json'), 'w'), indent=1)
 print('DONE')
+sys.exit(0)

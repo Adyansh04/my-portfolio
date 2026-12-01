@@ -269,7 +269,7 @@ export function floorExtra(seen: THREE.Texture, origin: [number, number], span: 
         float w = fwidth( mapPos.x / uCell ) * 1.5;
         float line = smoothstep( 0.5 - 0.035 - w, 0.5 - 0.02, max( c.x, c.y ) );
         baked *= mix( 0.055, 1.0, known );
-        totalEmissiveRadiance += uAccent * ( fresh * 0.16 + line * ( fresh * 0.55 + known * 0.012 ) );
+        totalEmissiveRadiance += uAccent * ( fresh * 0.07 + line * ( fresh * 0.34 + known * 0.01 ) );
       }`,
   }
 }

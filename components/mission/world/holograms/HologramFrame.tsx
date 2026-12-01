@@ -1,13 +1,13 @@
 'use client'
 
-import { createContext, useContext, useMemo, useRef, type MutableRefObject, type ReactNode } from 'react'
+import { Suspense, createContext, useContext, useMemo, useRef, type MutableRefObject, type ReactNode } from 'react'
 import * as THREE from 'three'
 import { useFrame } from '@react-three/fiber'
 import { mission } from '@/lib/mission/store'
 import type { Project } from '@/content/types'
 import { makeLabelTexture } from '../labels'
 import { ContactShadow } from '../ContactShadow'
-import { surface } from '../materials'
+import { Exhibit } from '../shell/Exhibit'
 import { PooledLight } from '../LightPool'
 
 interface HologramCtxValue {
@@ -29,7 +29,7 @@ interface Props {
   children: ReactNode
 }
 
-/** Pedestal, ring and label shared by all ten project plates. The plate sits in a slow turntable. */
+/** Pedestal, status ring and label shared by every project. */
 export function HologramFrame({ x, z, index, project, children }: Props) {
   const group = useRef<THREE.Group>(null)
   const content = useRef<THREE.Group>(null)
@@ -51,8 +51,6 @@ export function HologramFrame({ x, z, index, project, children }: Props) {
     )
     return new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })
   }, [project])
-  // a cylinder's own UVs wrap u around the circumference, so the tile counts differ per axis
-  const plinthMat = useMemo(() => surface('concrete', { repeat: [5, 0.9], tint: '#2a323e', roughness: 1.0, metalness: 0.05, normalScale: 0.8 }), [])
   const glow = useMemo(() => new THREE.MeshBasicMaterial({ color: '#ff7a1a', transparent: true, opacity: 0.1, blending: THREE.AdditiveBlending, depthWrite: false }), [])
 
   useFrame(({ camera }, dt) => {
@@ -73,12 +71,14 @@ export function HologramFrame({ x, z, index, project, children }: Props) {
 
   return (
     <group ref={group} position={[x, 0, z]}>
-      <mesh position={[0, 0.45, 0]} material={plinthMat}>
-        <cylinderGeometry args={[0.78, 0.86, 0.9, 32]} />
-      </mesh>
-      <mesh position={[0, 0.905, 0]} rotation-x={-Math.PI / 2}>
-        <ringGeometry args={[0.66, 0.8, 48]} />
-        <meshBasicMaterial ref={ringMat} color="#ff7a1a" transparent opacity={0.5} />
+      {/* the plinth, modelled and lit in Blender; its front (the label bezel) faces the aisle */}
+      <Suspense fallback={null}>
+        <Exhibit name="pedestal" rotation-y={z < 38 ? 0 : Math.PI} />
+      </Suspense>
+      {/* status ring, set in the shadow gap under the collar */}
+      <mesh position={[0, 0.7265, 0]}>
+        <cylinderGeometry args={[0.749, 0.749, 0.03, 48, 1, true]} />
+        <meshBasicMaterial ref={ringMat} color="#ff7a1a" transparent opacity={0.5} toneMapped={false} side={THREE.DoubleSide} />
       </mesh>
       {/* Above the content, not inside it. At 1.3 m this sat 13 cm off the stage deck, buried in
           the hardware, and blew a specular starburst through the bloom on whatever it touched. */}
@@ -89,7 +89,7 @@ export function HologramFrame({ x, z, index, project, children }: Props) {
         <circleGeometry args={[1.55, 44]} />
       </mesh>
       {/* label plate faces the aisle (pedestals north of the aisle face +z, south ones face -z) */}
-      <mesh position={[0, 0.55, z < 38 ? 0.87 : -0.87]} rotation={[0, z < 38 ? 0 : Math.PI, 0]} material={plate}>
+      <mesh position={[0, 0.55, z < 38 ? 0.869 : -0.869]} rotation={[0, z < 38 ? 0 : Math.PI, 0]} material={plate}>
         <planeGeometry args={[1.28, 0.32]} />
       </mesh>
       <group ref={content} position={[0, 0.905, 0]} rotation={[0, z < 38 ? 0 : Math.PI, 0]} scale={1.2}>

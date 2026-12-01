@@ -4,7 +4,7 @@
  * so every beat has a still moment where the DOM content lands.
  */
 import { ZONES } from './zones'
-import { HALL, PEDESTALS, PLACARDS, type XZ } from './facility'
+import { HALL, PEDESTALS, PLACARDS, PODIUMS, type XZ } from './facility'
 
 export const MOVE = 0.55
 
@@ -30,7 +30,11 @@ export const ROUTE: Leg[][] = [
     via: i === 0 ? ([[HALL.doorX, 29.2], [HALL.doorX + 0.1, 32.4], [HALL.doorX + 1.4, 35.6]] as XZ[]) : undefined,
   })),
   // 4 hackathons alcove
-  [{ to: [-1.6, 39.7], via: [[1.2, 38], [-0.6, 38.6]] }, { to: [-4, 39.9] }, { to: [-6.3, 39.6] }],
+  // one stop per podium, walking west along the front of the row
+  PODIUMS.map((_, i) => ({
+    to: [-1.6 - (4.7 * i) / Math.max(1, PODIUMS.length - 1), 39.8] as XZ,
+    via: i === 0 ? ([[1.2, 38], [-0.6, 38.6]] as XZ[]) : undefined,
+  })),
   // 5 credentials archive: three rack stops heading north
   [{ to: [-5, 26], via: [[-7.2, 38.6], [-7.0, 36.6], [-5.2, 34.8], [-5, 33]] }, { to: [-5, 20] }, { to: [-5, 14] }],
   // 6 dock: through the door, onto the pad, hold

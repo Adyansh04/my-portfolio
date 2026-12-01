@@ -5,6 +5,7 @@
  */
 // relative, not '@/': the check scripts import this file straight from Node
 import { experiences } from '../../content/experience'
+import { hackathons } from '../../content/hackathons'
 import { projects } from '../../content/projects'
 
 export type XZ = [number, number]
@@ -143,12 +144,15 @@ export const PLACARDS: { x: number; z: number; side: -1 | 1 }[] = experiences.ma
   z: spread(10.5, 27, experiences.length, i),
   side: i % 2 === 0 ? 1 : -1, // 1 = east wall
 }))
-/** 3 podiums in the alcove: 1st, 2nd, best-technical */
-export const PODIUMS: { x: number; z: number; h: number }[] = [
-  { x: -5.5, z: 38, h: 0.9 },
-  { x: -4, z: 38, h: 0.7 },
-  { x: -2.5, z: 38, h: 0.55 },
-]
+/** One podium per hackathon in the alcove, in content order from the west: the first is the tallest.
+ *  They close up as the list grows; four fit comfortably, six is the room's limit. */
+const PODIUM_H = [0.95, 0.8, 0.68, 0.58, 0.5, 0.44]
+const PODIUM_GAP = Math.min(1.5, 4.4 / Math.max(1, hackathons.length - 1))
+export const PODIUMS: { x: number; z: number; h: number }[] = hackathons.map((_, i) => ({
+  x: -4 + (i - (hackathons.length - 1) / 2) * PODIUM_GAP,
+  z: 38,
+  h: PODIUM_H[Math.min(i, PODIUM_H.length - 1)],
+}))
 /** 3 archive racks per wall in the credentials corridor */
 export const RACKS: { x: number; z: number; side: -1 | 1 }[] = [14, 20, 26].flatMap((z) => [
   { x: -7.8, z, side: -1 },

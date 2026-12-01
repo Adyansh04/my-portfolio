@@ -52,6 +52,7 @@ const world = {
   spawnPad: F.SPAWN_PAD,
   dockPad: F.DOCK_PAD,
   archiveRacks: F.RACKS,
+  podiums: F.PODIUMS,
   props: PROPS,
   hallRacks: T.HALL_RACKS,
   rackBay: T.RACK_BAY,

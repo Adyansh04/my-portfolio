@@ -164,10 +164,6 @@ export function Zone1Profile() {
       <mesh position={[cx, cy, z]} material={mat}>
         <planeGeometry args={[w, h]} />
       </mesh>
-      <mesh position={[cx, cy, z - 0.02]}>
-        <planeGeometry args={[w + 0.14, h + 0.14]} />
-        <meshStandardMaterial color="#1b222c" roughness={0.6} emissive="#ff7a1a" emissiveIntensity={0.08} />
-      </mesh>
       <PooledLight ref={glow} position={[cx, 1.7, z + 1.8]} color="#cfe3ff" intensity={2} distance={10} decay={2} />
     </group>
   )

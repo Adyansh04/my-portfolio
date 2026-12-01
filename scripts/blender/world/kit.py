@@ -326,6 +326,8 @@ def archive_rack(P, x, z, yaw, length=2.5, depth=0.45, height=2.2, shelves=4, pe
         box(P, 'dark', depth - 0.05, height - 0.1, 0.012, at, c=(0, height / 2, sz * (length / 2 - 0.02)))
     for s in range(shelves + 1):
         box(P, 'steel', depth, 0.03, length - 0.02, at, c=(0, 0.08 + s * 0.5, 0), bevel=0.004)
+    # header board the registry label is mounted on
+    box(P, 'dark', 0.024, 0.48, 1.68, at, c=(depth / 2 + 0.014, 2.05, 0), bevel=0.006)
     for s in range(shelves):
         for b in range(per):
             hh = 0.31 + ((s + b) % 3) * 0.028
@@ -366,3 +368,117 @@ def conduit_run(P, a, b, y, off, n=3, drop_every=0.0):
         t = L * i / m
         c = (a[0] + ux * t + nx * 0.02, y + (n - 1) * 0.025, a[1] + uz * t + nz * 0.02)
         box(P, 'steel', 0.03 if abs(ux) > 0.5 else 0.04, n * 0.05 + 0.03, 0.04 if abs(ux) > 0.5 else 0.03, c=c)
+
+
+# ------------------------------------------------------------------------------ exhibits
+# Things whose number follows the content (a pedestal per project, a screen per role, a podium per
+# hackathon), and the fleet. The building cannot bake them in place, because their positions change
+# when a project is added. So each is modelled once in its own frame, lit where one of them will
+# typically stand, and placed by the site.
+
+def pedestal(P, at=ID):
+    """Project plinth: a tapered drum on a rubber foot, a shadow gap with the status ring in it, a
+    brushed collar, cooling ribs round the back, and a bezel on the aisle side (+Z) for the label."""
+    seg = 40
+    lathe(P, 'rubber', [[(0.905, 0.0), (0.925, 0.012), (0.925, 0.05), (0.90, 0.07)]], seg, at, caps=(False, False))
+    lathe(P, 'struct', [[(0.885, 0.07), (0.835, 0.095)], [(0.835, 0.095), (0.785, 0.70)]], seg, at, caps=(False, False))
+    lathe(P, 'dark', [[(0.785, 0.70), (0.742, 0.705)], [(0.742, 0.705), (0.742, 0.748)], [(0.742, 0.748), (0.835, 0.752)]], seg, at, caps=(False, False))
+    lathe(P, 'steel', [[(0.835, 0.752), (0.848, 0.764), (0.848, 0.885), (0.83, 0.905)]], seg, at, caps=(False, True))
+    for k in range(12):
+        a = k * math.pi / 6
+        if math.cos(a) > 0.6:      # leave the front clear for the label
+            continue
+        fin = then(at, xf(0, 0, 0, a))
+        box(P, 'struct', 0.026, 0.52, 0.06, fin, c=(0, 0.40, 0.805), bevel=0.006)
+    box(P, 'dark', 1.38, 0.42, 0.07, at, c=(0, 0.55, 0.832), bevel=0.014)
+    box(P, 'steel', 1.42, 0.03, 0.09, at, c=(0, 0.325, 0.83), bevel=0.006)
+    # service hatch at the back, and the conduit that feeds it
+    hatch = then(at, xf(0, 0, 0, math.pi))
+    box(P, 'steel', 0.34, 0.26, 0.02, hatch, c=(0, 0.30, 0.812), bevel=0.006)
+    rod(P, 'dark', hatch((0.3, 0.02, 0.84)), hatch((0.3, 0.22, 0.84)), 0.022, 8, caps=True)
+
+
+def placard(P, at=ID):
+    """A role's screen. The origin is the pivot it swings on; the glass is at +Z in front of it."""
+    z = 0.095
+    box(P, 'dark', 1.72, 0.92, 0.05, at, c=(0, 0, z), bevel=0.012)
+    box(P, 'rubber', 1.64, 0.84, 0.004, at, c=(0, 0, z + 0.026))            # the bezel the picture sits in
+    box(P, 'dark', 1.12, 0.56, 0.05, at, c=(0, 0, z - 0.05), bevel=0.014)   # electronics pack
+    for i in range(6):
+        box(P, 'rubber', 0.7, 0.012, 0.004, at, c=(0, 0.18 - i * 0.035, z - 0.077))
+    box(P, 'steel', 0.24, 0.24, 0.014, at, c=(0, 0, z - 0.082), bevel=0.004)  # VESA plate
+    box(P, 'steel', 0.07, 0.16, 0.06, at, c=(0, 0, 0.02), bevel=0.008)        # yoke back to the pivot
+    cyl(P, 'steel', 0.034, 0.2, at, c=(0, 0, 0), seg=14, bevel=0.006)
+
+
+def placard_arm(P, at=ID):
+    """Wall arm for a placard: plate on the wall at +X 0.5, tube to the pivot at the origin, a cable."""
+    box(P, 'steel', 0.02, 0.30, 0.22, at, c=(0.49, 0, 0), bevel=0.005)
+    for sy in (-1, 1):
+        for sz in (-1, 1):
+            rod(P, 'dark', at((0.474, sy * 0.11, sz * 0.075)), at((0.482, sy * 0.11, sz * 0.075)), 0.012, 6, caps=True)
+    rod(P, 'steel', at((0.48, 0, 0)), at((0.03, 0, 0)), 0.024, 10, caps=False)
+    rod(P, 'steel', at((0.48, -0.1, 0)), at((0.16, -0.012, 0)), 0.012, 8)       # brace
+    rod(P, 'rubber', at((0.48, 0.05, 0.03)), at((0.05, 0.05, 0.03)), 0.008, 6)  # signal cable along the arm
+
+
+def podium(P, h, at=ID):
+    """Award plinth of height h: a foot, a chamfered body with a lit seam under its cap, a machined
+    cap with a recess for the projector, and a bezel on the front (+Z) for the label."""
+    box(P, 'rubber', 1.26, 0.07, 1.26, at, c=(0, 0.035, 0), bevel=0.014)
+    body = h - 0.19
+    box(P, 'struct', 1.10, body, 1.10, at, c=(0, 0.07 + body / 2, 0), bevel=0.04)
+    box(P, 'dark', 1.02, 0.05, 1.02, at, c=(0, h - 0.095, 0))                   # the recessed seam
+    for a in range(4):                                                         # and the light in it
+        side = then(at, xf(0, 0, 0, a * math.pi / 2))
+        box(P, 'accent', 0.98, 0.016, 0.006, side, c=(0, h - 0.095, 0.512))
+    box(P, 'steel', 1.16, 0.07, 1.16, at, c=(0, h - 0.035, 0), bevel=0.016)
+    lathe(P, 'dark', [[(0.36, h + 0.001), (0.33, h + 0.006)], [(0.33, h + 0.006), (0.16, h + 0.006)], [(0.16, h + 0.006), (0.13, h + 0.001)]], 32, at, caps=(False, False))
+    box(P, 'dark', 1.06, 0.40, 0.03, at, c=(0, h * 0.52, 0.556), bevel=0.01)
+
+
+def amr_body(P, at=ID):
+    """Warehouse AMR, nose toward +X: bumper skirt, shell with a waistline, scanner, e-stop, charge
+    contacts on the tail."""
+    box(P, 'rubber', 1.0, 0.10, 0.70, at, c=(0, 0.072, 0), bevel=0.03)
+    box(P, 'amr', 0.92, 0.2, 0.62, at, c=(0, 0.205, 0), bevel=0.045)
+    box(P, 'dark', 0.925, 0.012, 0.625, at, c=(0, 0.165, 0))                    # waistline
+    box(P, 'dark', 0.78, 0.01, 0.50, at, c=(0, 0.307, 0), bevel=0.004)          # top deck well
+    box(P, 'dark', 0.16, 0.1, 0.16, at, c=(0, 0.26, 0), bevel=0.01)             # lift column base
+    scan = then(at, xf(0.36, 0, -0.22))
+    lathe(P, 'dark', [[(0.082, 0.305), (0.082, 0.33)], [(0.075, 0.33), (0.075, 0.37), (0.06, 0.385)]], 16, scan, caps=(False, True))
+    cyl(P, 'red', 0.026, 0.03, at, c=(-0.38, 0.325, 0.24), seg=12, bevel=0.005)  # e-stop
+    cyl(P, 'safety', 0.036, 0.008, at, c=(-0.38, 0.309, 0.24), seg=12)
+    for s in (-1, 1):
+        box(P, 'steel', 0.012, 0.05, 0.07, at, c=(-0.465, 0.19, s * 0.11), bevel=0.003)   # charge contacts
+        rod(P, 'steel', at((-0.2, 0.31, s * 0.285)), at((0.2, 0.31, s * 0.285)), 0.008, 6)  # grab rails
+        for e in (-0.2, 0.2):
+            rod(P, 'steel', at((e, 0.30, s * 0.285)), at((e, 0.31, s * 0.285)), 0.008, 6)
+    for sx in (-1, 1):   # caster housings peeking under the skirt
+        for sz in (-1, 1):
+            cyl(P, 'dark', 0.035, 0.03, at, c=(sx * 0.38, 0.03, sz * 0.24), seg=10)
+
+
+def amr_deck(P, at=ID):
+    """The lift plate, origin at its centre: steel plate, ribbed mat, corner keepers."""
+    box(P, 'steel', 0.72, 0.04, 0.50, at, c=(0, 0, 0), bevel=0.008)
+    box(P, 'rubber', 0.66, 0.006, 0.44, at, c=(0, 0.022, 0))
+    for i in range(7):
+        box(P, 'rubber', 0.012, 0.006, 0.42, at, c=(-0.27 + i * 0.09, 0.027, 0))
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            box(P, 'safety', 0.05, 0.03, 0.05, at, c=(sx * 0.33, 0.03, sz * 0.22), bevel=0.005)
+
+
+def amr_wheel(P, at=ID):
+    """Drive wheel, axle along Z, origin at the hub."""
+    lathe_z = then(at, lambda p: (p[0], p[2], -p[1]))     # a lathe is about Y; lay it along Z
+    lathe(P, 'rubber', [[(0.092, -0.03), (0.11, -0.022), (0.11, 0.022), (0.092, 0.03)]], 20, lathe_z, caps=(True, True))
+    lathe(P, 'steel', [[(0.06, -0.033), (0.06, 0.033)]], 14, lathe_z, caps=(True, True))
+
+
+EXHIBITS = {
+    'pedestal': pedestal, 'placard': placard, 'placard_arm': placard_arm,
+    'amr_body': amr_body, 'amr_deck': amr_deck, 'amr_wheel': amr_wheel,
+    'amr_tote': lambda P, at=ID: tote(P, at, 0.52, 0.36, 0.42, 'crate_a'),
+}

@@ -1,6 +1,7 @@
 /** The seven zones of the mission = the seven sections of the page. Single source of truth for scroll lengths. */
 import { experiences } from '../../content/experience'
 import { projects } from '../../content/projects'
+import { hackathons } from '../../content/hackathons'
 
 export interface ZoneDef {
   id: 'hero' | 'profile' | 'experience' | 'projects' | 'hackathons' | 'credentials' | 'contact'
@@ -21,7 +22,7 @@ export const ZONES: ZoneDef[] = [
   // ~75vh of scroll per item (540 and 850 at the original 6 and 10).
   { id: 'experience', index: 2, label: 'ZONE 02', title: 'Experience', scrollVh: 100 + Math.round(experiences.length * 73.3), beats: experiences.length },
   { id: 'projects', index: 3, label: 'ZONE 03', title: 'Projects', scrollVh: 100 + projects.length * 75, beats: projects.length },
-  { id: 'hackathons', index: 4, label: 'ZONE 04', title: 'Hackathons', scrollVh: 240, beats: 3 },
+  { id: 'hackathons', index: 4, label: 'ZONE 04', title: 'Hackathons', scrollVh: 100 + hackathons.length * 47, beats: hackathons.length },
   { id: 'credentials', index: 5, label: 'ZONE 05', title: 'Credentials', scrollVh: 300, beats: 3 },
   { id: 'contact', index: 6, label: 'ZONE 06', title: 'Dock', scrollVh: 260, beats: 3 },
 ]

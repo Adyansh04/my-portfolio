@@ -313,4 +313,110 @@ export function GraspPipeline() {
   )
 }
 
-export const TROPHIES = [HexSearch, SnakeArena, GraspPipeline]
+/* ------------------------------------------------------------------ CTRL: site safety patrol */
+
+/** CTRL Construction Robotics Hackathon — SightHound checking a ladder, rung by rung. */
+export function LadderPatrol() {
+  const t = useHoloClock()
+  const RUNGS = 7
+  const H = 0.46
+  const W = 0.15
+  const y0 = -0.2
+
+  const ladder = useMemo(() => {
+    const pts: THREE.Vector3[] = []
+    for (const s of [-1, 1]) pts.push(new THREE.Vector3((s * W) / 2, y0, 0), new THREE.Vector3((s * W) / 2, y0 + H, 0))
+    for (let i = 0; i < RUNGS; i++) {
+      const y = y0 + 0.04 + (i * (H - 0.08)) / (RUNGS - 1)
+      pts.push(new THREE.Vector3(-W / 2, y, 0), new THREE.Vector3(W / 2, y, 0))
+    }
+    return new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), lineMat(CYAN, 0.85))
+  }, [])
+
+  /** the inspection window: four corner brackets that step up the ladder */
+  const frame = useMemo(() => {
+    const a = W / 2 + 0.035
+    const b = 0.034
+    const k = 0.022
+    const pts: THREE.Vector3[] = []
+    for (const sx of [-1, 1])
+      for (const sy of [-1, 1]) {
+        pts.push(new THREE.Vector3(sx * a, sy * b, 0), new THREE.Vector3(sx * (a - k), sy * b, 0))
+        pts.push(new THREE.Vector3(sx * a, sy * b, 0), new THREE.Vector3(sx * a, sy * (b - k), 0))
+      }
+    return new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), lineMat(ACCENT, 1))
+  }, [])
+
+  /** the camera's view cone from the robot standing off to one side */
+  const cone = useMemo(() => {
+    const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()])
+    return new THREE.LineSegments(g, lineMat(ACCENT, 0.35))
+  }, [])
+  const EYE = useMemo(() => new THREE.Vector3(0.26, y0 + 0.07, 0.2), [])
+
+  const ticks = useRef<THREE.InstancedMesh>(null)
+  const tickMat = useMemo(() => emissive(LIME, 1.5), [])
+  const dog = useMemo(() => emissive(ACCENT, 1.1), [])
+  const tmp = useMemo(() => new THREE.Object3D(), [])
+
+  useFrame(() => {
+    // one pass up the ladder, a pause with every rung ticked, then again
+    const cycle = RUNGS + 3
+    const u = (t.current * 1.15) % cycle
+    const at = Math.min(RUNGS - 1, u)
+    const rung = Math.floor(at)
+    const y = y0 + 0.04 + (at * (H - 0.08)) / (RUNGS - 1)
+    frame.position.set(0, y, 0.004)
+    frame.visible = u < RUNGS
+    const p = cone.geometry.attributes.position as THREE.BufferAttribute
+    p.setXYZ(0, EYE.x, EYE.y, EYE.z)
+    p.setXYZ(1, -W / 2 - 0.03, y, 0)
+    p.setXYZ(2, EYE.x, EYE.y, EYE.z)
+    p.setXYZ(3, W / 2 + 0.03, y, 0)
+    p.needsUpdate = true
+    cone.visible = u < RUNGS
+    const m = ticks.current
+    if (m) {
+      for (let i = 0; i < RUNGS; i++) {
+        const done = u >= RUNGS ? true : i < rung
+        tmp.position.set(W / 2 + 0.075, y0 + 0.04 + (i * (H - 0.08)) / (RUNGS - 1), 0)
+        tmp.scale.setScalar(done ? 1 : 0.001)
+        tmp.updateMatrix()
+        m.setMatrixAt(i, tmp.matrix)
+      }
+      m.instanceMatrix.needsUpdate = true
+    }
+  })
+
+  return (
+    <group rotation={[0, -0.5, 0]}>
+      <primitive object={ladder} />
+      <primitive object={frame} />
+      <primitive object={cone} />
+      <instancedMesh ref={ticks} args={[undefined, tickMat, RUNGS]}>
+        <boxGeometry args={[0.03, 0.012, 0.012]} />
+      </instancedMesh>
+      {/* the quadruped, reduced to what reads at this size: a body, a head, four legs */}
+      <group position={[0.26, y0, 0.2]} rotation={[0, -2.2, 0]}>
+        <mesh material={dog} position={[0, 0.07, 0]}>
+          <boxGeometry args={[0.13, 0.035, 0.05]} />
+        </mesh>
+        <mesh material={dog} position={[0.075, 0.085, 0]}>
+          <boxGeometry args={[0.035, 0.03, 0.04]} />
+        </mesh>
+        {[-0.05, 0.05].map((x) =>
+          [-0.02, 0.02].map((z) => (
+            <mesh key={`${x}${z}`} material={dog} position={[x, 0.03, z]}>
+              <boxGeometry args={[0.012, 0.06, 0.012]} />
+            </mesh>
+          )),
+        )}
+      </group>
+    </group>
+  )
+}
+
+/** What each hackathon's podium projects, by the hackathon's id in content/hackathons.ts. A new
+ *  hackathon without an entry here gets the first one's, so it is never an empty podium. */
+export const TROPHY_FOR: Record<number, () => React.ReactElement> = { 1: HexSearch, 2: SnakeArena, 3: GraspPipeline, 4: LadderPatrol }
+export const DEFAULT_TROPHY = HexSearch

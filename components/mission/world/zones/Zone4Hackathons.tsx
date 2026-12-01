@@ -1,15 +1,14 @@
 'use client'
 
-import { useMemo, useRef } from 'react'
+import { Suspense, useMemo, useRef } from 'react'
 import * as THREE from 'three'
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { useFrame } from '@react-three/fiber'
-import { surface, worldUV } from '../materials'
+import { Exhibit } from '../shell/Exhibit'
 import { PODIUMS } from '@/lib/mission/facility'
 import { hackathons } from '@/content/hackathons'
 import { mission } from '@/lib/mission/store'
 import { makeLabelTexture } from '../labels'
-import { TROPHIES } from './podiumTrophies'
+import { DEFAULT_TROPHY, TROPHY_FOR } from './podiumTrophies'
 import { PooledLight } from '../LightPool'
 
 const ACCENT = '#ff7a1a'
@@ -27,7 +26,7 @@ const HOLO_SCALE = 2.1
 function Podium({ index }: { index: number }) {
   const p = PODIUMS[index]
   const h = hackathons[index]
-  const Trophy = TROPHIES[index] ?? TROPHIES[0]
+  const Trophy = TROPHY_FOR[h.id] ?? DEFAULT_TROPHY
 
   const tex = useMemo(
     () =>
@@ -43,33 +42,10 @@ function Podium({ index }: { index: number }) {
   )
   const face = useMemo(() => new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }), [tex])
 
-  /** base slab, tapered body and a capping plate — three steps, so the silhouette has edges */
-  const plinth = useMemo(() => {
-    const geos: THREE.BufferGeometry[] = []
-    const slab = new THREE.BoxGeometry(1.22, 0.07, 1.22)
-    slab.translate(0, 0.035, 0)
-    geos.push(slab)
-    const body = new THREE.CylinderGeometry(0.72, 0.80, p.h - 0.14, 4, 1)
-    body.rotateY(Math.PI / 4)
-    body.translate(0, 0.07 + (p.h - 0.14) / 2, 0)
-    geos.push(body)
-    const cap = new THREE.BoxGeometry(1.10, 0.05, 1.10)
-    cap.translate(0, p.h - 0.045, 0)
-    geos.push(cap)
-    const m = worldUV(mergeGeometries(geos, false)!, 0.6)
-    geos.forEach((g) => g.dispose())
-    return m
-  }, [p.h])
-  const plinthMat = useMemo(() => surface('steel', { scale: 0.6, tint: '#57637a', roughness: 0.95, metalness: 0.95, normalScale: 0.8 }), [])
-
   /** the emitter: a lit ring recessed into the cap, and the cone of light it throws */
   const emitterMat = useRef<THREE.MeshStandardMaterial>(null)
   const coneMat = useMemo(
     () => new THREE.MeshBasicMaterial({ color: ACCENT, transparent: true, opacity: 0.055, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }),
-    [],
-  )
-  const bandMat = useMemo(
-    () => new THREE.MeshStandardMaterial({ color: ACCENT, emissive: ACCENT, emissiveIntensity: 1.4, roughness: 0.5 }),
     [],
   )
 
@@ -99,14 +75,13 @@ function Podium({ index }: { index: number }) {
 
   return (
     <group position={[p.x, 0, p.z]}>
-      <mesh geometry={plinth} material={plinthMat} />
-      {/* recessed accent band around the body */}
-      <mesh position={[0, p.h - 0.14, 0]} rotation-y={Math.PI / 4} material={bandMat}>
-        <cylinderGeometry args={[0.735, 0.735, 0.02, 4, 1, true]} />
-      </mesh>
-      {/* the emitter ring in the cap */}
-      <mesh position={[0, p.h - 0.012, 0]} rotation-x={-Math.PI / 2}>
-        <ringGeometry args={[0.2, 0.3, 36]} />
+      {/* the plinth: foot, chamfered body with a lit seam, machined cap. Modelled and lit in Blender. */}
+      <Suspense fallback={null}>
+        <Exhibit name={`podium_${index}`} />
+      </Suspense>
+      {/* the projector in the cap's recess */}
+      <mesh position={[0, p.h + 0.009, 0]} rotation-x={-Math.PI / 2}>
+        <ringGeometry args={[0.18, 0.31, 36]} />
         <meshStandardMaterial ref={emitterMat} color={ACCENT} emissive={ACCENT} emissiveIntensity={0.3} roughness={0.4} side={THREE.DoubleSide} />
       </mesh>
       {/* the light it throws, widening upward */}
@@ -121,7 +96,7 @@ function Podium({ index }: { index: number }) {
         <Trophy />
       </group>
 
-      <mesh position={[0, p.h * 0.52, 0.63]} material={face}>
+      <mesh position={[0, p.h * 0.52, 0.5725]} material={face}>
         <planeGeometry args={[1.0, 0.34]} />
       </mesh>
     </group>
